@@ -2,7 +2,7 @@
 
 泠音乐（Ling Music）发行包中随附的下列独立开源组件按其原许可证分发。
 
-本声明随安装包提供。完整许可文本见 licenses/ 目录（含 SkiaSharp / HarfBuzzSharp native 包与 .NET 运行时自带的第三方声明原文）。各组件版权行以随包 `.nuspec` 的 `<copyright>` 为准。
+本声明随安装包提供。完整许可文本见 licenses/ 目录（含 SkiaSharp / HarfBuzzSharp native 包与 .NET 运行时自带的第三方声明原文）。各组件版权行以随包 `.nuspec` 的 `<copyright>` 或对应版本的上游许可原文为准。
 
 ---
 
@@ -66,6 +66,12 @@ NuGet：https://www.nuget.org/packages/TagLibSharp/2.3.0
 - **MicroCom.Runtime** —— COM 互操作运行时（Copyright © 2021 Nikita Tsukanov），https://github.com/AvaloniaUI/Avalonia
 - **.NET 运行时与 CsWinRT 投影**（Microsoft）—— 自包含发行包内含 `System.*`、`coreclr`、`hostfxr` 等 .NET 运行时文件，以及 `WinRT.Runtime`、`Microsoft.Windows.SDK.NET`
   - .NET 运行时自身引入的第三方库声明（ASP.NET / Slicing-by-8 等）见 [licenses/dotnet-runtime-THIRD-PARTY-NOTICES.txt](licenses/dotnet-runtime-THIRD-PARTY-NOTICES.txt)，78,041 B，随 `System.Security.Cryptography.ProtectedData 10.0.12` 包原样附带
+
+### 第三方音源插件运行时
+
+- **AngleSharp 1.11.0** —— 解析插件访问的 HTML 文档，**MIT**，Copyright (c) 2013 - 2026 AngleSharp，[许可全文](licenses/AngleSharp-MIT.txt)，https://github.com/AngleSharp/AngleSharp
+- **Jint 4.18.2** —— 执行 JavaScript 音源插件，**BSD-2-Clause**，Copyright (c) 2013, Sebastien Ros，[许可全文](licenses/Jint-BSD-2.txt)，https://github.com/sebastienros/jint
+- **Acornima 1.9.1** —— Jint 使用的 JavaScript 解析器，**BSD-3-Clause**，Copyright (c) Adam Simon，[许可全文](licenses/Acornima-BSD-3.txt)及[第三方声明](licenses/Acornima-NOTICE.txt)，https://github.com/adams85/acornima
 
 ## 5. mecab-ipadic 2.7.0-20070801（日语注音词典）
 
