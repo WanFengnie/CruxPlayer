@@ -73,6 +73,10 @@ NuGet：https://www.nuget.org/packages/TagLibSharp/2.3.0
 - **Jint 4.18.2** —— 执行 JavaScript 音源插件，**BSD-2-Clause**，Copyright (c) 2013, Sebastien Ros，[许可全文](licenses/Jint-BSD-2.txt)，https://github.com/sebastienros/jint
 - **Acornima 1.9.1** —— Jint 使用的 JavaScript 解析器，**BSD-3-Clause**，Copyright (c) Adam Simon，[许可全文](licenses/Acornima-BSD-3.txt)及[第三方声明](licenses/Acornima-NOTICE.txt)，https://github.com/adams85/acornima
 
+### 内嵌字体
+
+- **Noto Sans SC 2.004** —— 界面与歌词字体，**SIL Open Font License 1.1**，Copyright 2014–2021 Adobe，保留字体名称「Source」，[许可全文](licenses/NotoSansSC-OFL.txt)，[Google Fonts](https://github.com/google/fonts/tree/main/ofl/notosanssc)
+
 ## 5. mecab-ipadic 2.7.0-20070801（日语注音词典）
 
 - 项目：https://github.com/taku910/mecab/tree/master/mecab-ipadic
