@@ -8,10 +8,10 @@
   <p><code>Windows</code> · <code>Android</code> · <code>macOS</code> · <code>iOS</code></p>
 
   <p>
-    <a href="https://lingmusic.cruxs.net/"><img alt="Website" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/website.svg?v=2" /></a>
-    <a href="https://github.com/WanFengnie/LingMusic/releases"><img alt="Download" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/download.svg?v=2" /></a>
-    <img alt=".NET 10" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/dotnet.svg?v=2" />
-    <img alt="Avalonia 12.1.2" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/avalonia.svg?v=2" />
+    <a href="https://lingmusic.cruxs.net/"><img alt="Website" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/website.svg?v=3" /></a>
+    <a href="https://github.com/WanFengnie/LingMusic/releases"><img alt="Download" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/download.svg?v=3" /></a>
+    <img alt=".NET 10" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/dotnet.svg?v=3" />
+    <img alt="Avalonia 12.1.2" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/avalonia.svg?v=3" />
   </p>
   <p>
     <sub>如果觉得好用，欢迎点击右上角 <strong>⭐ Star</strong> 支持，或前往 <a href="https://afdian.com/a/Wanfengnie"><strong>爱发电</strong></a> 赞助作者持续维护</sub>
