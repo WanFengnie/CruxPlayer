@@ -1,5 +1,8 @@
 {
   "schema": 1,
+  "onlineSourcesEnabled": true,
+  "disabledSources": [],
+  "sourceNotice": "",
   "channels": {
     "windows-x64": {
       "version": "2.6.1",
