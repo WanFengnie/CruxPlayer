@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """发行后自动更新 gh-pages 上的 latest.json（更新清单）。
 
-做什么：读 CruxVersion.props（或 --version）得到版本号，向 GitHub 查该版本发行（v<版本>）里**实际上传了哪些安装包**，
+做什么：读 LingVersion.props（或 --version）得到版本号，向 GitHub 查该版本发行（v<版本>）里**实际上传了哪些安装包**，
 只给「安装包已在发行页」的平台渠道登记新版本；还没上传包的渠道保持原样（不会被误提醒更新）。
 
 用法（在仓库根执行）：
@@ -10,9 +10,8 @@
     python tools/update_manifest.py --apply --push  # 同上并推送（闭源项目：推送前请自己确认）
 
 常用选项：
-    --version 2.0.3          不读 CruxVersion.props，指定版本（发行必须已是正式发布，草稿 / 预发布加 --apply 会被拒绝）
-    --ghpages ../Crux-ghpages   gh-pages 工作副本（默认就是它）
-    --force-channels a,b     不查发行页，强制登记这几个渠道（发行页暂时查不了时用）
+    --version 2.0.3          不读 LingVersion.props，指定版本（发行必须已是正式发布，草稿 / 预发布加 --apply 会被拒绝）
+    --ghpages ../CruxPlayer-gh-pages   gh-pages 工作副本（默认就是它）
 
 安全约束：版本只升不降；下载页只写本仓库的发行页；写完会再按客户端同样的规则校验一遍。
 """
@@ -36,10 +35,10 @@ ASSETS = {
 
 
 def read_version(root: Path) -> str:
-    text = (root / "CruxVersion.props").read_text(encoding="utf-8-sig")
+    text = (root / "LingVersion.props").read_text(encoding="utf-8-sig")
     m = re.search(r"<LingVersion[^>]*>\s*([0-9]+\.[0-9]+\.[0-9]+)\s*</LingVersion>", text)
     if not m:
-        sys.exit("无法从 CruxVersion.props 解析版本号（要求 M.m.p 三段数字）")
+        sys.exit("无法从 LingVersion.props 解析版本号（要求 M.m.p 三段数字）")
     return m.group(1)
 
 
@@ -53,8 +52,7 @@ def release_info(tag: str, require_public: bool) -> dict:
         capture_output=True, text=True, encoding="utf-8",
     )
     if out.returncode != 0:
-        sys.exit(f"查不到发行 {tag}（{out.stderr.strip() or '请确认已发行且 gh 已登录'}）。"
-                 "发行页暂时查不了时可用 --force-channels 强制登记。")
+        sys.exit(f"查不到发行 {tag}（{out.stderr.strip() or '请确认已发行且 gh 已登录'}）。")
     data = json.loads(out.stdout)
     state = "草稿" if data.get("isDraft") else "预发布" if data.get("isPrerelease") else ""
     if state:
@@ -146,15 +144,17 @@ def main() -> int:
     ap.add_argument("--ghpages", default=None)
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--push", action="store_true")
-    ap.add_argument("--force-channels", default="")
     args = ap.parse_args()
 
-    root = Path(__file__).resolve().parent.parent
+    script = Path(__file__).resolve()
+    root = script.parents[2] if script.parent.name == "scripts" else script.parents[1]
+    if not args.version and not (root / "LingVersion.props").is_file():
+        ap.error("此工作副本没有 LingVersion.props，请传入 --version")
     version = args.version or read_version(root)
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         sys.exit(f"版本号格式不对：{version}")
     tag = f"v{version}"
-    ghp = Path(args.ghpages) if args.ghpages else root.parent / "Crux-ghpages"
+    ghp = Path(args.ghpages) if args.ghpages else root.parent / "CruxPlayer-gh-pages"
     manifest_path = ghp / "latest.json"
     if not manifest_path.exists():
         sys.exit(f"找不到 {manifest_path}（gh-pages 工作副本不在这里？用 --ghpages 指定）")
@@ -163,12 +163,9 @@ def main() -> int:
     if manifest.get("schema") != 1 or "channels" not in manifest:
         sys.exit("latest.json 格式不对（schema 必须为 1）")
 
-    release_data = None
-    if args.force_channels:
-        present = {ASSETS[c.strip()].format(v=version) for c in args.force_channels.split(",") if c.strip() in ASSETS}
-    else:
-        release_data = release_info(tag, require_public=args.apply)
-        present = {a["name"] for a in release_data.get("assets", [])}
+    release_data = release_info(tag, require_public=args.apply)
+    present = {a["name"] for a in release_data.get("assets", [])
+               if a.get("state") == "uploaded" and (a.get("size") or 0) > 0}
     url = f"https://github.com/{REPO}/releases/tag/{tag}"
 
     changed = []
@@ -188,7 +185,7 @@ def main() -> int:
         changed.append(channel)
         print(f"  登记 {channel:<14} {old or '（新增）'} → {version}")
 
-    release_changed = sync_release_json(ghp, tag, release_data, args.apply) if release_data is not None else False
+    release_changed = sync_release_json(ghp, tag, release_data, args.apply)
     index_changed = sync_index_html(ghp, version, args.apply)
 
     if not changed and not release_changed and not index_changed:
@@ -200,11 +197,11 @@ def main() -> int:
 
     files_to_stage = []
     if changed:
-        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-        # 与客户端同一条规则再校验一遍
         for name, entry in manifest["channels"].items():
-            assert re.fullmatch(r"\d+\.\d+\.\d+", entry["version"]), f"{name} 版本格式错误"
-            assert re.match(rf"^https://github\.com/{REPO}(/|$)", entry["url"]), f"{name} 下载页不是本仓库"
+            if (not re.fullmatch(r"\d+\.\d+\.\d+", entry["version"])
+                    or entry["url"] != f"https://github.com/{REPO}/releases/tag/v{entry['version']}"):
+                sys.exit(f"{name} 的版本或发行链接无效")
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
         files_to_stage.append("latest.json")
     if release_changed:
         files_to_stage.append("release.json")
@@ -214,10 +211,12 @@ def main() -> int:
     def git(*a):
         return subprocess.run(["git", "-C", str(ghp), *a], capture_output=True, text=True, encoding="utf-8")
 
-    git("add", *files_to_stage)
+    staged = git("add", "--", *files_to_stage)
+    if staged.returncode != 0:
+        sys.exit("暂存失败：" + staged.stderr.strip())
     detail = ", ".join(changed) if changed else ", ".join(files_to_stage)
     msg = f"chore: 更新清单 {version}（{detail}）"
-    r = git("commit", "-m", msg)
+    r = git("commit", "-m", msg, "--", *files_to_stage)
     if r.returncode != 0:
         sys.exit("提交失败：" + (r.stdout + r.stderr).strip())
     print(f"\n已在 gh-pages 本地提交：{msg}")
@@ -227,7 +226,7 @@ def main() -> int:
             sys.exit("推送失败：" + (r.stdout + r.stderr).strip())
         print("已推送 gh-pages，几十秒后线上生效。")
     else:
-        print("还没推送。要上线请在 Crux-ghpages 里执行：git push origin gh-pages")
+        print("还没推送。要上线请在 CruxPlayer-gh-pages 里执行：git push origin gh-pages")
     return 0
 
 

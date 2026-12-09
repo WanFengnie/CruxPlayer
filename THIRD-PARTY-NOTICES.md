@@ -1,8 +1,8 @@
 # 第三方开源组件声明
 
-枢音（Crux Player）发行包中随附的下列独立开源组件按其原许可证分发。
+枢音（Crux Player）发行包中随附的下列开源组件按其原许可证分发。
 
-本声明随安装包提供。完整许可文本见 licenses/ 目录（含 SkiaSharp / HarfBuzzSharp native 包与 .NET 运行时自带的第三方声明原文）。各组件版权行以随包 `.nuspec` 的 `<copyright>` 或对应版本的上游许可原文为准。
+发行包随附本声明和 `licenses/` 目录。该目录含 SkiaSharp、HarfBuzzSharp 原生组件及 .NET 运行时的第三方声明。各组件版权以对应版本的上游许可原文为准。
 
 ---
 
@@ -29,7 +29,6 @@
 - 项目：https://github.com/mono/taglib-sharp
 - 许可证：**GNU Lesser General Public License v2.1（LGPL-2.1）**
 - 用途：读取本地音频标签、内嵌封面与内嵌歌词
-- 发行文件：TagLibSharp.dll（独立动态库）
 - 全文：[licenses/LGPL-2.1.txt](licenses/LGPL-2.1.txt)
 
 Copyright © 2006-2007 Brian Nickel；2009-2020 Other contributors.
@@ -39,16 +38,9 @@ NuGet：https://www.nuget.org/packages/TagLibSharp/2.3.0
 
 ### 按 LGPL-2.1 第 6 条说明
 
-1. **显著声明**：本程序使用 TagLib#，该库及其使用受 GNU LGPL-2.1 约束。
-2. **提供许可证**：完整 LGPL-2.1 文本位于发行包 licenses/LGPL-2.1.txt。
-3. **提供库源码**：本项目未修改 TagLibSharp。对应源码可从此处取得（等效提供，LGPL-2.1 §6(d)）：
-   - https://github.com/mono/taglib-sharp/tree/TaglibSharp-2.3.0.0
-   - https://www.nuget.org/packages/TagLibSharp/2.3.0
-4. **替换权**：可将发行目录中的 TagLibSharp.dll 替换为接口兼容的修改版，程序通过运行时加载该 DLL，无需重新编译枢音。
-5. **逆向工程**：仅为调试或替换上述 LGPL 库之目的，允许对与该库的链接进行必要的逆向。
-6. **未修改**：若未来修改了 TagLibSharp 本身，修改部分将按 LGPL-2.1 公开。当前发行未修改该库。
+本程序使用未修改的 TagLibSharp 2.3.0。完整 LGPL-2.1 文本见 [licenses/LGPL-2.1.txt](licenses/LGPL-2.1.txt)。
 
-“枢音”代码不是 TagLib# 的衍生作品，不因使用该库而改为 LGPL 或 GPL。
+使用 NativeAOT 的正式发行将 TagLibSharp 编入程序。发行压缩包内的 `relink/` 目录随附该版本的库源码、供重新链接的应用输入和操作说明。接收者可以为自用修改程序，按随包说明使用接口兼容的修改版库重新链接，并可进行调试此类修改所需的逆向工程。
 
 ---
 
@@ -64,7 +56,7 @@ NuGet：https://www.nuget.org/packages/TagLibSharp/2.3.0
 - **ANGLE**（`av_libglesv2.dll`，随 `Avalonia.Angle.Windows.Natives 2.1.27548.20260419` 分发）—— 把 OpenGL ES 调用转译为 Direct3D 的图形后端，**BSD-3-Clause** —— Copyright 2018 The ANGLE Project Authors，全文 [licenses/ANGLE-BSD-3.txt](licenses/ANGLE-BSD-3.txt)
 - **Tmds.DBus.Protocol** —— D-Bus 协议实现（Tom Deseyn），https://github.com/tmds/Tmds.DBus
 - **MicroCom.Runtime** —— COM 互操作运行时（Copyright © 2021 Nikita Tsukanov），https://github.com/AvaloniaUI/Avalonia
-- **.NET 运行时与 CsWinRT 投影**（Microsoft）—— 自包含发行包内含 `System.*`、`coreclr`、`hostfxr` 等 .NET 运行时文件，以及 `WinRT.Runtime`、`Microsoft.Windows.SDK.NET`
+- **.NET 运行时与 CsWinRT 投影**（Microsoft）—— 自包含发行包含 .NET 运行时组件，按目标平台和发布模式以内嵌代码或独立文件提供。Windows 还使用 `WinRT.Runtime` 和 Windows SDK 投影
   - .NET 运行时自身引入的第三方库声明（ASP.NET / Slicing-by-8 等）见 [licenses/dotnet-runtime-THIRD-PARTY-NOTICES.txt](licenses/dotnet-runtime-THIRD-PARTY-NOTICES.txt)，78,041 B，随 `System.Security.Cryptography.ProtectedData 10.0.12` 包原样附带
 
 ### 第三方音源插件运行时
@@ -75,13 +67,15 @@ NuGet：https://www.nuget.org/packages/TagLibSharp/2.3.0
 
 ### 内嵌字体
 
+- **Inter 3.019** —— 随 Avalonia.Fonts.Inter 内嵌，**SIL Open Font License 1.1**，Copyright 2020 The Inter Project Authors，[许可全文](licenses/Inter-OFL.txt)，[上游版本](https://github.com/rsms/inter/tree/v3.19)
+
 - **Noto Sans SC 2.004** —— 界面与歌词字体，**SIL Open Font License 1.1**，Copyright 2014–2021 Adobe，保留字体名称「Source」，[许可全文](licenses/NotoSansSC-OFL.txt)，[Google Fonts](https://github.com/google/fonts/tree/main/ofl/notosanssc)
 
 ## 5. mecab-ipadic 2.7.0-20070801（日语注音词典）
 
 - 项目：https://github.com/taku910/mecab/tree/master/mecab-ipadic
 - 许可证：**NAIST / ICOT 许可（允许使用、复制、修改与再分发，须附原版权声明与免责条款）**
-- 用途：本地日语注音的分词与读音数据。发行包内不含原始词典文件，而是由 `tools/build_ja_dict.py` 从其 CSV 与 `matrix.def`/`char.def`/`unk.def` 提取表层形、文脈 ID、代价与读音后生成的精简衍生数据，嵌入在 `Crux.Core.dll` 中
+- 用途：本地日语注音的分词与读音数据。发行包内不含原始词典文件，而是由 `tools/build_ja_dict.py` 从其 CSV 与 `matrix.def`/`char.def`/`unk.def` 提取表层形、文脈 ID、代价与读音后生成的精简衍生数据，嵌入曲库核心组件
 - Copyright 2000, 2001, 2002, 2003 Nara Institute of Science and Technology. All Rights Reserved.
 - 全文（含 ICOT Free Software 条款与 NO WARRANTY）：[licenses/IPADIC-NAIST.txt](licenses/IPADIC-NAIST.txt)
 
