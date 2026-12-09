@@ -1,6 +1,6 @@
 # 第三方开源组件声明
 
-泠音乐（Ling Music）发行包中随附的下列独立开源组件按其原许可证分发。
+枢音（Crux Player）发行包中随附的下列独立开源组件按其原许可证分发。
 
 本声明随安装包提供。完整许可文本见 licenses/ 目录（含 SkiaSharp / HarfBuzzSharp native 包与 .NET 运行时自带的第三方声明原文）。各组件版权行以随包 `.nuspec` 的 `<copyright>` 或对应版本的上游许可原文为准。
 
@@ -44,11 +44,11 @@ NuGet：https://www.nuget.org/packages/TagLibSharp/2.3.0
 3. **提供库源码**：本项目未修改 TagLibSharp。对应源码可从此处取得（等效提供，LGPL-2.1 §6(d)）：
    - https://github.com/mono/taglib-sharp/tree/TaglibSharp-2.3.0.0
    - https://www.nuget.org/packages/TagLibSharp/2.3.0
-4. **替换权**：可将发行目录中的 TagLibSharp.dll 替换为接口兼容的修改版，程序通过运行时加载该 DLL，无需重新编译泠音乐。
+4. **替换权**：可将发行目录中的 TagLibSharp.dll 替换为接口兼容的修改版，程序通过运行时加载该 DLL，无需重新编译枢音。
 5. **逆向工程**：仅为调试或替换上述 LGPL 库之目的，允许对与该库的链接进行必要的逆向。
 6. **未修改**：若未来修改了 TagLibSharp 本身，修改部分将按 LGPL-2.1 公开。当前发行未修改该库。
 
-“泠音乐”代码不是 TagLib# 的衍生作品，不因使用该库而改为 LGPL 或 GPL。
+“枢音”代码不是 TagLib# 的衍生作品，不因使用该库而改为 LGPL 或 GPL。
 
 ---
 
@@ -81,7 +81,7 @@ NuGet：https://www.nuget.org/packages/TagLibSharp/2.3.0
 
 - 项目：https://github.com/taku910/mecab/tree/master/mecab-ipadic
 - 许可证：**NAIST / ICOT 许可（允许使用、复制、修改与再分发，须附原版权声明与免责条款）**
-- 用途：本地日语注音的分词与读音数据。发行包内不含原始词典文件，而是由 `tools/build_ja_dict.py` 从其 CSV 与 `matrix.def`/`char.def`/`unk.def` 提取表层形、文脈 ID、代价与读音后生成的精简衍生数据，嵌入在 `Ling.Core.dll` 中
+- 用途：本地日语注音的分词与读音数据。发行包内不含原始词典文件，而是由 `tools/build_ja_dict.py` 从其 CSV 与 `matrix.def`/`char.def`/`unk.def` 提取表层形、文脈 ID、代价与读音后生成的精简衍生数据，嵌入在 `Crux.Core.dll` 中
 - Copyright 2000, 2001, 2002, 2003 Nara Institute of Science and Technology. All Rights Reserved.
 - 全文（含 ICOT Free Software 条款与 NO WARRANTY）：[licenses/IPADIC-NAIST.txt](licenses/IPADIC-NAIST.txt)
 
@@ -101,4 +101,4 @@ Android 版除上述组件外，还在 APK 内捆绑下列库（各个构件以�
 
 ## 与本项目协议的关系
 
-本文件只约束随包分发的第三方库。泠音乐程序本体的使用条件见 [README.md](README.md)「项目协议」。二者冲突时：第三方库按其原许可证执行；程序本体按项目协议执行。
+本文件只约束随包分发的第三方库。枢音程序本体的使用条件见 [README.md](README.md)「项目协议」。二者冲突时：第三方库按其原许可证执行；程序本体按项目协议执行。

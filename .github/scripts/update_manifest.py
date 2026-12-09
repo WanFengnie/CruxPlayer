@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """发行后自动更新 gh-pages 上的 latest.json（更新清单）。
 
-做什么：读 LingVersion.props（或 --version）得到版本号，向 GitHub 查该版本发行（v<版本>）里**实际上传了哪些安装包**，
+做什么：读 CruxVersion.props（或 --version）得到版本号，向 GitHub 查该版本发行（v<版本>）里**实际上传了哪些安装包**，
 只给「安装包已在发行页」的平台渠道登记新版本；还没上传包的渠道保持原样（不会被误提醒更新）。
 
 用法（在仓库根执行）：
@@ -10,8 +10,8 @@
     python tools/update_manifest.py --apply --push  # 同上并推送（闭源项目：推送前请自己确认）
 
 常用选项：
-    --version 2.0.3          不读 LingVersion.props，指定版本（发行必须已是正式发布，草稿 / 预发布加 --apply 会被拒绝）
-    --ghpages ../Ling-ghpages   gh-pages 工作副本（默认就是它）
+    --version 2.0.3          不读 CruxVersion.props，指定版本（发行必须已是正式发布，草稿 / 预发布加 --apply 会被拒绝）
+    --ghpages ../Crux-ghpages   gh-pages 工作副本（默认就是它）
     --force-channels a,b     不查发行页，强制登记这几个渠道（发行页暂时查不了时用）
 
 安全约束：版本只升不降；下载页只写本仓库的发行页；写完会再按客户端同样的规则校验一遍。
@@ -23,23 +23,23 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO = "WanFengnie/LingMusic"
+REPO = "WanFengnie/CruxPlayer"
 
 # 渠道 → 该版本发行里必须出现的安装包文件名（{v} = 版本号）。与 pack_*.ps1 / pack_*.sh 的产物命名一致。
 ASSETS = {
-    "windows-x64": "LingMusic-v{v}.zip",
-    "windows-arm64": "LingMusic-v{v}-win-arm64.zip",
-    "android": "LingMusic-v{v}.apk",
-    "macos-arm64": "LingMusic-v{v}-mac-arm64.dmg",
-    "ios": "LingMusic-v{v}.ipa",
+    "windows-x64": "CruxPlayer-v{v}.zip",
+    "windows-arm64": "CruxPlayer-v{v}-win-arm64.zip",
+    "android": "CruxPlayer-v{v}.apk",
+    "macos-arm64": "CruxPlayer-v{v}-mac-arm64.dmg",
+    "ios": "CruxPlayer-v{v}.ipa",
 }
 
 
 def read_version(root: Path) -> str:
-    text = (root / "LingVersion.props").read_text(encoding="utf-8-sig")
+    text = (root / "CruxVersion.props").read_text(encoding="utf-8-sig")
     m = re.search(r"<LingVersion[^>]*>\s*([0-9]+\.[0-9]+\.[0-9]+)\s*</LingVersion>", text)
     if not m:
-        sys.exit("无法从 LingVersion.props 解析版本号（要求 M.m.p 三段数字）")
+        sys.exit("无法从 CruxVersion.props 解析版本号（要求 M.m.p 三段数字）")
     return m.group(1)
 
 
@@ -154,7 +154,7 @@ def main() -> int:
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         sys.exit(f"版本号格式不对：{version}")
     tag = f"v{version}"
-    ghp = Path(args.ghpages) if args.ghpages else root.parent / "Ling-ghpages"
+    ghp = Path(args.ghpages) if args.ghpages else root.parent / "Crux-ghpages"
     manifest_path = ghp / "latest.json"
     if not manifest_path.exists():
         sys.exit(f"找不到 {manifest_path}（gh-pages 工作副本不在这里？用 --ghpages 指定）")
@@ -227,7 +227,7 @@ def main() -> int:
             sys.exit("推送失败：" + (r.stdout + r.stderr).strip())
         print("已推送 gh-pages，几十秒后线上生效。")
     else:
-        print("还没推送。要上线请在 Ling-ghpages 里执行：git push origin gh-pages")
+        print("还没推送。要上线请在 Crux-ghpages 里执行：git push origin gh-pages")
     return 0
 
 
