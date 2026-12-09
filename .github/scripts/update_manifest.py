@@ -47,9 +47,9 @@ def ver_tuple(v: str):
     return tuple(int(x) for x in v.split("."))
 
 
-def release_assets(tag: str, require_public: bool) -> set:
+def release_info(tag: str, require_public: bool) -> dict:
     out = subprocess.run(
-        ["gh", "release", "view", tag, "--repo", REPO, "--json", "assets,isDraft,isPrerelease"],
+        ["gh", "release", "view", tag, "--repo", REPO, "--json", "assets,body,isDraft,isPrerelease,tagName"],
         capture_output=True, text=True, encoding="utf-8",
     )
     if out.returncode != 0:
@@ -62,7 +62,82 @@ def release_assets(tag: str, require_public: bool) -> set:
         if require_public:
             sys.exit(f"发行 {tag} 还是{state}，不登记（发布为正式发行后再来）。")
         print(f"  注意：发行 {tag} 目前是{state}，下面只是预览；加 --apply 时会拒绝。")
-    return {a["name"] for a in data.get("assets", [])}
+    return data
+
+
+def sync_release_json(ghp: Path, tag: str, release_data: dict, apply: bool) -> bool:
+    """同步 gh-pages/release.json（仅在版本不降级且内容有变化时写入）。"""
+    rel_path = ghp / "release.json"
+    version = tag.lstrip("v")
+    if rel_path.exists():
+        try:
+            old_data = json.loads(rel_path.read_text(encoding="utf-8"))
+            old_tag = str(old_data.get("tag_name") or "").lstrip("v")
+            if re.fullmatch(r"\d+\.\d+\.\d+", old_tag) and ver_tuple(old_tag) > ver_tuple(version):
+                print(f"  跳过 release.json  当前 {old_tag} 比 {version} 新")
+                return False
+        except json.JSONDecodeError:
+            pass
+
+    assets_out = []
+    for a in release_data.get("assets", []):
+        item = {"name": a.get("name"), "size": a.get("size")}
+        if a.get("digest"):
+            item["digest"] = a["digest"]
+        assets_out.append(item)
+
+    new_obj = {
+        "tag_name": release_data.get("tagName") or tag,
+        "body": release_data.get("body") or "",
+        "assets": assets_out,
+    }
+    new_text = json.dumps(new_obj, ensure_ascii=False, indent=2) + "\n"
+    old_text = rel_path.read_text(encoding="utf-8") if rel_path.exists() else ""
+    if new_text == old_text:
+        print(f"  不变 release.json  已是 {tag}")
+        return False
+
+    print(f"  同步 release.json  → {tag}（{len(assets_out)} 个附件）")
+    if apply:
+        rel_path.write_text(new_text, encoding="utf-8", newline="\n")
+    return True
+
+
+def sync_index_html(ghp: Path, version: str, apply: bool) -> bool:
+    """同步 gh-pages/index.html 中的静态版本号标签（softwareVersion 与 heroVerTag）。"""
+    idx_path = ghp / "index.html"
+    if not idx_path.exists():
+        return False
+    text = idx_path.read_text(encoding="utf-8")
+    updated = text
+
+    def replace_ver(pattern: str, repl_fmt: str, src: str) -> str:
+        def _cb(m: re.Match) -> str:
+            cur = m.group(1)
+            if re.fullmatch(r"\d+\.\d+\.\d+", cur) and ver_tuple(cur) > ver_tuple(version):
+                return m.group(0)
+            return repl_fmt.format(v=version)
+        return re.sub(pattern, _cb, src)
+
+    updated = replace_ver(r'"softwareVersion":\s*"([0-9]+\.[0-9]+\.[0-9]+)"', '"softwareVersion": "{v}"', updated)
+    m_hero = re.search(r'<span class="chip" id="heroVerTag">v([0-9]+\.[0-9]+\.[0-9]+)</span>', updated)
+    if m_hero:
+        cur_hero = m_hero.group(1)
+        if ver_tuple(cur_hero) <= ver_tuple(version):
+            updated = re.sub(
+                r'(<span class="chip" id="heroVerTag">v)[0-9]+\.[0-9]+\.[0-9]+(</span>)',
+                rf'\g<1>{version}\g<2>',
+                updated,
+            )
+
+    if updated == text:
+        print(f"  不变 index.html    静态版本已是 {version}")
+        return False
+
+    print(f"  同步 index.html    静态版本 → {version}")
+    if apply:
+        idx_path.write_text(updated, encoding="utf-8", newline="\n")
+    return True
 
 
 def main() -> int:
@@ -88,10 +163,12 @@ def main() -> int:
     if manifest.get("schema") != 1 or "channels" not in manifest:
         sys.exit("latest.json 格式不对（schema 必须为 1）")
 
+    release_data = None
     if args.force_channels:
         present = {ASSETS[c.strip()].format(v=version) for c in args.force_channels.split(",") if c.strip() in ASSETS}
     else:
-        present = release_assets(tag, require_public=args.apply)
+        release_data = release_info(tag, require_public=args.apply)
+        present = {a["name"] for a in release_data.get("assets", [])}
     url = f"https://github.com/{REPO}/releases/tag/{tag}"
 
     changed = []
@@ -111,24 +188,35 @@ def main() -> int:
         changed.append(channel)
         print(f"  登记 {channel:<14} {old or '（新增）'} → {version}")
 
-    if not changed:
-        print("没有需要更新的渠道。")
+    release_changed = sync_release_json(ghp, tag, release_data, args.apply) if release_data is not None else False
+    index_changed = sync_index_html(ghp, version, args.apply)
+
+    if not changed and not release_changed and not index_changed:
+        print("没有需要更新的内容。")
         return 0
     if not args.apply:
         print("\n这是预览。确认无误后加 --apply 写入并在 gh-pages 本地提交。")
         return 0
 
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-    # 与客户端同一条规则再校验一遍
-    for name, entry in manifest["channels"].items():
-        assert re.fullmatch(r"\d+\.\d+\.\d+", entry["version"]), f"{name} 版本格式错误"
-        assert re.match(rf"^https://github\.com/{REPO}(/|$)", entry["url"]), f"{name} 下载页不是本仓库"
+    files_to_stage = []
+    if changed:
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        # 与客户端同一条规则再校验一遍
+        for name, entry in manifest["channels"].items():
+            assert re.fullmatch(r"\d+\.\d+\.\d+", entry["version"]), f"{name} 版本格式错误"
+            assert re.match(rf"^https://github\.com/{REPO}(/|$)", entry["url"]), f"{name} 下载页不是本仓库"
+        files_to_stage.append("latest.json")
+    if release_changed:
+        files_to_stage.append("release.json")
+    if index_changed:
+        files_to_stage.append("index.html")
 
     def git(*a):
         return subprocess.run(["git", "-C", str(ghp), *a], capture_output=True, text=True, encoding="utf-8")
 
-    git("add", "latest.json")
-    msg = f"chore: 更新清单 {version}（{', '.join(changed)}）"
+    git("add", *files_to_stage)
+    detail = ", ".join(changed) if changed else ", ".join(files_to_stage)
+    msg = f"chore: 更新清单 {version}（{detail}）"
     r = git("commit", "-m", msg)
     if r.returncode != 0:
         sys.exit("提交失败：" + (r.stdout + r.stderr).strip())
