@@ -188,8 +188,10 @@
 <details>
 <summary>macOS 首次打开放行说明</summary>
 
-1. 终端执行：`xattr -cr /Applications/Ling.app`，之后双击即可打开 
+1. 将 `CruxPlayer.app` 拖入「应用程序」后，终端执行：`xattr -cr /Applications/CruxPlayer.app`，之后双击即可打开
 2. 或在「应用程序」里右键应用 →「打开」→ 再点「打开」（更换新版本需重做） 
+
+从 Ling 升级时，旧版 `Ling.app` 会保留，新版安装后请从「应用程序」打开 `CruxPlayer.app` 并更新 Dock 中的旧图标
 
 </details>
 
