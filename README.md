@@ -164,12 +164,12 @@
 
 | 平台 | 架构 | 发行包文件名 | 最低系统要求 | 安装方式 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Windows** | x64 | `LingMusic-v*.*.*.zip` | Windows 10 及以上 | 解压后运行 `Ling.exe` |
-| **Windows** | ARM64 | `LingMusic-v*.*.*-win-arm64.zip` | Windows 10 / 11 ARM64 | 解压后运行 `Ling.exe` |
-| **macOS** | Apple Silicon | `LingMusic-v*.*.*-mac-arm64.dmg` | macOS 14.0 及以上 | 打开 `.dmg`，拖入「应用程序」 |
-| **Linux** | x64 | `LingMusic-v*.*.*-linux-x64.tar.gz` | 现代桌面发行版 | 解压后运行 `Ling` |
-| **Android** | ARM64 | `LingMusic-v*.*.*.apk` | Android 8.0 (API 26) 及以上 | 下载 `.apk` 直接安装 |
-| **iOS** | ARM64 | `LingMusic-v*.*.*.ipa` | iOS 15.0 及以上 | 下载 `.ipa` 后通过侧载/自签工具安装 |
+| **Windows** | x64 | `CruxPlayer-v*.*.*.zip` | Windows 10 及以上 | 解压后运行 `CruxPlayer.exe` |
+| **Windows** | ARM64 | `CruxPlayer-v*.*.*-win-arm64.zip` | Windows 10 / 11 ARM64 | 解压后运行 `CruxPlayer.exe` |
+| **macOS** | Apple Silicon | `CruxPlayer-v*.*.*-mac-arm64.dmg` | macOS 14.0 及以上 | 打开 `.dmg`，拖入「应用程序」 |
+| **Linux** | x64 | `CruxPlayer-v*.*.*-linux-x64.tar.gz` | 现代桌面发行版 | 解压后运行 `CruxPlayer` |
+| **Android** | ARM64 | `CruxPlayer-v*.*.*.apk` | Android 8.0 (API 26) 及以上 | 下载 `.apk` 直接安装 |
+| **iOS** | ARM64 | `CruxPlayer-v*.*.*.ipa` | iOS 15.0 及以上 | 下载 `.ipa` 后通过侧载/自签工具安装 |
 
 ### 安全与首次运行提示
 
@@ -179,7 +179,7 @@
 <summary>Windows 安装与 SmartScreen 放行说明</summary>
 
 1. **方式一：解除锁定（推荐，只对本程序生效，当前版本永久）**
-   - 下载到 zip 后，右键 **压缩包** → **属性** → 若底部出现“此文件来自其他计算机…”，勾选 **解除锁定** → **确定**，再解压运行（或对解压目录内的 `Ling.exe` 执行相同操作） 
+   - 下载到 zip 后，右键 **压缩包** → **属性** → 若底部出现“此文件来自其他计算机…”，勾选 **解除锁定** → **确定**，再解压运行（或对解压目录内的 `CruxPlayer.exe` 执行相同操作） 
 2. **方式二：直接放行这一次**
    - 在提示框点 **更多信息 → 仍要运行** 
 
