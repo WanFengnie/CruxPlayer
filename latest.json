@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "onlineSourcesEnabled": false,
+  "onlineSourcesEnabled": true,
   "disabledSources": [],
   "sourceNotice": "",
   "channels": {}
