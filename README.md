@@ -7,13 +7,13 @@
   <p><code>Windows</code> · <code>macOS</code> · <code>Linux</code> · <code>Android</code> · <code>iOS</code></p>
 
   <p>
-    <a href="https://cruxs.net/"><img alt="Website" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/website.svg?v=3" /></a>
-    <a href="https://github.com/WanFengnie/CruxPlayer/releases"><img alt="Download" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/download.svg?v=3" /></a>
+    <a href="https://cruxplayer.cruxs.net/"><img alt="Website" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/website.svg?v=3" /></a>
+    <a href="https://cruxplayer.cruxs.net/#download"><img alt="Download" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/download.svg?v=3" /></a>
     <img alt=".NET 10" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/dotnet.svg?v=3" />
     <img alt="Avalonia 12.1.2" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/avalonia.svg?v=3" />
   </p>
   <p>
-    <sub>完全免费无广告 · 如觉得好用，欢迎点击右上角 <strong>⭐ Star</strong> 或在 <a href="https://afdian.com/a/Wanfengnie"><strong>爱发电</strong></a> 纯自愿赞赏支持</sub>
+    <sub>免费无广告 · 如觉得好用，欢迎点击右上角 <strong>⭐ Star</strong> 或在 <a href="https://afdian.com/a/Wanfengnie"><strong>爱发电</strong></a> 纯自愿赞赏支持</sub>
   </p>
 </div>
 
@@ -160,7 +160,7 @@
 
 ## 下载
 
-> 原始发布渠道仅限 [GitHub Releases](https://github.com/WanFengnie/CruxPlayer/releases) 与 [CRUX 官网](https://cruxs.net/)，其他渠道均为第三方转载，与本项目无关。
+> 原始发布渠道仅限 [CRUX 官网](https://cruxplayer.cruxs.net/) 与 [GitHub Releases](https://github.com/WanFengnie/LingMusic/releases)，其他渠道均为第三方转载，与本项目无关 
 
 | 平台 | 架构 | 发行包文件名 | 最低系统要求 | 安装方式 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -173,31 +173,31 @@
 
 ### 安全与首次运行提示
 
-因个人免费项目未购买商业数字签名证书或加入苹果开发者公证计划，Windows SmartScreen、部分杀毒软件或 macOS Gatekeeper 可能将程序标记为“未知发布者”或拦截运行；程序无任何恶意代码或后台后门，可按对应平台说明放行，或自行上传查毒检测。
+因个人免费项目未购买商业数字签名证书或加入苹果开发者公证计划，Windows SmartScreen、部分杀毒软件或 macOS Gatekeeper 可能将程序标记为“未知发布者”或拦截运行；程序无任何恶意代码或后台后门，可按对应平台说明放行，或自行上传查毒检测 
 
 <details>
 <summary>Windows 安装与 SmartScreen 放行说明</summary>
 
 1. **方式一：解除锁定（推荐，只对本程序生效，当前版本永久）**
-   - 下载到 zip 后，右键 **压缩包** → **属性** → 若底部出现“此文件来自其他计算机…”，勾选 **解除锁定** → **确定**，再解压运行（或对解压目录内的 `Ling.exe` 执行相同操作）。
+   - 下载到 zip 后，右键 **压缩包** → **属性** → 若底部出现“此文件来自其他计算机…”，勾选 **解除锁定** → **确定**，再解压运行（或对解压目录内的 `Ling.exe` 执行相同操作） 
 2. **方式二：直接放行这一次**
-   - 在提示框点 **更多信息 → 仍要运行**。
+   - 在提示框点 **更多信息 → 仍要运行** 
 
 </details>
 
 <details>
 <summary>macOS 首次打开放行说明</summary>
 
-1. 终端执行：`xattr -cr /Applications/Ling.app`，之后双击即可打开。
-2. 或在「应用程序」里右键应用 →「打开」→ 再点「打开」（更换新版本需重做）。
+1. 终端执行：`xattr -cr /Applications/Ling.app`，之后双击即可打开 
+2. 或在「应用程序」里右键应用 →「打开」→ 再点「打开」（更换新版本需重做） 
 
 </details>
 
 <details>
 <summary>iOS 侧载安装提示</summary>
 
-- 本项目暂未上架 App Store，需下载 `.ipa` 后通过侧载 / 自签工具安装。
-- 首次打开若提示「未受信任的开发者」，请在系统「设置 → 通用 → VPN 与设备管理」中信任对应证书。
+- 本项目暂未上架 App Store，需下载 `.ipa` 后通过侧载 / 自签工具安装 
+- 首次打开若提示「未受信任的开发者」，请在系统「设置 → 通用 → VPN 与设备管理」中信任对应证书 
 
 </details>
 
@@ -205,10 +205,10 @@
 
 ## 隐私处理
 
-- **本地数据存储**：播放配置、歌单、本地曲库索引与播放记忆均保存在当前设备本地目录或应用沙箱内；程序不包含任何遥测（Telemetry）、行为追踪或广告代码。
-- **凭据隔离保护**：自定义扩展 Token 或可选平台凭据在 Windows 端采用当前用户范围加密（DPAPI），仅限当前 Windows 用户解密；macOS / Linux / Android / iOS 端均保存在各自系统应用目录或沙箱中。
-- **磁盘读取边界**：仅扫描你明确选定或添加的音乐文件夹，不执行全盘遍历；Android 端拒绝存储权限外不影响扩展功能。
-- **网络通信边界**：网络请求仅用于你主动启用的扩展/在线接口、你手动点击的「联网补全」元数据查询（iTunes / Deezer / LRCLIB / MusicBrainz）及静态版本更新检查，不存在任何订单核验或设备绑定上传。
+- **本地数据存储**：播放配置、歌单、本地曲库索引与播放记忆均保存在当前设备本地目录或应用沙箱内；程序不包含任何遥测（Telemetry）、行为追踪或广告代码 
+- **凭据隔离保护**：自定义扩展 Token 或可选平台凭据在 Windows 端采用当前用户范围加密（DPAPI），仅限当前 Windows 用户解密；macOS / Linux / Android / iOS 端均保存在各自系统应用目录或沙箱中 
+- **磁盘读取边界**：仅扫描你明确选定或添加的音乐文件夹，不执行全盘遍历；Android 端拒绝存储权限外不影响扩展功能 
+- **网络通信边界**：网络请求仅用于你主动启用的扩展/在线接口、你手动点击的「联网补全」元数据查询（iTunes / Deezer / LRCLIB / MusicBrainz）及静态版本更新检查，不存在任何订单核验或设备绑定上传 
 
 ## 数据存储
 
@@ -220,7 +220,7 @@
 | **Android** | `/data/data/io.github.wanfengnie.lingmusic/` | 位于应用私有数据目录；卸载或清除应用数据即可一并删除 |
 | **iOS** | 沙箱 `Library/Application Support/Ling/` | 位于沙箱 `Library/Application Support/Ling/`；本地音乐可放在「文件」App 可见的 `Documents/Music/` |
 
-> 音频缓存目录可在设置中自定义；卸载应用或删除对应数据目录即可清除所有本地数据。
+> 音频缓存目录可在设置中自定义；卸载应用或删除对应数据目录即可清除所有本地数据
 
 ---
 
@@ -237,7 +237,7 @@
 
 ## 使用的开源组件
 
-程序发行包中的独立动态库按其原许可证分发，详见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+程序发行包中的独立动态库按其原许可证分发，详见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) 
 
 | 组件 | 许可 | 用途 |
 | :--- | :--- | :--- |
@@ -250,21 +250,21 @@
 
 ## 版权
 
-**播放器著作权归属**：枢音（Crux Player，原「泠音乐 · Ling Music」）播放器程序本体的架构实现、原创交互界面设计及相关美术资产等软件著作权与知识产权均归属于原作者（[WanFengnie](https://github.com/WanFengnie)）所有。未经原作者书面授权许可，严禁用于任何形式的商业分发、二次打包转售或商业牟利。
+**播放器著作权归属**：枢音（Crux Player，原「泠音乐 · Ling Music」）播放器程序本体的架构实现、原创交互界面设计及相关美术资产等软件著作权与知识产权均归属于原作者（[WanFengnie](https://github.com/WanFengnie)）所有；未经原作者书面授权许可，严禁用于任何形式的商业分发、二次打包转售或商业牟利
 
 ## 第三方音乐与扩展声明
 
-本软件为个人免费本地音乐播放器，仅限个人学习、交流与本地试听使用，严禁用于任何商业用途。
+本软件为个人免费本地音乐播放器，仅限个人学习、交流与本地试听使用，严禁用于任何商业用途
 
-- 高音质与平台会员曲库取决于你在对应平台已取得的账号权限，本软件不提供任何破解、解灰或越权解锁。
-- 所有在线内容（音频、封面、歌词、歌单、用户资料等）相关权利均归各自权利人所有。
-- 软件主体是本地多媒体播放器；可选在线扩展及外部插件接口仅用于个人学习与技术交流，本软件不对第三方数据的合法性、准确性或可用性负责。
-- 如软件内任何资源、开源组件或可选扩展接口涉及版权或合规问题，请通过反馈渠道联系，作者愿意随时配合并立即移除。
+- 高音质与平台会员曲库取决于你在对应平台已取得的账号权限，本软件不提供任何破解、解灰或越权解锁
+- 所有在线内容（音频、封面、歌词、歌单、用户资料等）相关权利均归各自权利人所有
+- 软件主体是本地多媒体播放器；可选在线扩展及外部插件接口仅用于个人学习与技术交流，本软件不对第三方数据的合法性、准确性或可用性负责
+- 如软件内任何资源、开源组件或可选扩展接口涉及版权或合规问题，请通过反馈渠道联系，愿意随时配合立即移除
 
 ## 使用协议与免责
 
-1. **数据来源**：本软件本身不生产音频文件；可选在线或扩展接口仅按用户启用与请求向对应服务获取信息，能否播放及内容归属以对应服务方为准；本地曲库、歌单与标签由用户自行管理。
-2. **版权与合规**：使用过程中可能缓存封面、歌词或凭据等数据。如权利方认为存在不妥或侵权，请联系处理，作者将配合删除相关能力或内容。
-3. **免责声明**：因使用或无法使用本软件造成的任何直接、间接、偶然或结果性损害由使用者自行承担。
-4. **使用限制**：禁止在违反当地法律法规的情况下使用本软件，禁止用于破解、盗链牟利、批量爬取、商业分发或任何侵犯版权的行为。
-5. **接受协议**：下载、运行或使用本软件，即代表你已知悉并同意上述声明与条款。
+1. **数据来源**：本软件本身不生产音频文件；可选在线或扩展接口仅按用户启用与请求向对应服务获取信息，能否播放及内容归属以对应服务方为准；本地曲库、歌单与标签由用户自行管理
+2. **版权与合规**：使用过程中可能缓存封面、歌词或凭据等数据 如权利方认为存在不妥或侵权，请联系处理，作者将配合删除相关能力或内容
+3. **免责声明**：因使用或无法使用本软件造成的任何直接、间接、偶然或结果性损害由使用者自行承担
+4. **使用限制**：禁止在违反当地法律法规的情况下使用本软件，禁止用于破解、盗链牟利、批量爬取、商业分发或任何侵犯版权的行为
+5. **接受协议**：下载、运行或使用本软件，即代表你已知悉并同意上述声明与条款
