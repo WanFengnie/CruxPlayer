@@ -56,7 +56,7 @@
 - **移动端（Android / iOS）**：适配手机、平板、折叠屏及悬停形态，支持高刷新率屏幕、系统安全区自适应，以及 **2×2 / 4×2 桌面音乐小组件**。
 
 ### 开放扩展（可选）
-- 本地播放可完全离线使用，不内置任何在线音乐平台源。可通过标准 **HTTP REST**、本地或远程 **JS**、**MusicFree 订阅**接入自建曲库、NAS 与个人扩展服务。
+- 本地播放与曲库管理可完全离线使用；同时支持通过标准 **HTTP REST**、本地或远程 **JS**、**MusicFree 订阅**按需接入自建曲库与个人扩展服务。
 
 ---
 
@@ -128,11 +128,11 @@
 
 | 平台 | 配置、歌单与播放记忆 | 本地曲库索引与缓存 |
 | :--- | :--- | :--- |
-| **Windows** | `%LOCALAPPDATA%\CruxPlayer\settings.json` | `%LOCALAPPDATA%\CruxPlayer\local_library.json`、`covers`、`imgcache` |
-| **macOS** | `~/Library/Application Support/CruxPlayer/settings.json` | `~/Library/Application Support/CruxPlayer/`（索引与 `covers`、`imgcache`） |
-| **Linux** | `~/.local/share/CruxPlayer/settings.json` | `~/.local/share/CruxPlayer/`（索引与 `covers`、`imgcache`） |
-| **Android** | 应用私有数据目录（`/data/data/net.cruxs.player/`） | 位于应用私有数据目录；卸载或清除应用数据即可一并删除 |
-| **iOS** | 沙箱 `Library/Application Support/CruxPlayer/` | 位于沙箱 `Library/Application Support/CruxPlayer/`；本地音乐可放进「文件」App 可见的 `Documents/Music/` |
+| **Windows** | `%LOCALAPPDATA%\LingMusic\settings.json` | `%LOCALAPPDATA%\LingMusic\local_library.json`、`covers`、`imgcache` |
+| **macOS** | `~/Library/Application Support/LingMusic/settings.json` | `~/Library/Application Support/LingMusic/`（索引与 `covers`、`imgcache`） |
+| **Linux** | `~/.local/share/LingMusic/settings.json` | `~/.local/share/LingMusic/`（索引与 `covers`、`imgcache`） |
+| **Android** | 应用私有数据目录（`/data/data/io.github.wanfengnie.lingmusic/`） | 位于应用私有数据目录；卸载或清除应用数据即可一并删除 |
+| **iOS** | 沙箱 `Library/Application Support/LingMusic/` | 位于沙箱 `Library/Application Support/LingMusic/`；本地音乐可放进「文件」App 可见的 `Documents/Music/` |
 
 > 音频缓存目录可在设置中自定义；卸载应用或删除对应数据目录即可清除所有本地数据。
 
@@ -142,8 +142,8 @@
   侧边栏内置「歌曲标签」与「文件管理」工作台：支持全字段深度标签读写、封面更换、批量写入、文件名解析与保存重命名，并支持通过 iTunes / Deezer / LRCLIB / MusicBrainz 公开接口自动补全元数据与歌词。
 - **软件收费吗？**
   **完全免费。** 本地无损播放、歌曲标签管理、文件管理、3D 唱片盒材质、音质徽章、液态玻璃歌词卡片与开放扩展等**所有功能与界面装饰均全部免费开放**。如果觉得好用，欢迎点亮 GitHub Star 或通过 [爱发电](https://afdian.com/a/Wanfengnie) 进行纯粹自愿的赞赏（不绑定任何权益）。
-- **与旧版「泠音乐 · Ling Music」能同时安装吗？**
-  可以。全端包名、进程名与本地数据目录已完全隔离，可共存运行、互不覆盖。
+- **可以直接覆盖升级旧版「泠音乐 · Ling Music」吗？**
+  可以。枢音沿用原应用包名与本地数据目录，直接覆盖安装即可无缝继承原有的本地曲库索引、歌单、偏好设置与播放记忆。
 
 ## 反馈
 
