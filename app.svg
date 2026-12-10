@@ -1,34 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <!-- 烟熏黑曜石液态玻璃渐变（兼顾浅色与深色背景对比度） -->
-    <linearGradient id="cruxGlass" x1="15%" y1="0%" x2="85%" y2="100%">
+    <clipPath id="squircle">
+      <path d="M 256,0 C 390,0 439,0 475.5,36.5 C 512,73 512,122 512,256 C 512,390 512,439 475.5,475.5 C 439,512 390,512 256,512 C 122,512 73,512 36.5,475.5 C 0,439 0,390 0,256 C 0,122 0,73 36.5,36.5 C 73,0 122,0 256,0 Z"/>
+    </clipPath>
+    <linearGradient id="bgWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDFDFE"/>
+      <stop offset="100%" stop-color="#F1F3F6"/>
+    </linearGradient>
+    <linearGradient id="barObsidian" x1="20%" y1="0%" x2="80%" y2="100%">
       <stop offset="0%" stop-color="#141820"/>
-      <stop offset="55%" stop-color="#27323E"/>
+      <stop offset="60%" stop-color="#27323E"/>
       <stop offset="100%" stop-color="#45586B"/>
     </linearGradient>
-    <!-- 底部微妙光学色散内壁高光 -->
-    <linearGradient id="cruxDispersion" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFC65C" stop-opacity="0.55"/>
-      <stop offset="50%" stop-color="#80D8FF" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#40C4FF" stop-opacity="0.55"/>
-    </linearGradient>
-    <!-- 顶部受光面 1px 玻璃高光丝线 -->
-    <linearGradient id="cruxRim" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#80D8FF" stop-opacity="0.35"/>
-    </linearGradient>
+    <radialGradient id="siriGlowL" cx="35%" cy="62%" r="34%">
+      <stop offset="0%" stop-color="#FFC75C" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#FFC75C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="siriGlowR" cx="65%" cy="62%" r="34%">
+      <stop offset="0%" stop-color="#47D6FF" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#47D6FF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="barShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.14"/>
+    </filter>
   </defs>
 
-  <!-- 纯前景 5 根星芒频谱（透明背景，无任何底板与外阴影，占画布 82% 饱满居中） -->
-  <g>
-    <!-- 中央主音柱 -->
-    <rect x="229" y="46" width="54" height="420" rx="27" fill="url(#cruxGlass)" stroke="url(#cruxRim)" stroke-width="2"/>
-    <!-- 次侧双音柱 -->
-    <rect x="139" y="130" width="52" height="252" rx="26" fill="url(#cruxGlass)" stroke="url(#cruxRim)" stroke-width="2"/>
-    <rect x="321" y="130" width="52" height="252" rx="26" fill="url(#cruxGlass)" stroke="url(#cruxRim)" stroke-width="2"/>
-    <!-- 外侧双星点 -->
-    <rect x="49"  y="218" width="50" height="76"  rx="25" fill="url(#cruxGlass)" stroke="url(#cruxRim)" stroke-width="2"/>
-    <rect x="413" y="218" width="50" height="76"  rx="25" fill="url(#cruxGlass)" stroke="url(#cruxRim)" stroke-width="2"/>
+  <g clip-path="url(#squircle)">
+    <rect x="0" y="0" width="512" height="512" fill="url(#bgWhite)"/>
+    <rect x="0" y="0" width="512" height="512" fill="url(#siriGlowL)"/>
+    <rect x="0" y="0" width="512" height="512" fill="url(#siriGlowR)"/>
+
+    <!-- 5 根 65% 黄金比例星芒频谱 -->
+    <g fill="url(#barObsidian)" filter="url(#barShadow)">
+      <rect x="234.5" y="106" width="43" height="300" rx="21.5"/>
+      <rect x="171"   y="165" width="40" height="182" rx="20"/>
+      <rect x="301"   y="165" width="40" height="182" rx="20"/>
+      <rect x="108"   y="229" width="38" height="54"  rx="19"/>
+      <rect x="366"   y="229" width="38" height="54"  rx="19"/>
+    </g>
   </g>
 </svg>
