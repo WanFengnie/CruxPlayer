@@ -3,7 +3,7 @@
 
   <h1>枢音 · Crux Player</h1>
 
-  <p>纯原生渲染的现代跨平台无损音乐播放器（原「泠音乐 · Ling Music」）</p>
+  <p>原生现代化的跨平台音乐播放器（原「泠音乐 · Ling Music」）</p>
   <p><code>Windows</code> · <code>macOS</code> · <code>Linux</code> · <code>Android</code> · <code>iOS</code></p>
 
   <p>
