@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/icon.png?v=2" width="112" alt="枢音 Crux Player" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/icon.png?v=2" width="112" alt="枢音 Crux Player" />
 
   <h1>枢音 · Crux Player</h1>
 
@@ -7,10 +7,10 @@
   <p><code>Windows</code> · <code>macOS</code> · <code>Linux</code> · <code>Android</code> · <code>iOS</code></p>
 
   <p>
-    <a href="https://cruxplayer.cruxs.net/"><img alt="Website" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/website.svg?v=3" /></a>
-    <a href="https://cruxplayer.cruxs.net/#download"><img alt="Download" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/download.svg?v=3" /></a>
-    <img alt=".NET 10" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/dotnet.svg?v=3" />
-    <img alt="Avalonia 12.1.2" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/avalonia.svg?v=3" />
+    <a href="https://cruxplayer.cruxs.net/"><img alt="Website" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/website.svg?v=3" /></a>
+    <a href="https://cruxplayer.cruxs.net/#download"><img alt="Download" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/download.svg?v=3" /></a>
+    <img alt=".NET 10" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/dotnet.svg?v=3" />
+    <img alt="Avalonia 12.1.2" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/avalonia.svg?v=3" />
   </p>
   <p>
     <sub>免费无广告 · 如觉得好用，欢迎点击右上角 <strong>⭐ Star</strong> 或在 <a href="https://afdian.com/a/Wanfengnie"><strong>爱发电</strong></a> 纯自愿赞赏支持</sub>
@@ -31,12 +31,12 @@
 ### 桌面端（Windows / macOS / Linux）
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-np-rounded.webp" width="49%" alt="播放页 · 圆角封面" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-np-vinyl.webp" width="49%" alt="播放页 · 黑胶唱片" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-main-island-cover.webp" width="49%" alt="浮岛 · 封面取色" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-main-canvas-list.webp" width="49%" alt="画布（Beta）" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-main-island-light.webp" width="49%" alt="主界面 · 浅色" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-main-island-dark.webp" width="49%" alt="主界面 · 深色" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-np-rounded.webp" width="49%" alt="播放页 · 圆角封面" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-np-vinyl.webp" width="49%" alt="播放页 · 黑胶唱片" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-main-island-cover.webp" width="49%" alt="浮岛 · 封面取色" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-main-canvas-list.webp" width="49%" alt="画布（Beta）" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-main-island-light.webp" width="49%" alt="主界面 · 浅色" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-main-island-dark.webp" width="49%" alt="主界面 · 深色" />
 </p>
 
 <details>
@@ -44,41 +44,41 @@
 
 #### 整体 UI 与背景风格
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-compare-sand.webp" width="49%" alt="流沙背景" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-compare-flow.webp" width="49%" alt="流光背景" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-compare-sand.webp" width="49%" alt="流沙背景" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-compare-flow.webp" width="49%" alt="流光背景" />
 </p>
 
 #### 播放页外观
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-np-pixel.webp" width="49%" alt="播放页 · 像素" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-np-sand.webp" width="49%" alt="播放页 · 流沙" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-np-pixel.webp" width="49%" alt="播放页 · 像素" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-np-sand.webp" width="49%" alt="播放页 · 流沙" />
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-np-solid.webp" width="49%" alt="播放页 · 流光" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-np-solid.webp" width="49%" alt="播放页 · 流光" />
 </p>
 
 #### 歌词舞台特效
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-stage-flow.webp" width="49%" alt="舞台 · 流光" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-stage-neon.webp" width="49%" alt="舞台 · 霓虹" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-stage-flow.webp" width="49%" alt="舞台 · 流光" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-stage-neon.webp" width="49%" alt="舞台 · 霓虹" />
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-stage-typewriter.webp" width="49%" alt="舞台 · 打字机" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-stage-scatter.webp" width="49%" alt="舞台 · 星散" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-stage-typewriter.webp" width="49%" alt="舞台 · 打字机" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-stage-scatter.webp" width="49%" alt="舞台 · 星散" />
 </p>
 
 #### 玻璃材质与参数调节
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-glass-live-default.webp" width="49%" alt="毛玻璃 · 默认" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-glass-live-clear.webp" width="49%" alt="毛玻璃 · 高透" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-glass-live-default.webp" width="49%" alt="毛玻璃 · 默认" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-glass-live-clear.webp" width="49%" alt="毛玻璃 · 高透" />
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-glass-live-frost.webp" width="49%" alt="毛玻璃 · 磨砂" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-glass-liquid-default.webp" width="49%" alt="液态玻璃 · 默认" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-glass-live-frost.webp" width="49%" alt="毛玻璃 · 磨砂" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-glass-liquid-default.webp" width="49%" alt="液态玻璃 · 默认" />
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-glass-liquid-frost.webp" width="49%" alt="液态玻璃 · 磨砂" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-glass-liquid-clear.webp" width="49%" alt="液态玻璃 · 强折射" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-glass-liquid-frost.webp" width="49%" alt="液态玻璃 · 磨砂" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-glass-liquid-clear.webp" width="49%" alt="液态玻璃 · 强折射" />
 </p>
 
 </details>
@@ -86,26 +86,26 @@
 ### 手机端（Android / iOS）
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-np-rounded.webp" width="24%" alt="手机端播放页 · 圆角" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-lyrics-ruby.webp" width="24%" alt="手机端歌词与注音" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-playlist-cover.webp" width="24%" alt="手机端 · 封面取色" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-home-canvas.webp" width="24%" alt="手机端首页 · 画布" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-phone-np-rounded.webp" width="24%" alt="手机端播放页 · 圆角" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-phone-lyrics-ruby.webp" width="24%" alt="手机端歌词与注音" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-phone-playlist-cover.webp" width="24%" alt="手机端 · 封面取色" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-phone-home-canvas.webp" width="24%" alt="手机端首页 · 画布" />
 </p>
 
 <details>
 <summary>展开查看更多手机端截图</summary>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-ios-island.webp" width="24%" alt="iOS · 灵动岛实时活动" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-playlist-light.webp" width="24%" alt="手机端 · 浅色模式" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-playlist-dark.webp" width="24%" alt="手机端 · 纯黑模式" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-lyrics-karaoke.webp" width="24%" alt="手机端歌词 · 逐字扫光" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-np-vinyl.webp" width="24%" alt="手机端播放页 · 黑胶唱片" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-np-pixel.webp" width="24%" alt="手机端播放页 · 像素" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-menu.webp" width="24%" alt="手机端 · 歌曲菜单" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-queue.webp" width="24%" alt="手机端播放队列" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-lyrics-sand.webp" width="24%" alt="手机端歌词 · 流沙背景" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-lyrics-flow.webp" width="24%" alt="手机端歌词 · 流光背景" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-phone-ios-island.webp" width="24%" alt="iOS · 灵动岛实时活动" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-phone-playlist-light.webp" width="24%" alt="手机端 · 浅色模式" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-phone-playlist-dark.webp" width="24%" alt="手机端 · 纯黑模式" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-phone-lyrics-karaoke.webp" width="24%" alt="手机端歌词 · 逐字扫光" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-phone-np-vinyl.webp" width="24%" alt="手机端播放页 · 黑胶唱片" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-phone-np-pixel.webp" width="24%" alt="手机端播放页 · 像素" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-phone-menu.webp" width="24%" alt="手机端 · 歌曲菜单" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-phone-queue.webp" width="24%" alt="手机端播放队列" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-phone-lyrics-sand.webp" width="24%" alt="手机端歌词 · 流沙背景" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-phone-lyrics-flow.webp" width="24%" alt="手机端歌词 · 流光背景" />
 </p>
 
 </details>
@@ -113,16 +113,16 @@
 ### 平板与折叠屏
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-tablet-split.webp" width="49%" alt="大屏播放" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-tablet-lyrics.webp" width="49%" alt="大屏歌词舞台" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-tablet-split.webp" width="49%" alt="大屏播放" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-tablet-lyrics.webp" width="49%" alt="大屏歌词舞台" />
 </p>
 
 <details>
 <summary>展开查看更多平板与折叠屏截图</summary>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-tablet-playlist.webp" width="49%" alt="大屏歌单列表" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-tablet-hover.webp" width="49%" alt="折叠屏悬停" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-tablet-playlist.webp" width="49%" alt="大屏歌单列表" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-tablet-hover.webp" width="49%" alt="折叠屏悬停" />
 </p>
 
 </details>
@@ -160,7 +160,7 @@
 
 ## 下载
 
-> 原始发布渠道仅限 [CRUX 官网](https://cruxplayer.cruxs.net/) 与 [GitHub Releases](https://github.com/WanFengnie/LingMusic/releases)，其他渠道均为第三方转载，与本项目无关 
+> 原始发布渠道仅限 [CRUX 官网](https://cruxplayer.cruxs.net/) 与 [GitHub Releases](https://github.com/WanFengnie/CruxPlayer/releases)，其他渠道均为第三方转载，与本项目无关 
 
 | 平台 | 架构 | 发行包文件名 | 最低系统要求 | 安装方式 |
 | :--- | :--- | :--- | :--- | :--- |
