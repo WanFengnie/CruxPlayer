@@ -20,7 +20,7 @@ try {
 <meta name="theme-color" content="#EDEEF0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
 <meta name="google-site-verification" content="UYmXcX9xkuFKrh8Redz8rt_AiE0zHiDmEjh4b6gQNzs" />
-<link rel="canonical" href="https://cruxs.net/">
+<link rel="canonical" href="https://cruxplayer.cruxs.net/">
 <link rel="icon" type="image/svg+xml" href="app.svg?v=2">
 <link rel="alternate icon" href="favicon.ico?v=2">
 <link rel="apple-touch-icon" href="app.png?v=2">
@@ -30,19 +30,19 @@ try {
 <meta property="og:site_name" content="枢音 Crux Player">
 <meta property="og:title" content="枢音 Crux Player — 纯原生跨平台本地无损音乐播放器">
 <meta property="og:description" content="Avalonia 原生渲染，免费支持 Windows、Android、macOS 与 iOS。无损本地曲库、逐字与日文注音歌词、九种舞台特效、扁平/浮岛/画布风格。">
-<meta property="og:image" content="https://cruxs.net/app.png?v=2">
+<meta property="og:image" content="https://cruxplayer.cruxs.net/app.png?v=2">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="1024">
 <meta property="og:image:alt" content="枢音 Crux Player 图标">
-<meta property="og:url" content="https://cruxs.net/">
+<meta property="og:url" content="https://cruxplayer.cruxs.net/">
 <meta property="og:locale" content="zh_CN">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="枢音 Crux Player — 纯原生跨平台本地无损音乐播放器">
 <meta name="twitter:description" content="Avalonia 原生渲染，覆盖 Windows、Android、macOS 与 iOS。无损本地曲库、逐字歌词与日文注音、九种舞台特效，免费下载。">
-<meta name="twitter:image" content="https://cruxs.net/app.png?v=2">
+<meta name="twitter:image" content="https://cruxplayer.cruxs.net/app.png?v=2">
 <meta name="twitter:image:alt" content="枢音 Crux Player 图标">
 
 <script type="application/ld+json">
@@ -51,15 +51,15 @@ try {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://cruxs.net/#website",
+      "@id": "https://cruxplayer.cruxs.net/#website",
       "name": "枢音 Crux Player",
       "alternateName": ["枢音", "Crux Player"],
-      "url": "https://cruxs.net/",
+      "url": "https://cruxplayer.cruxs.net/",
       "inLanguage": "zh-CN"
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://cruxs.net/#app",
+      "@id": "https://cruxplayer.cruxs.net/#app",
       "name": "枢音 Crux Player",
       "alternateName": ["枢音", "Crux Player"],
       "softwareVersion": "1.0.0",
@@ -86,8 +86,8 @@ try {
         "倍速播放、定时关闭、无缝播放、音量均衡、均衡器与 Windows 音频独占 / Android USB 解码器直出",
         "桌面歌词与迷你播放器窗口（Windows / macOS）"
       ],
-      "image": "https://cruxs.net/app.png?v=2",
-      "url": "https://cruxs.net/",
+      "image": "https://cruxplayer.cruxs.net/app.png?v=2",
+      "url": "https://cruxplayer.cruxs.net/",
       "downloadUrl": "https://github.com/WanFengnie/CruxPlayer/releases",
       "installUrl": "https://github.com/WanFengnie/CruxPlayer/releases",
       "releaseNotes": "https://github.com/WanFengnie/CruxPlayer/releases",
@@ -1759,7 +1759,7 @@ try {
     <img class="hero-icon" src="app.png?v=2" alt="枢音 Crux Player">
     <h1>枢音</h1>
     <p class="subtitle-en">Crux Player</p>
-    <p class="lead">纯原生渲染的现代跨平台本地音乐播放器</p>
+    <p class="lead">原生现代化的跨平台音乐播放器</p>
 
     <div class="platform-row hero-tags" aria-label="版本与授权信息">
       <span class="chip" id="heroVerTag">v3.0.0</span>
@@ -2010,8 +2010,20 @@ try {
     <div class="bento">
       <article class="card bento-card">
         <span class="bento-tag">Library</span>
-        <h3>本地播放</h3>
-        <p>支持主流音频格式： FLAC、WAV、AIFF、APE、MP3、AAC / M4A、OPUS、OGG、WMA；支持编辑音频标签并写回文件</p>
+        <h3>本地播放与格式兼容</h3>
+        <p>支持 FLAC、WAV、AIFF、APE、MP3、AAC / M4A、OPUS、OGG、WMA 等常见格式，并扩展 DSD（<code>.dsf</code> / <code>.dff</code>）、WavPack、Musepack、TrueAudio、Matroska 音频等容器（实际可用解码方式随平台而异）；扩展名写错的文件会按内容嗅探真实格式</p>
+      </article>
+
+      <article class="card bento-card">
+        <span class="bento-tag">Tags &amp; Files</span>
+        <h3>歌曲标签与文件管理</h3>
+        <p>独立「歌曲标签」工作台支持单曲或批量写入专辑、艺人、流派、年份、作曲与音轨/碟片号，可换内嵌封面、导入 <code>.lrc</code>、从「歌手 - 歌名」文件名解析并据此重命名文件；「文件管理」页可按目录浏览已收录曲库、增删文件夹与手动刷新；联网可选用 iTunes（中/日/美区）、Deezer、LRCLIB 与 MusicBrainz 补全资料</p>
+      </article>
+
+      <article class="card bento-card">
+        <span class="bento-tag">Collector</span>
+        <h3>3D 唱片墙与材质</h3>
+        <p>首页支持标准 / 展架 / 弧墙三种排布，唱片呈现为带厚度的 CD 盒，封面、透明边缘、侧脊与高光随浏览角度变化；唱片盒可选透明光学、烟熏黑曜、极简磨砂，层板可选默认、拉丝阳极银与胡桃木；本地歌曲按实际音频规格显示 HQ / SQ / Hi-Res 音质徽章</p>
       </article>
 
       <article class="card bento-card">
@@ -2058,7 +2070,7 @@ try {
     </div>
 
     <div class="dl-grid">
-      <article class="card dl-card" data-channel="windows-x64" data-asset="LingMusic-v{ver}.zip">
+      <article class="card dl-card" data-channel="windows-x64" data-asset="CruxPlayer-v{ver}.zip">
         <div>
           <h3>Windows</h3>
           <div class="dl-arch">x64</div>
@@ -2068,7 +2080,7 @@ try {
         <a class="dl-btn" href="https://github.com/WanFengnie/CruxPlayer/releases/latest" rel="noopener">下载最新版</a>
       </article>
 
-      <article class="card dl-card" data-channel="windows-arm64" data-asset="LingMusic-v{ver}-win-arm64.zip">
+      <article class="card dl-card" data-channel="windows-arm64" data-asset="CruxPlayer-v{ver}-win-arm64.zip">
         <div>
           <h3>Windows</h3>
           <div class="dl-arch">ARM64</div>
@@ -2078,7 +2090,7 @@ try {
         <a class="dl-btn" href="https://github.com/WanFengnie/CruxPlayer/releases/latest" rel="noopener">下载最新版</a>
       </article>
 
-      <article class="card dl-card" data-channel="android" data-asset="LingMusic-v{ver}.apk">
+      <article class="card dl-card" data-channel="android" data-asset="CruxPlayer-v{ver}.apk">
         <div>
           <h3>Android</h3>
           <div class="dl-arch">ARM64</div>
@@ -2088,7 +2100,7 @@ try {
         <a class="dl-btn" href="https://github.com/WanFengnie/CruxPlayer/releases/latest" rel="noopener">下载最新版</a>
       </article>
 
-      <article class="card dl-card" data-channel="macos-arm64" data-asset="LingMusic-v{ver}-mac-arm64.dmg">
+      <article class="card dl-card" data-channel="macos-arm64" data-asset="CruxPlayer-v{ver}-mac-arm64.dmg">
         <div>
           <h3>macOS</h3>
           <div class="dl-arch">仅 Apple Silicon</div>
@@ -2098,7 +2110,7 @@ try {
         <a class="dl-btn" href="https://github.com/WanFengnie/CruxPlayer/releases/latest" rel="noopener">下载最新版</a>
       </article>
 
-      <article class="card dl-card" data-channel="ios" data-asset="LingMusic-v{ver}.ipa">
+      <article class="card dl-card" data-channel="ios" data-asset="CruxPlayer-v{ver}.ipa">
         <div>
           <h3>iOS</h3>
           <div class="dl-arch">ARM64</div>
@@ -2110,6 +2122,14 @@ try {
     </div>
 
     <div class="dl-notes">
+      <details class="note-box" open>
+        <summary>从旧版「泠音乐 · Ling Music」升级说明</summary>
+        <div class="note-body">
+          3.0 起软件更名为<strong>枢音 Crux Player</strong>，安装包与可执行文件同步改为 <code>CruxPlayer</code> 命名，但<strong>沿用原应用包名与本地数据目录</strong>，直接覆盖安装即可继承原有本地曲库索引、歌单、偏好设置与播放记忆，无需重新导入<br>
+          Windows / Android 覆盖安装后桌面图标与名称即更新；macOS 旧版 <code>Ling.app</code> 会保留，安装后请从「应用程序」打开 <code>CruxPlayer.app</code> 并更新 Dock 图标
+        </div>
+      </details>
+
       <details class="note-box">
         <summary>Windows 首次运行提示</summary>
         <div class="note-body">
@@ -2208,7 +2228,7 @@ try {
           </div>
           <p>如果枢音对你有帮助，欢迎到 GitHub 点亮一颗 Star，让更多喜欢本地无损播放器的朋友看到它</p>
         </div>
-        <a class="btn btn-ghost" href="https://github.com/WanFengnie/CruxPlayer" target="_blank" rel="noopener">前往 GitHub 点 Star</a>
+        <a class="btn btn-primary" href="https://github.com/WanFengnie/CruxPlayer" target="_blank" rel="noopener">前往 GitHub 点 Star</a>
       </div>
       <div class="card sponsor-card">
         <div>
@@ -2238,8 +2258,8 @@ try {
     </div>
   </div>
   <div class="wrap foot-legal">
-    本软件主体为本地音乐播放器，核心本地播放功能免费使用，著作权归 <a href="https://github.com/WanFengnie" rel="noopener">WanFengnie（镜花水月）</a> 所有，严禁未经许可的商业分发、二次打包或牟利；如软件内任何资源、开源组件或可选扩展接口涉及版权或合规问题，作者愿意随时配合并立即移除<br>致谢第三方开源组件：<a href="https://github.com/AvaloniaUI/Avalonia" rel="noopener">Avalonia UI</a>（MIT）、<a href="https://github.com/naudio/NAudio" rel="noopener">NAudio</a>（MIT）、<a href="https://github.com/mono/taglib-sharp" rel="noopener">TagLibSharp</a>（LGPL-2.1）、<a href="https://github.com/taku910/mecab/tree/master/mecab-ipadic" rel="noopener">mecab-ipadic</a>（NAIST / ICOT）、<a href="https://github.com/mono/SkiaSharp" rel="noopener">SkiaSharp / HarfBuzzSharp</a>（MIT）、ANGLE（BSD-3-Clause）、AndroidX（Apache-2.0）及 .NET 运行时等，随包组件按各自原许可证执行，详见
-    <a href="https://github.com/WanFengnie/CruxPlayer/blob/main/THIRD-PARTY-NOTICES.md" rel="noopener">THIRD-PARTY-NOTICES.md</a>。本软件按现状提供，完整协议与免责边界见
+    本软件主体为本地音乐播放器，核心本地播放功能免费使用，著作权归 <a href="https://github.com/WanFengnie" rel="noopener">WanFengnie（镜花水月）</a> 所有，严禁未经许可的商业分发、二次打包或牟利<br>如软件内任何资源、开源组件或可选扩展接口涉及版权或合规问题，作者愿意随时配合并立即移除<br>致谢第三方开源组件：<a href="https://github.com/AvaloniaUI/Avalonia" rel="noopener">Avalonia UI</a>（MIT）、<a href="https://github.com/naudio/NAudio" rel="noopener">NAudio</a>（MIT）、<a href="https://github.com/mono/taglib-sharp" rel="noopener">TagLibSharp</a>（LGPL-2.1）、<a href="https://github.com/taku910/mecab/tree/master/mecab-ipadic" rel="noopener">mecab-ipadic</a>（NAIST / ICOT）、<a href="https://github.com/mono/SkiaSharp" rel="noopener">SkiaSharp / HarfBuzzSharp</a>（MIT）、ANGLE（BSD-3-Clause）、AndroidX（Apache-2.0）及 .NET 运行时等，随包组件按各自原许可证执行，详见
+    <a href="https://github.com/WanFengnie/CruxPlayer/blob/main/THIRD-PARTY-NOTICES.md" rel="noopener">THIRD-PARTY-NOTICES.md</a>; 本软件按现状提供，完整协议与免责边界见
     <a href="https://github.com/WanFengnie/CruxPlayer#%E9%A1%B9%E7%9B%AE%E5%8D%8F%E8%AE%AE" rel="noopener">项目协议</a>
   </div>
 </footer>
