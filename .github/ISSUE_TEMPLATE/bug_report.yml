@@ -1,0 +1,48 @@
+name: 问题反馈（Bug Report）
+description: 反馈使用过程中遇到的崩溃、界面异常或播放问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！本仓库仅承载发行包与文档，请尽可能完整填写以下信息以便定位问题。
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 运行平台
+      options:
+        - Windows (x64)
+        - Windows (ARM64)
+        - macOS (Apple Silicon)
+        - Linux (x64)
+        - Android
+        - iOS
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 软件版本
+      placeholder: 例如：v3.0.0
+    validations:
+      required: true
+  - type: input
+    id: os_version
+    attributes:
+      label: 系统版本
+      placeholder: 例如：Windows 11 24H2 / macOS 15.2 / Android 15
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与复现步骤
+      placeholder: 请清晰描述发生了什么，以及如何复现该问题...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 报错截图或日志（可选）
+      description: 如有弹窗报错或崩溃日志，请粘贴或拖入截图。

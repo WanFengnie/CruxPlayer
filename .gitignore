@@ -3,11 +3,15 @@
 
 !.gitignore
 !README.md
+!LICENSE
+!SECURITY.md
 !THIRD-PARTY-NOTICES.md
 !licenses/
 !licenses/**
 !.github/
 !.github/FUNDING.yml
+!.github/ISSUE_TEMPLATE/
+!.github/ISSUE_TEMPLATE/**
 !.github/workflows/
 !.github/workflows/update-manifest.yml
 !.github/scripts/

@@ -30,6 +30,7 @@ ASSETS = {
     "windows-arm64": "CruxPlayer-v{v}-win-arm64.zip",
     "android": "CruxPlayer-v{v}.apk",
     "macos-arm64": "CruxPlayer-v{v}-mac-arm64.dmg",
+    "linux-x64": "CruxPlayer-v{v}-linux-x64.tar.gz",
     "ios": "CruxPlayer-v{v}.ipa",
 }
 

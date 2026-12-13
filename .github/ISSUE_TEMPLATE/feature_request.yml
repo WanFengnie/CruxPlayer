@@ -1,0 +1,24 @@
+name: 功能建议（Feature Request）
+description: 提出新功能想法或交互体验改进建议
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 涉及平台
+      multiple: true
+      options:
+        - 全平台
+        - Windows
+        - macOS
+        - Linux
+        - Android
+        - iOS
+  - type: textarea
+    id: description
+    attributes:
+      label: 建议内容
+      placeholder: 请描述你希望新增或优化的功能，以及使用场景...
+    validations:
+      required: true
