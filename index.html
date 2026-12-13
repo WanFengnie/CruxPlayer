@@ -567,6 +567,28 @@ try {
     max-width: 520px;
   }
 
+  .maint-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--pill-bg);
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .maint-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #D99B26;
+    flex-shrink: 0;
+  }
+
   /* Glass Card */
   .card {
     background: var(--glass-bg);
@@ -1795,6 +1817,7 @@ try {
   <section id="preview">
     <div class="sec-head">
       <h2>界面与交互对比</h2>
+      <span class="maint-pill"><span class="maint-dot" aria-hidden="true"></span>维护中 · 3.0.0 预览图陆续更新</span>
     </div>
 
     <!-- 1. Split Compare Slider -->
@@ -2006,6 +2029,7 @@ try {
   <section id="features">
     <div class="sec-head">
       <h2>核心特性</h2>
+      <span class="maint-pill"><span class="maint-dot" aria-hidden="true"></span>维护中 · 3.0.0 特性说明持续完善</span>
     </div>
 
     <div class="bento">
