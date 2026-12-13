@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/icon.png?v=2" width="112" alt="枢音 Crux Player" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/icon.png?v=4" width="112" alt="枢音 Crux Player" />
 
   <h1>枢音 · Crux Player</h1>
 
@@ -7,7 +7,7 @@
   <p><code>Windows</code> · <code>macOS</code> · <code>Linux</code> · <code>Android</code> · <code>iOS</code></p>
 
   <p>
-    <a href="https://cruxplayer.cruxs.net/"><img alt="Website" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/website.svg?v=3" /></a>
+    <a href="https://cruxplayer.cruxs.net/"><img alt="Website" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/website.svg?v=4" /></a>
     <a href="https://cruxplayer.cruxs.net/#download"><img alt="Download" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/download.svg?v=3" /></a>
     <img alt=".NET 10" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/dotnet.svg?v=3" />
     <img alt="Avalonia 12.1.2" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/avalonia.svg?v=3" />
