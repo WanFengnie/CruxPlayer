@@ -28,6 +28,8 @@
 
 ## 界面预览
 
+> **维护中**：当前正随 3.0.0 版本同步更新，预览截图将在正式发布后陆续更新。
+
 ### 桌面端（Windows / macOS / Linux）
 
 <p align="center">
@@ -130,6 +132,8 @@
 ---
 
 ## 核心特性
+
+> **维护中**：当前正随 3.0.0 版本同步整理，完整功能说明将在正式发布后陆续更新。
 
 ### 1. 本地曲库与全端格式兼容
 - **格式支持**：覆盖 `FLAC`、`ALAC`、`WAV / RF64`、`AIFF / AIFC`、`APE`、`WavPack (.wv)`、`DSD (.dsf / .dff)`、`Musepack (.mpc)`、`TrueAudio (.tta)`、`MP3`、`AAC / M4A / M4B / MP4`、`OPUS`、`OGG / Speex`、`WMA`、`Matroska (.mka)`、`AC-3`、`AMR` 等常见与发烧级无损封装
