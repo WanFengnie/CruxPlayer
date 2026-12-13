@@ -1,7 +1,25 @@
 {
   "schema": 1,
-  "onlineSourcesEnabled": true,
-  "disabledSources": [],
-  "sourceNotice": "",
-  "channels": {}
+  "channels": {
+    "windows-x64": {
+      "version": "2.7.0",
+      "url": "https://github.com/WanFengnie/LingMusic/releases/tag/v2.7.0"
+    },
+    "windows-arm64": {
+      "version": "2.7.0",
+      "url": "https://github.com/WanFengnie/LingMusic/releases/tag/v2.7.0"
+    },
+    "android": {
+      "version": "2.7.0",
+      "url": "https://github.com/WanFengnie/LingMusic/releases/tag/v2.7.0"
+    },
+    "macos-arm64": {
+      "version": "2.7.0",
+      "url": "https://github.com/WanFengnie/LingMusic/releases/tag/v2.7.0"
+    },
+    "ios": {
+      "version": "2.7.0",
+      "url": "https://github.com/WanFengnie/LingMusic/releases/tag/v2.7.0"
+    }
+  }
 }
