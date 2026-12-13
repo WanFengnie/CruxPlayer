@@ -2,24 +2,28 @@
   "schema": 1,
   "channels": {
     "windows-x64": {
-      "version": "2.7.0",
-      "url": "https://github.com/WanFengnie/LingMusic/releases/tag/v2.7.0"
+      "version": "3.0.0",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.0"
     },
     "windows-arm64": {
-      "version": "2.7.0",
-      "url": "https://github.com/WanFengnie/LingMusic/releases/tag/v2.7.0"
+      "version": "3.0.0",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.0"
     },
     "android": {
-      "version": "2.7.0",
-      "url": "https://github.com/WanFengnie/LingMusic/releases/tag/v2.7.0"
+      "version": "3.0.0",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.0"
     },
     "macos-arm64": {
-      "version": "2.7.0",
-      "url": "https://github.com/WanFengnie/LingMusic/releases/tag/v2.7.0"
+      "version": "3.0.0",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.0"
     },
     "ios": {
-      "version": "2.7.0",
-      "url": "https://github.com/WanFengnie/LingMusic/releases/tag/v2.7.0"
+      "version": "3.0.0",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.0"
+    },
+    "linux-x64": {
+      "version": "3.0.0",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.0"
     }
   }
 }
