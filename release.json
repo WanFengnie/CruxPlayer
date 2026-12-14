@@ -26,6 +26,11 @@
       "name": "CruxPlayer-v3.0.0-linux-x64.tar.gz",
       "size": 69440915,
       "digest": "sha256:8694a12f4338dfd3218d8e88735211246fffbc1d4a287fe9716bee3676f8fcbc"
+    },
+    {
+      "name": "CruxPlayer-v3.0.0-linux-arm64.tar.gz",
+      "size": 66950397,
+      "digest": "sha256:09e584a1d859485167eb931ebbfada747b1b44e959680956f29fe42b4a992080"
     }
   ]
 }
