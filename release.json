@@ -16,6 +16,11 @@
       "name": "CruxPlayer-v3.0.0.zip",
       "size": 79032933,
       "digest": "sha256:b93451dece47ff516aed9bb3801a2d13a7e17232ca6db21675b129d0bd34d069"
+    },
+    {
+      "name": "CruxPlayer-v3.0.0-win-arm64.zip",
+      "size": 76842920,
+      "digest": "sha256:01285d5c43d0a19418861a3f87c8e35096ed7f8e911967a2bc1c21282b62e673"
     }
   ]
 }
