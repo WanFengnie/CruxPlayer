@@ -2955,7 +2955,7 @@ try {
       return res.json();
     })
     .then(function (data) {
-      var channels = data && data.channels;
+      var channels = data && (data.stable || data.channels);
       if (!channels) return;
       var firstVer = '';
       document.querySelectorAll('.dl-card[data-channel]').forEach(function (card) {
