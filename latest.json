@@ -2,6 +2,43 @@
   "schema": 1,
   "channels": {
     "windows-x64": {
+      "version": "3.0.1-beta.2",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-beta.2",
+      "level": "important-fix"
+    },
+    "windows-arm64": {
+      "version": "3.0.1-beta.2",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-beta.2",
+      "level": "important-fix"
+    },
+    "android": {
+      "version": "3.0.1-beta.2",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-beta.2",
+      "level": "important-fix"
+    },
+    "macos-arm64": {
+      "version": "3.0.1-beta.2",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-beta.2",
+      "level": "important-fix"
+    },
+    "ios": {
+      "version": "3.0.1-beta.2",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-beta.2",
+      "level": "important-fix"
+    },
+    "linux-x64": {
+      "version": "3.0.1-beta.2",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-beta.2",
+      "level": "important-fix"
+    },
+    "linux-arm64": {
+      "version": "3.0.1-beta.2",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-beta.2",
+      "level": "important-fix"
+    }
+  },
+  "stable": {
+    "windows-x64": {
       "version": "3.0.0",
       "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.0"
     },
@@ -24,6 +61,43 @@
     "linux-x64": {
       "version": "3.0.0",
       "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.0"
+    }
+  },
+  "preview": {
+    "windows-x64": {
+      "version": "3.0.1-beta.2",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-beta.2",
+      "level": "important-fix"
+    },
+    "windows-arm64": {
+      "version": "3.0.1-beta.2",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-beta.2",
+      "level": "important-fix"
+    },
+    "android": {
+      "version": "3.0.1-beta.2",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-beta.2",
+      "level": "important-fix"
+    },
+    "macos-arm64": {
+      "version": "3.0.1-beta.2",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-beta.2",
+      "level": "important-fix"
+    },
+    "linux-arm64": {
+      "version": "3.0.1-beta.2",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-beta.2",
+      "level": "important-fix"
+    },
+    "linux-x64": {
+      "version": "3.0.1-beta.2",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-beta.2",
+      "level": "important-fix"
+    },
+    "ios": {
+      "version": "3.0.1-beta.2",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-beta.2",
+      "level": "important-fix"
     }
   }
 }
