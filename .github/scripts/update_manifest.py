@@ -58,7 +58,7 @@ def ver_tuple(v: str):
 
 def release_info(tag: str) -> dict:
     out = subprocess.run(
-        ["gh", "release", "view", tag, "--repo", REPO, "--json", "assets,body,isDraft,isPrerelease,tagName"],
+        ["gh", "release", "view", tag, "--repo", REPO, "--json", "assets,body,name,isDraft,isPrerelease,tagName"],
         capture_output=True, text=True, encoding="utf-8",
     )
     if out.returncode != 0:
@@ -70,7 +70,10 @@ def release_info(tag: str) -> dict:
     return data
 
 
-def update_manifest(manifest: dict, version: str, present: set) -> list:
+def update_manifest(manifest: dict, version: str, present: set, title: str = "") -> list:
+    # Release 标题前缀决定通知档位，未标记为普通，编辑标题可调整同一版本
+    title = title.lstrip()
+    level = "important-fix" if title.startswith("【重要修复】") else "major" if title.startswith("【大版本】") else None
     ver_tuple(version)
     if manifest.get("schema") != 1 or not isinstance(manifest.get("channels"), dict):
         raise ValueError("latest.json 格式不对（schema 必须为 1）")
@@ -98,9 +101,16 @@ def update_manifest(manifest: dict, version: str, present: set) -> list:
             continue
         for group in groups:
             old = manifest[group].get(channel, {}).get("version")
-            if old and ver_tuple(old) >= ver_tuple(version):
+            if old and ver_tuple(old) > ver_tuple(version):
                 continue
-            manifest[group][channel] = {"version": version, "url": url}
+            entry = dict(manifest[group][channel]) if old == version else {"version": version, "url": url}
+            if level:
+                entry["level"] = level
+            else:
+                entry.pop("level", None)
+            if entry == manifest[group].get(channel):
+                continue
+            manifest[group][channel] = entry
             changed.append(f"{group}/{channel}")
             print(f"  登记 {group}/{channel} {old or '（新增）'} → {version}")
     return changed
@@ -207,7 +217,7 @@ def main() -> int:
     present = {a["name"] for a in release_data.get("assets", [])
                if a.get("state") == "uploaded" and (a.get("size") or 0) > 0}
     try:
-        changed = update_manifest(manifest, version, present)
+        changed = update_manifest(manifest, version, present, release_data.get("name") or "")
     except ValueError as exc:
         sys.exit(str(exc))
 
