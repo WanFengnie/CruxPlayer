@@ -23,18 +23,18 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 组件与版权行
 ------------
 
-### 1. Avalonia UI 12.1.2（含全部子包）
+### 1. Avalonia UI 12.2.2（含全部子包）
 
 - 包：Avalonia、Avalonia.Desktop、Avalonia.Win32、Avalonia.Skia、Avalonia.X11、Avalonia.Native、Avalonia.HarfBuzz、Avalonia.Themes.Fluent、Avalonia.Fonts.Inter、Avalonia.FreeDesktop、Avalonia.FreeDesktop.AtSpi、Avalonia.Remote.Protocol
 - 许可证：MIT（NuGet 元数据 license type="expression"）
 - 版权行：Copyright 2013-2026 © The AvaloniaUI Project
 - 上游：https://github.com/AvaloniaUI/Avalonia
 
-### 2. NAudio 2.2.1（含全部子包）
+### 2. NAudio 3.4.0（Windows）与 2.2.1（Linux）
 
-- 包：NAudio、NAudio.Core、NAudio.Wasapi、NAudio.WinMM、NAudio.Asio、NAudio.Midi、NAudio.WinForms
+- 包：NAudio.Core、NAudio.Wasapi、NAudio.WinMM
 - 许可证：MIT
-- 版权行：© Mark Heath 2023（NuGet 元数据）；上游仓库随附文本为 "Copyright 2020 Mark Heath"，该文本另见 licenses/MIT-NAudio.txt
+- 版权行：© Mark Heath 2026（3.4.0）、© Mark Heath 2023（NuGet 元数据）；上游仓库随附文本为 "Copyright 2020 Mark Heath"，该文本另见 licenses/MIT-NAudio.txt
 - 上游：https://github.com/naudio/NAudio
 
 ### 3. SkiaSharp 3.119.4 / SkiaSharp.NativeAssets.Win32 3.119.4
@@ -61,7 +61,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 - 版权行：Copyright 2021 © Nikita Tsukanov
 - 上游：https://github.com/AvaloniaUI/Avalonia
 
-### 7. System.Security.Cryptography.ProtectedData 10.0.12
+### 7. System.Security.Cryptography.ProtectedData 10.0.16
 
 - 许可证：MIT
 - 版权行：© Microsoft Corporation. All rights reserved.

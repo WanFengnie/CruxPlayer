@@ -10,7 +10,7 @@
     <a href="https://cruxplayer.cruxs.net/"><img alt="Website" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/website.svg?v=5" /></a>
     <a href="https://cruxplayer.cruxs.net/#download"><img alt="Download" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/download.svg?v=4" /></a>
     <img alt=".NET 10" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/dotnet.svg?v=4" />
-    <img alt="Avalonia 12.1.6" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/avalonia.svg?v=5" />
+    <img alt="Avalonia 12.2.2" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/avalonia.svg?v=5" />
   </p>
   <p>
     <sub>免费无广告 · 如觉得好用，欢迎点击右上角 <strong>⭐ Star</strong> 或在 <a href="https://afdian.com/a/Wanfengnie"><strong>爱发电</strong></a> 纯自愿赞赏支持</sub>
@@ -247,8 +247,8 @@
 
 | 组件 | 许可 | 用途 |
 | :--- | :--- | :--- |
-| [Avalonia UI](https://github.com/AvaloniaUI/Avalonia) 12.1.6 | MIT | 跨平台 XAML UI 框架与 Skia 硬件加速渲染 |
-| [NAudio](https://github.com/naudio/NAudio) 2.2.1 | MIT | Windows 桌面端低延迟音频解码与流媒体管道 |
+| [Avalonia UI](https://github.com/AvaloniaUI/Avalonia) 12.2.2 | MIT | 跨平台 XAML UI 框架与 Skia 硬件加速渲染 |
+| [NAudio](https://github.com/naudio/NAudio) 3.4.0（Windows）/ 2.2.1（Linux） | MIT | Windows 音频解码与流媒体管道、Linux 音频处理 |
 | [TagLibSharp](https://github.com/mono/taglib-sharp) 2.3.0 | LGPL-2.1 | 本地音频标签元数据、内嵌封面与歌词解析 |
 
 - LGPL-2.1 全文：[`licenses/LGPL-2.1.txt`](licenses/LGPL-2.1.txt)

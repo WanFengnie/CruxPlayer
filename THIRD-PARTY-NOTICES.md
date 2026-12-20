@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Avalonia UI 12.1.6
+## 1. Avalonia UI 12.2.2
 
 - 项目：https://github.com/AvaloniaUI/Avalonia
 - 许可证：**MIT**
@@ -15,7 +15,7 @@
 
 ---
 
-## 2. NAudio 2.2.1
+## 2. NAudio 3.4.0（Windows）与 2.2.1（Linux）
 
 - 项目：https://github.com/naudio/NAudio
 - 许可证：**MIT**
@@ -57,11 +57,11 @@ NuGet：https://www.nuget.org/packages/TagLibSharp/2.3.0
 - **Tmds.DBus.Protocol** —— D-Bus 协议实现（Tom Deseyn），https://github.com/tmds/Tmds.DBus
 - **MicroCom.Runtime** —— COM 互操作运行时（Copyright © 2021 Nikita Tsukanov），https://github.com/AvaloniaUI/Avalonia
 - **.NET 运行时与 CsWinRT 投影**（Microsoft）—— 自包含发行包含 .NET 运行时组件，按目标平台和发布模式以内嵌代码或独立文件提供。Windows 还使用 `WinRT.Runtime` 和 Windows SDK 投影
-  - .NET 运行时自身引入的第三方库声明（ASP.NET / Slicing-by-8 等）见 [licenses/dotnet-runtime-THIRD-PARTY-NOTICES.txt](licenses/dotnet-runtime-THIRD-PARTY-NOTICES.txt)，78,041 B，随 `System.Security.Cryptography.ProtectedData 10.0.12` 包原样附带
+  - .NET 运行时自身引入的第三方库声明（ASP.NET / Slicing-by-8 等）见 [licenses/dotnet-runtime-THIRD-PARTY-NOTICES.txt](licenses/dotnet-runtime-THIRD-PARTY-NOTICES.txt)，随 `System.Security.Cryptography.ProtectedData 10.0.16` 包原样附带
 
 ### 第三方音源插件运行时
 
-- **AngleSharp 1.11.0** —— 解析插件访问的 HTML 文档，**MIT**，Copyright (c) 2013 - 2026 AngleSharp，[许可全文](licenses/AngleSharp-MIT.txt)，https://github.com/AngleSharp/AngleSharp
+- **AngleSharp 1.11.2** —— 解析插件访问的 HTML 文档，**MIT**，Copyright (c) 2013 - 2026 AngleSharp，[许可全文](licenses/AngleSharp-MIT.txt)，https://github.com/AngleSharp/AngleSharp
 - **Jint 4.18.2** —— 执行 JavaScript 音源插件，**BSD-2-Clause**，Copyright (c) 2013, Sebastien Ros，[许可全文](licenses/Jint-BSD-2.txt)，https://github.com/sebastienros/jint
 - **Acornima 1.9.1** —— Jint 使用的 JavaScript 解析器，**BSD-3-Clause**，Copyright (c) Adam Simon，[许可全文](licenses/Acornima-BSD-3.txt)及[第三方声明](licenses/Acornima-NOTICE.txt)，https://github.com/adams85/acornima
 
