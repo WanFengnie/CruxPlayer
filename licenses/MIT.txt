@@ -1,7 +1,7 @@
 MIT 许可证 — 随包分发的 MIT 组件
 ================================
 
-本文件适用于泠音乐（Ling Music）发行包中随附的、以 MIT 许可证分发的组件。
+本文件适用于枢音（Crux Player）发行包中随附的、以 MIT 许可证分发的组件。
 
 - 组件清单与版本取自产物自身的依赖清单 dist/windows/app/Ling.Desktop.deps.json（桌面侧）
   与 APK 内的 .NET for Android 运行时（Android 侧）。
