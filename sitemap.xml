@@ -7,7 +7,7 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://cruxplayer.cruxs.net/app.png?v=3</image:loc>
+      <image:loc>https://cruxplayer.cruxs.net/app-dark.png</image:loc>
       <image:title>枢音 Crux Player 图标</image:title>
     </image:image>
   </url>

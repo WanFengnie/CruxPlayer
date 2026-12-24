@@ -21,16 +21,17 @@ try {
 <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
 <meta name="google-site-verification" content="UYmXcX9xkuFKrh8Redz8rt_AiE0zHiDmEjh4b6gQNzs" />
 <link rel="canonical" href="https://cruxplayer.cruxs.net/">
-<link rel="icon" type="image/svg+xml" href="app.svg?v=3">
 <link rel="alternate icon" href="favicon.ico?v=2">
-<link rel="apple-touch-icon" href="app.png?v=3">
+<link rel="icon" type="image/png" href="app-dark.png">
+<link rel="icon" type="image/svg+xml" href="app.svg?v=3" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="app-dark.png">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="枢音 Crux Player">
 <meta property="og:title" content="枢音 Crux Player — 原生现代化的跨平台音乐播放器">
 <meta property="og:description" content="原生现代化的跨平台音乐播放器，基于 Avalonia 原生渲染，免费支持 Windows、Android、macOS 与 iOS。无损本地曲库、逐字与日文注音歌词、九种舞台特效、扁平/浮岛/画布风格。">
-<meta property="og:image" content="https://cruxplayer.cruxs.net/app.png?v=3">
+<meta property="og:image" content="https://cruxplayer.cruxs.net/app-dark.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="2048">
 <meta property="og:image:height" content="2048">
@@ -42,7 +43,7 @@ try {
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="枢音 Crux Player — 原生现代化的跨平台音乐播放器">
 <meta name="twitter:description" content="原生现代化的跨平台音乐播放器，基于 Avalonia 原生渲染，覆盖 Windows、Android、macOS 与 iOS。无损本地曲库、逐字歌词与日文注音、九种舞台特效，免费下载。">
-<meta name="twitter:image" content="https://cruxplayer.cruxs.net/app.png?v=3">
+<meta name="twitter:image" content="https://cruxplayer.cruxs.net/app-dark.png">
 <meta name="twitter:image:alt" content="枢音 Crux Player 图标">
 
 <script type="application/ld+json">
@@ -86,7 +87,7 @@ try {
         "倍速播放、定时关闭、无缝播放、音量均衡、均衡器与 Windows 音频独占 / Android USB 解码器直出",
         "桌面歌词与迷你播放器窗口（Windows / macOS）"
       ],
-      "image": "https://cruxplayer.cruxs.net/app.png?v=3",
+      "image": "https://cruxplayer.cruxs.net/app-dark.png",
       "url": "https://cruxplayer.cruxs.net/",
       "downloadUrl": "https://github.com/WanFengnie/CruxPlayer/releases",
       "installUrl": "https://github.com/WanFengnie/CruxPlayer/releases",
@@ -300,7 +301,6 @@ try {
   .brand img {
     width: 24px;
     height: 24px;
-    border-radius: 6px;
   }
 
   .nav-links {
@@ -403,9 +403,12 @@ try {
   .hero-icon {
     width: 128px;
     height: 128px;
-    border-radius: 26px;
     margin-bottom: 28px;
-    box-shadow: var(--glass-shadow);
+  }
+
+  [data-theme="dark"] .hero-icon,
+  [data-theme="dark"] .brand img {
+    filter: drop-shadow(0 0 1px rgb(255 255 255 / 55%));
   }
 
   .hero h1 {
@@ -1748,7 +1751,7 @@ try {
 <nav class="topbar" aria-label="页面导航">
   <div class="topbar-inner">
     <a class="brand" href="#">
-      <img src="app.svg?v=3" alt="枢音图标">
+      <img src="app-dark.png" alt="枢音图标">
       <span>枢音</span>
     </a>
     <div class="nav-links">
@@ -1779,7 +1782,7 @@ try {
 
 <main class="wrap">
   <header class="hero">
-    <img class="hero-icon" src="app.png?v=3" alt="枢音 Crux Player">
+    <img class="hero-icon" src="app-dark.png" alt="枢音 Crux Player">
     <h1>枢音</h1>
     <p class="subtitle-en">Crux Player</p>
     <p class="lead">原生现代化的跨平台音乐播放器</p>
