@@ -544,6 +544,7 @@ try {
 
   /* Section Common */
   section {
+    scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top) + 20px - 56px);
     padding: 56px 0;
   }
 
@@ -1260,12 +1261,14 @@ try {
   }
 
   .dl-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 14px;
   }
 
   .dl-card {
+    flex: 1 0 calc((100% - 3 * 14px) / 4);
+    min-width: 0;
     position: relative;
     padding: 18px;
     display: flex;
@@ -1407,6 +1410,8 @@ try {
     gap: 14px;
     align-items: start;
   }
+
+  .dl-notes > :first-child { grid-column: 1 / -1; }
 
   details.note-box {
     background: var(--glass-bg);
@@ -1685,7 +1690,7 @@ try {
 
   /* Responsive */
   @media (max-width: 980px) {
-    .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dl-card { flex-basis: calc((100% - 14px) / 2); }
     .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .mobile-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .mobile-preview-grid .tablet-span { grid-column: 1 / -1; }
@@ -1698,8 +1703,9 @@ try {
     .menu-toggle { display: inline-flex; }
     .mobile-preview-grid,
     .deck-grid,
-    .bento,
-    .dl-grid { grid-template-columns: minmax(0, 1fr); }
+    .bento { grid-template-columns: minmax(0, 1fr); }
+    .dl-card { flex-basis: 100%; }
+    .dl-card.is-recommended { order: -1; }
     .hero { padding-top: calc(var(--nav-h) + env(safe-area-inset-top) + 42px); }
     .compare-card,
     .deck-card { padding: 14px; min-width: 0; max-width: 100%; }
@@ -2119,26 +2125,6 @@ try {
         <a class="dl-btn" href="https://github.com/WanFengnie/CruxPlayer/releases/latest" rel="noopener">下载最新版</a>
       </article>
 
-      <article class="card dl-card" data-channel="android" data-asset="CruxPlayer-v{ver}.apk">
-        <div>
-          <h3>Android</h3>
-          <div class="dl-arch">ARM64</div>
-          <p class="dl-req">Android 8.0 (API 26) 及以上</p>
-          <div class="dl-meta"><span>正在获取校验信息…</span></div>
-        </div>
-        <a class="dl-btn" href="https://github.com/WanFengnie/CruxPlayer/releases/latest" rel="noopener">下载最新版</a>
-      </article>
-
-      <article class="card dl-card" data-channel="macos-arm64" data-asset="CruxPlayer-v{ver}-mac-arm64.dmg">
-        <div>
-          <h3>macOS</h3>
-          <div class="dl-arch">仅 Apple Silicon</div>
-          <p class="dl-req">macOS 14.0+</p>
-          <div class="dl-meta"><span>正在获取校验信息…</span></div>
-        </div>
-        <a class="dl-btn" href="https://github.com/WanFengnie/CruxPlayer/releases/latest" rel="noopener">下载最新版</a>
-      </article>
-
       <article class="card dl-card" data-channel="linux-x64" data-asset="CruxPlayer-v{ver}-linux-x64.tar.gz">
         <div>
           <h3>Linux</h3>
@@ -2154,6 +2140,26 @@ try {
           <h3>Linux</h3>
           <div class="dl-arch">ARM64</div>
           <p class="dl-req">现代桌面发行版</p>
+          <div class="dl-meta"><span>正在获取校验信息…</span></div>
+        </div>
+        <a class="dl-btn" href="https://github.com/WanFengnie/CruxPlayer/releases/latest" rel="noopener">下载最新版</a>
+      </article>
+
+      <article class="card dl-card" data-channel="android" data-asset="CruxPlayer-v{ver}.apk">
+        <div>
+          <h3>Android</h3>
+          <div class="dl-arch">ARM64</div>
+          <p class="dl-req">Android 8.0 (API 26) 及以上</p>
+          <div class="dl-meta"><span>正在获取校验信息…</span></div>
+        </div>
+        <a class="dl-btn" href="https://github.com/WanFengnie/CruxPlayer/releases/latest" rel="noopener">下载最新版</a>
+      </article>
+
+      <article class="card dl-card" data-channel="macos-arm64" data-asset="CruxPlayer-v{ver}-mac-arm64.dmg">
+        <div>
+          <h3>macOS</h3>
+          <div class="dl-arch">仅 Apple Silicon</div>
+          <p class="dl-req">macOS 14.0+</p>
           <div class="dl-meta"><span>正在获取校验信息…</span></div>
         </div>
         <a class="dl-btn" href="https://github.com/WanFengnie/CruxPlayer/releases/latest" rel="noopener">下载最新版</a>
