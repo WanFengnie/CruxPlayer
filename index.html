@@ -62,7 +62,7 @@ try {
       "@id": "https://cruxplayer.cruxs.net/#app",
       "name": "枢音 Crux Player",
       "alternateName": ["枢音", "Crux Player"],
-      "softwareVersion": "3.0.0",
+      "softwareVersion": "3.0.1-rc.1",
       "dateModified": "2026-11-27",
       "operatingSystem": "Windows 10, Windows 11, Android 8.0+, macOS 14.0+, iOS 15.0+",
       "processorRequirements": "x64, ARM64, Apple Silicon",
@@ -1785,7 +1785,7 @@ try {
     <p class="lead">原生现代化的跨平台音乐播放器</p>
 
     <div class="platform-row hero-tags" aria-label="版本与授权信息">
-      <span class="chip" id="heroVerTag">v3.0.0</span>
+      <span class="chip" id="heroVerTag">v3.0.1-rc.1</span>
       <span class="chip">免费</span>
       <span class="chip">无广告</span>
     </div>
@@ -1818,7 +1818,7 @@ try {
   <section id="preview">
     <div class="sec-head">
       <h2>界面与交互对比</h2>
-      <span class="maint-pill"><span class="maint-dot" aria-hidden="true"></span>维护中 · 3.0.0 预览图陆续更新</span>
+      <span class="maint-pill"><span class="maint-dot" aria-hidden="true"></span>维护中 · 3.0 预览图陆续更新</span>
     </div>
 
     <!-- 1. Split Compare Slider -->
@@ -2030,7 +2030,7 @@ try {
   <section id="features">
     <div class="sec-head">
       <h2>核心特性</h2>
-      <span class="maint-pill"><span class="maint-dot" aria-hidden="true"></span>维护中 · 3.0.0 特性说明持续完善</span>
+      <span class="maint-pill"><span class="maint-dot" aria-hidden="true"></span>维护中 · 3.0 特性说明持续完善</span>
     </div>
 
     <div class="bento">
@@ -2171,8 +2171,12 @@ try {
       <details class="note-box" open>
         <summary>旧版升级说明</summary>
         <div class="note-body">
-          3.0 起软件更名为<strong>枢音 Crux Player</strong>，安装包与可执行文件同步改为 <code>CruxPlayer</code> 命名，但<strong>沿用原应用包名与本地数据目录</strong>，直接覆盖安装即可继承原有本地曲库索引、歌单、偏好设置与播放记忆，无需重新导入<br>
-          Windows / Android 覆盖安装后桌面图标与名称即更新；macOS 旧版 <code>Ling.app</code> 会保留，安装后请从「应用程序」打开 <code>CruxPlayer.app</code> 并更新 Dock 图标
+          3.0 起泠音乐更名为枢音 Crux Player<br>
+          升级沿用原有本地数据位置，曲库索引、歌单、偏好设置和播放记忆可随升级保留<br>
+          <strong>Windows / Linux</strong> 退出旧版后将新版完整解压到新目录，避免混用旧文件，Windows 中原先指向 <code>Ling.exe</code> 的快捷方式请换成 <code>CruxPlayer.exe</code><br>
+          <strong>macOS</strong> 请先退出旧版，新版启动时会尝试将「应用程序」或同目录中匹配的旧版 <code>Ling.app</code> 移入废纸篓，如 Dock 仍指向旧版，请重新固定 <code>CruxPlayer.app</code><br>
+          <strong>Android</strong> 使用相同签名的安装包覆盖升级，保留应用数据并沿用原有应用标识，无需卸载重装<br>
+          <strong>iOS</strong> 继续使用原来的签名或侧载身份覆盖安装，保留应用数据并沿用原有应用标识，无需卸载重装
         </div>
       </details>
 
@@ -2960,35 +2964,36 @@ try {
       });
   }
 
+  // 官网推荐版本独立于客户端正式通道，同版本正式包发布后优先使用正式包
+  var recommended = '3.0.1-rc.1';
+  var recommendedBase = recommended.split('-')[0];
   // Load latest.json manifest
   fetch('latest.json', { cache: 'no-cache' })
     .then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
     })
+    .catch(function () { return {}; })
     .then(function (data) {
-      var channels = data && (data.stable || data.channels);
-      if (!channels) throw new Error('Missing channels');
+      var channels = (data && data.stable) || {};
       var firstVer = '';
       var mixed = false;
       document.querySelectorAll('.dl-card[data-channel]').forEach(function (card) {
         var key = card.dataset.channel;
         var ch = channels[key];
-        var preview = data.preview && data.preview[key];
+        var preview = data && data.preview && data.preview[key];
+        if (!ch || !/^\d+\.\d+\.\d+$/.test(ch.version) ||
+            ch.version.localeCompare(recommendedBase, 'en', { numeric: true }) < 0) {
+          ch = { version: recommended };
+        }
         var base = ch && ch.version;
         if (preview && /^\d+\.\d+\.\d+-(beta|rc)\.\d+$/.test(preview.version) &&
-            (!base || preview.version.split('-')[0].localeCompare(base, 'en', { numeric: true }) > 0)) {
+            preview.version.split('-')[0].localeCompare(base.split('-')[0], 'en', { numeric: true }) > 0) {
           var link = document.createElement('a');
           link.href = 'https://github.com/WanFengnie/CruxPlayer/releases/tag/v' + preview.version;
           link.textContent = '预览版 v' + preview.version;
           link.className = 'dl-preview';
           card.appendChild(link);
-        }
-        if (!base || !/^\d+\.\d+\.\d+$/.test(base)) {
-          card.querySelector('.dl-btn').textContent = '查看发行页';
-          card.querySelector('.dl-btn').href = 'https://github.com/WanFengnie/CruxPlayer/releases';
-          card.querySelector('.dl-meta').textContent = '此架构暂无默认下载';
-          return;
         }
         card.dataset.ver = base;
         if (!firstVer) firstVer = base;
@@ -3026,7 +3031,7 @@ try {
       });
       if (firstVer) {
         var dlStatus = document.getElementById('dlStatus');
-        if (dlStatus) dlStatus.textContent = mixed ? '各平台版本见下载按钮' : '默认下载 v' + firstVer + (firstVer === '3.0.0' ? '（Beta 1）' : '');
+        if (dlStatus) dlStatus.textContent = mixed ? '各平台版本见下载按钮' : '默认下载 v' + firstVer;
         var heroVerTag = document.getElementById('heroVerTag');
         if (heroVerTag) heroVerTag.textContent = mixed ? '查看各平台版本' : 'v' + firstVer;
       } else {
