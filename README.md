@@ -171,7 +171,8 @@
 | **Windows** | x64 | `CruxPlayer-v*.*.*.zip` | Windows 10 及以上 | 解压后运行 `CruxPlayer.exe` |
 | **Windows** | ARM64 | `CruxPlayer-v*.*.*-win-arm64.zip` | Windows 10 / 11 ARM64 | 解压后运行 `CruxPlayer.exe` |
 | **macOS** | Apple Silicon | `CruxPlayer-v*.*.*-mac-arm64.dmg` | macOS 14.0 及以上 | 打开 `.dmg`，拖入「应用程序」 |
-| **Linux** | x64 | `CruxPlayer-v*.*.*-linux-x64.tar.gz` | 现代桌面发行版 | 解压后运行 `CruxPlayer` |
+| **Linux** | x64 | `CruxPlayer-v*.*.*-linux-x64.tar.gz` | 现代桌面发行版 | 解压后运行 `./CruxPlayer.sh` |
+| **Linux** | ARM64 | `CruxPlayer-v*.*.*-linux-arm64.tar.gz` | 现代桌面发行版 | 解压后运行 `./CruxPlayer.sh` |
 | **Android** | ARM64 | `CruxPlayer-v*.*.*.apk` | Android 8.0 (API 26) 及以上 | 下载 `.apk` 直接安装 |
 | **iOS** | ARM64 | `CruxPlayer-v*.*.*.ipa` | iOS 15.0 及以上 | 下载 `.ipa` 后通过侧载/自签工具安装 |
 
