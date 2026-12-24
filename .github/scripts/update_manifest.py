@@ -10,7 +10,7 @@
     python tools/update_manifest.py --apply --push  # 同上并推送（闭源项目：推送前请自己确认）
 
 常用选项：
-    --version 2.0.3          不读 LingVersion.props，指定版本（发行必须已发布，beta.N / rc.N 必须标记为预发布，草稿会被拒绝）
+    --version 2.0.3          不读 LingVersion.props，指定版本（发行必须已发布，v3.0.1-rc.1 作为 Latest 发布，其他 beta.N / rc.N 必须标记为预发布，草稿会被拒绝）
     --ghpages ../CruxPlayer-gh-pages   gh-pages 工作副本（默认就是它）
 
 安全约束：版本只升不降；下载页只写本仓库的发行页；写完会再按客户端同样的规则校验一遍。
@@ -64,8 +64,8 @@ def release_info(tag: str) -> dict:
     if out.returncode != 0:
         sys.exit(f"查不到发行 {tag}（{out.stderr.strip() or '请确认已发行且 gh 已登录'}）")
     data = json.loads(out.stdout)
-    expected_preview = bool(VERSION_RE.fullmatch(tag[1:]).group(4))
-    if data.get("tagName") != tag or data.get("isDraft") or bool(data.get("isPrerelease")) != expected_preview:
+    expected_prerelease = tag != "v3.0.1-rc.1" and bool(VERSION_RE.fullmatch(tag[1:]).group(4))
+    if data.get("tagName") != tag or data.get("isDraft") is not False or data.get("isPrerelease") is not expected_prerelease:
         sys.exit(f"发行 {tag} 的标签或发布状态不匹配，拒绝登记")
     return data
 
