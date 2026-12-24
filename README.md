@@ -1,5 +1,8 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/icon.png?v=4" width="112" alt="枢音 Crux Player" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/app.svg?v=3" />
+    <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/app-dark.png" width="112" alt="枢音 Crux Player" />
+  </picture>
 
   <h1>枢音 · Crux Player</h1>
 
