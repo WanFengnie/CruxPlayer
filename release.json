@@ -4,23 +4,23 @@
   "assets": [
     {
       "name": "CruxPlayer-v3.0.1-rc.1.zip",
-      "size": 79729724,
-      "digest": "sha256:96e6ef98df40d472950158fe376de43a5ac21b82d5afa05eab4d382150eabbb8"
+      "size": 77708910,
+      "digest": "sha256:6a45184249739bfe22549728a4756d86fb2a931a81c7a9332468a041f5dc6a51"
     },
     {
       "name": "CruxPlayer-v3.0.1-rc.1-win-arm64.zip",
-      "size": 77539185,
-      "digest": "sha256:653156fd175982b012dd08af7f624dc4eae1bd876e10068e0b226ba54b3cf39b"
+      "size": 75623243,
+      "digest": "sha256:6a73fdb75c8f3c438550689fe7706e77d70d4460158234dda646d021c7c4d878"
     },
     {
       "name": "CruxPlayer-v3.0.1-rc.1-linux-x64.tar.gz",
-      "size": 70155473,
-      "digest": "sha256:86df173d9df8f59c8c330564c434c4724f8d231d7cd6c5e377609931ee1a4ab0"
+      "size": 68568713,
+      "digest": "sha256:be6de676f9ab1c1c6757db0c17c2fdc3ff3fef31822c05528c7ff34158c1ce28"
     },
     {
       "name": "CruxPlayer-v3.0.1-rc.1-linux-arm64.tar.gz",
-      "size": 67671141,
-      "digest": "sha256:c285a1029a58c546c86c479ebf8f6edf73349006df69752be37c4a0582457e6c"
+      "size": 66147187,
+      "digest": "sha256:ff5534934cda0b4c05c00a7fe6a1bc48cb7ebadf9b0a24118e7486d9e5d73908"
     },
     {
       "name": "CruxPlayer-v3.0.1-rc.1.apk",
