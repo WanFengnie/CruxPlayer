@@ -162,24 +162,16 @@ def sync_index_html(ghp: Path, version: str, apply: bool) -> bool:
     text = idx_path.read_text(encoding="utf-8")
     updated = text
 
-    def replace_ver(pattern: str, repl_fmt: str, src: str) -> str:
-        def _cb(m: re.Match) -> str:
-            cur = m.group(1)
-            if re.fullmatch(r"\d+\.\d+\.\d+", cur) and ver_tuple(cur) > ver_tuple(version):
-                return m.group(0)
-            return repl_fmt.format(v=version)
-        return re.sub(pattern, _cb, src)
+    # RC 可作为官网推荐版本，同版本正式包上线后仍须更新静态标记
+    pattern = r'[0-9]+\.[0-9]+\.[0-9]+(?:-(?:beta|rc)\.[0-9]+)?'
+    def replace_version(match: re.Match) -> str:
+        if ver_tuple(match[2]) > ver_tuple(version):
+            return match[0]
+        return match[1] + version + match[3]
 
-    updated = replace_ver(r'"softwareVersion":\s*"([0-9]+\.[0-9]+\.[0-9]+)"', '"softwareVersion": "{v}"', updated)
-    m_hero = re.search(r'<span class="chip" id="heroVerTag">v([0-9]+\.[0-9]+\.[0-9]+)</span>', updated)
-    if m_hero:
-        cur_hero = m_hero.group(1)
-        if ver_tuple(cur_hero) <= ver_tuple(version):
-            updated = re.sub(
-                r'(<span class="chip" id="heroVerTag">v)[0-9]+\.[0-9]+\.[0-9]+(</span>)',
-                rf'\g<1>{version}\g<2>',
-                updated,
-            )
+    for marker in (r'("softwareVersion":\s*")(' + pattern + r')(")',
+                   r'(<span class="chip" id="heroVerTag">v)(' + pattern + r')(</span>)'):
+        updated = re.sub(marker, replace_version, updated)
 
     if updated == text:
         print(f"  不变 index.html    静态版本已是 {version}")
