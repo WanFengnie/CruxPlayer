@@ -1394,6 +1394,7 @@ try {
     transition: opacity 0.18s ease;
   }
 
+  .dl-preview { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
   .dl-btn:hover { opacity: 0.88; }
 
   .dl-notes {
@@ -2139,7 +2140,17 @@ try {
         <div>
           <h3>Linux</h3>
           <div class="dl-arch">x64</div>
-          <p class="dl-req">现代桌面发行版（另提供 ARM64 包）</p>
+          <p class="dl-req">现代桌面发行版</p>
+          <div class="dl-meta"><span>正在获取校验信息…</span></div>
+        </div>
+        <a class="dl-btn" href="https://github.com/WanFengnie/CruxPlayer/releases/latest" rel="noopener">下载最新版</a>
+      </article>
+
+      <article class="card dl-card" data-channel="linux-arm64" data-asset="CruxPlayer-v{ver}-linux-arm64.tar.gz">
+        <div>
+          <h3>Linux</h3>
+          <div class="dl-arch">ARM64</div>
+          <p class="dl-req">现代桌面发行版</p>
           <div class="dl-meta"><span>正在获取校验信息…</span></div>
         </div>
         <a class="dl-btn" href="https://github.com/WanFengnie/CruxPlayer/releases/latest" rel="noopener">下载最新版</a>
@@ -2840,6 +2851,7 @@ try {
     document.querySelectorAll('.dl-card[data-channel]').forEach(function (card) {
       var tpl = card.getAttribute('data-asset');
       if (!tpl) return;
+      if (card.dataset.ver !== ver) return;
       var asset = byName[tpl.replace('{ver}', ver)];
       if (!asset) return;
       var sizeText = formatBytes(asset.size);
@@ -2869,8 +2881,8 @@ try {
 
   function showNetworkFallback() {
     document.querySelectorAll('.dl-card .dl-meta').forEach(function (meta) {
-      if (!meta.querySelector('.dl-hash')) {
-        meta.innerHTML = '<span>校验信息：网络不佳</span>';
+      if (meta.textContent.includes('正在获取校验信息')) {
+        meta.innerHTML = '<span>暂未获取到此版本的校验信息</span>';
       }
     });
     var bodyEl = document.getElementById('changelogBody');
@@ -2956,12 +2968,31 @@ try {
     })
     .then(function (data) {
       var channels = data && (data.stable || data.channels);
-      if (!channels) return;
+      if (!channels) throw new Error('Missing channels');
       var firstVer = '';
+      var mixed = false;
       document.querySelectorAll('.dl-card[data-channel]').forEach(function (card) {
-        var ch = channels[card.getAttribute('data-channel')];
-        if (!ch) return;
-        if (!firstVer && ch.version) firstVer = ch.version;
+        var key = card.dataset.channel;
+        var ch = channels[key];
+        var preview = data.preview && data.preview[key];
+        var base = ch && ch.version;
+        if (preview && /^\d+\.\d+\.\d+-(beta|rc)\.\d+$/.test(preview.version) &&
+            (!base || preview.version.split('-')[0].localeCompare(base, 'en', { numeric: true }) > 0)) {
+          var link = document.createElement('a');
+          link.href = 'https://github.com/WanFengnie/CruxPlayer/releases/tag/v' + preview.version;
+          link.textContent = '预览版 v' + preview.version;
+          link.className = 'dl-preview';
+          card.appendChild(link);
+        }
+        if (!base || !/^\d+\.\d+\.\d+$/.test(base)) {
+          card.querySelector('.dl-btn').textContent = '查看发行页';
+          card.querySelector('.dl-btn').href = 'https://github.com/WanFengnie/CruxPlayer/releases';
+          card.querySelector('.dl-meta').textContent = '此架构暂无默认下载';
+          return;
+        }
+        card.dataset.ver = base;
+        if (!firstVer) firstVer = base;
+        else if (base !== firstVer) mixed = true;
         var btn = card.querySelector('.dl-btn');
         var assetTpl = card.getAttribute('data-asset');
         if (btn && ch.version && assetTpl) {
@@ -2971,7 +3002,6 @@ try {
         } else if (btn && ch.url) {
           btn.href = ch.url;
         }
-        var staticVer = card.getAttribute('data-ver');
         var existingMeta = card.querySelector('.dl-meta');
         if (ch.size || ch.sha256) {
           if (!existingMeta) {
@@ -2992,15 +3022,15 @@ try {
             copyHashButton(hashBtn, ch.sha256);
             existingMeta.appendChild(hashBtn);
           }
-        } else if (existingMeta && ch.version && staticVer && ch.version !== staticVer) {
-          existingMeta.remove();
         }
       });
       if (firstVer) {
         var dlStatus = document.getElementById('dlStatus');
-        if (dlStatus) dlStatus.textContent = '当前最新版本：v' + firstVer;
+        if (dlStatus) dlStatus.textContent = mixed ? '各平台版本见下载按钮' : '默认下载 v' + firstVer + (firstVer === '3.0.0' ? '（Beta 1）' : '');
         var heroVerTag = document.getElementById('heroVerTag');
-        if (heroVerTag) heroVerTag.textContent = 'v' + firstVer;
+        if (heroVerTag) heroVerTag.textContent = mixed ? '查看各平台版本' : 'v' + firstVer;
+      } else {
+        document.getElementById('dlStatus').textContent = '请前往发布页选择版本';
       }
       loadReleaseNotes(firstVer);
     })
