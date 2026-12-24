@@ -28,7 +28,7 @@
 
 ## 界面预览
 
-> **维护中**：当前正随 3.0.0 版本同步更新，预览截图将在正式发布后陆续更新。
+> 以下为旧版界面截图，3.0 RC 的播放页、歌单和设置已重新设计
 
 ### 桌面端（Windows / macOS / Linux）
 
@@ -133,7 +133,7 @@
 
 ## 核心特性
 
-> **维护中**：当前正随 3.0.0 版本同步整理，完整功能说明将在正式发布后陆续更新。
+> 完整改动及升级说明见 [3.0 RC 1 发布说明](https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-rc.1)
 
 ### 1. 本地曲库与全端格式兼容
 - **格式支持**：覆盖 `FLAC`、`ALAC`、`WAV / RF64`、`AIFF / AIFC`、`APE`、`WavPack (.wv)`、`DSD (.dsf / .dff)`、`Musepack (.mpc)`、`TrueAudio (.tta)`、`MP3`、`AAC / M4A / M4B / MP4`、`OPUS`、`OGG / Speex`、`WMA`、`Matroska (.mka)`、`AC-3`、`AMR` 等常见与发烧级无损封装
@@ -163,6 +163,8 @@
 ---
 
 ## 下载
+
+**推荐下载 [枢音 3.0 RC 1（候选版）](https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-rc.1)**，从泠音乐 2.7.0、枢音 3.0.0 或 Beta 2 均可直接升级，请先备份重要歌单与设置
 
 > 原始发布渠道仅限 [CRUX 官网](https://cruxplayer.cruxs.net/) 与 [GitHub Releases](https://github.com/WanFengnie/CruxPlayer/releases)，其他渠道均为第三方转载，与本项目无关 
 
@@ -196,7 +198,7 @@
 1. 将 `CruxPlayer.app` 拖入「应用程序」后，终端执行：`xattr -cr /Applications/CruxPlayer.app`，之后双击即可打开
 2. 或在「应用程序」里右键应用 →「打开」→ 再点「打开」（更换新版本需重做） 
 
-从 Ling 升级时，旧版 `Ling.app` 会保留，新版安装后请从「应用程序」打开 `CruxPlayer.app` 并更新 Dock 中的旧图标
+从 Ling 升级前请先退出旧版，新版启动时会尝试将「应用程序」或同目录中匹配的旧版 `Ling.app` 移入废纸篓，如 Dock 仍指向旧版，请重新固定 `CruxPlayer.app`
 
 </details>
 
