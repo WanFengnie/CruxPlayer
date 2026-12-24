@@ -12,8 +12,6 @@
   <p>
     <a href="https://cruxplayer.cruxs.net/"><img alt="Website" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/website.svg?v=5" /></a>
     <a href="https://cruxplayer.cruxs.net/#download"><img alt="Download" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/download.svg?v=4" /></a>
-    <img alt=".NET 10" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/dotnet.svg?v=4" />
-    <img alt="Avalonia 12.2.2" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/avalonia.svg?v=5" />
   </p>
   <p>
     <sub>免费无广告 · 如觉得好用，欢迎点击右上角 <strong>⭐ Star</strong> 或在 <a href="https://afdian.com/a/Wanfengnie"><strong>爱发电</strong></a> 纯自愿赞赏支持</sub>
@@ -22,18 +20,100 @@
 
 <div align="center">
   <p>
-    本软件为<strong>免费无损音乐播放器</strong>
-    可选第三方在线扩展仅用于个人学习与技术交流，相关权利归各自权利人所有 如涉及版权或合规问题，随时配合立即移除
+    本软件为<strong>免费无损音乐播放器</strong><br>
+    可选第三方在线扩展仅用于个人学习与技术交流，相关权利归各自权利人所有<br>如涉及版权或合规问题，随时配合立即移除
   </p>
 </div>
 
----
+## 下载
+
+**推荐下载 [枢音 3.0 RC 1](https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-rc.1) 不再推荐使用历史版本**
+
+> 原始发布渠道仅限 [CRUX 官网](https://cruxplayer.cruxs.net/) 与 [GitHub Releases](https://github.com/WanFengnie/CruxPlayer/releases)，其他渠道均为第三方转载，与本项目无关
+
+> 完整改动及升级说明见 [3.0 RC 1 发布说明](https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-rc.1)
+
+## 功能
+
+- **本地曲库**　按歌曲、专辑、歌手或文件夹浏览音乐，首页可切换列表、展架和环幕
+- **歌曲标签**　批量修改专辑、歌手和年份，从文件名提取歌名，联网补全封面和歌词
+- **播放**　支持倍速、均衡器、无缝播放和交叉淡入淡出，Windows 可选择共享或独占输出
+- **播放页**　切换专辑封面与黑胶唱片，手机上左右滑动查看封面和歌词
+- **歌词舞台**　支持逐字歌词、译文、对唱分列和日语注音，可单独选择歌词效果和背景
+- **歌词分享**　选取多行歌词复制文字，或生成纯白、纯黑、液态玻璃样式的图片
+- **桌面与手机**　桌面端提供桌面歌词和迷你播放器，Android 支持 2×2 和 4×2 桌面小组件
+- **音源扩展**　支持 HTTP 和 JS 扩展，可导入 MusicFree JSON 订阅
+
+## 安装与升级
+
+<details>
+<summary>各平台安装包与系统要求</summary>
+
+| 平台 | 架构 | 发行包文件名 | 最低系统要求 | 安装方式 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Windows** | x64 | `CruxPlayer-v*.*.*.zip` | Windows 10 及以上 | 解压后运行 `CruxPlayer.exe` |
+| **Windows** | ARM64 | `CruxPlayer-v*.*.*-win-arm64.zip` | Windows 10 / 11 ARM64 | 解压后运行 `CruxPlayer.exe` |
+| **macOS** | Apple Silicon | `CruxPlayer-v*.*.*-mac-arm64.dmg` | macOS 14.0 及以上 | 打开 `.dmg`，拖入「应用程序」 |
+| **Linux** | x64 | `CruxPlayer-v*.*.*-linux-x64.tar.gz` | 现代桌面发行版 | 解压后运行 `./CruxPlayer.sh` |
+| **Linux** | ARM64 | `CruxPlayer-v*.*.*-linux-arm64.tar.gz` | 现代桌面发行版 | 解压后运行 `./CruxPlayer.sh` |
+| **Android** | ARM64 | `CruxPlayer-v*.*.*.apk` | Android 8.0 (API 26) 及以上 | 下载 `.apk` 直接安装 |
+| **iOS** | ARM64 | `CruxPlayer-v*.*.*.ipa` | iOS 15.0 及以上 | 下载 `.ipa` 后通过侧载/自签工具安装 |
+
+</details>
+
+<details>
+<summary>从旧版升级</summary>
+
+**macOS 升级说明**
+
+从 Ling 升级前请先退出旧版，新版启动时会尝试将「应用程序」或同目录中匹配的旧版 `Ling.app` 移入废纸篓，如 Dock 仍指向旧版，请重新固定 `CruxPlayer.app`
+
+**如何从旧版升级？**
+
+- 升级沿用原有本地数据位置，曲库索引、歌单、偏好设置和播放记忆可随升级保留
+- **Windows / Linux** 退出旧版后将新版完整解压到新目录，避免混用旧文件，Windows 中原先指向 `Ling.exe` 的快捷方式请换成 `CruxPlayer.exe`
+- **Android** 使用相同签名的安装包覆盖升级，保留应用数据并沿用原有应用标识，无需卸载重装
+- **iOS** 继续使用原来的签名或侧载身份覆盖安装，保留应用数据并沿用原有应用标识，无需卸载重装
+- **macOS** 见上方 macOS 升级说明
+
+</details>
+
+### 首次运行
+
+Windows 版未购买商业代码签名证书，macOS 版未经 Apple 公证，首次运行可能出现系统提示
+
+<details>
+<summary>Windows 安装与 SmartScreen 放行说明</summary>
+
+1. **方式一：解除锁定（推荐，只对本程序生效，当前版本永久）**
+   - 下载到 zip 后，右键 **压缩包** → **属性** → 若底部出现“此文件来自其他计算机…”，勾选 **解除锁定** → **确定**，再解压运行（或对解压目录内的 `CruxPlayer.exe` 执行相同操作）
+2. **方式二：直接放行这一次**
+   - 在提示框点 **更多信息 → 仍要运行**
+
+</details>
+
+<details>
+<summary>macOS 首次打开放行说明</summary>
+
+1. 将 `CruxPlayer.app` 拖入「应用程序」后，终端执行：`xattr -cr /Applications/CruxPlayer.app`，之后双击即可打开
+2. 或在「应用程序」里右键应用 →「打开」→ 再点「打开」（更换新版本需重做）
+
+</details>
+
+<details>
+<summary>iOS 侧载安装提示</summary>
+
+- 本项目暂未上架 App Store，需下载 `.ipa` 后通过侧载 / 自签工具安装
+- 首次打开若提示「未受信任的开发者」，请在系统「设置 → 通用 → VPN 与设备管理」中信任对应证书
+
+</details>
 
 ## 界面预览
 
 > 以下为旧版界面截图，3.0 RC 的播放页、歌单和设置已重新设计
 
-### 桌面端（Windows / macOS / Linux）
+<details>
+<summary>桌面端（Windows / macOS / Linux）</summary>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-np-rounded.webp" width="49%" alt="播放页 · 圆角封面" />
@@ -43,9 +123,6 @@
   <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-main-island-light.webp" width="49%" alt="主界面 · 浅色" />
   <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-main-island-dark.webp" width="49%" alt="主界面 · 深色" />
 </p>
-
-<details>
-<summary>展开查看更多桌面端截图</summary>
 
 #### 整体 UI 与背景风格
 <p align="center">
@@ -88,7 +165,8 @@
 
 </details>
 
-### 手机端（Android / iOS）
+<details>
+<summary>手机端（Android / iOS）</summary>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-phone-np-rounded.webp" width="24%" alt="手机端播放页 · 圆角" />
@@ -96,9 +174,6 @@
   <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-phone-playlist-cover.webp" width="24%" alt="手机端 · 封面取色" />
   <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-phone-home-canvas.webp" width="24%" alt="手机端首页 · 画布" />
 </p>
-
-<details>
-<summary>展开查看更多手机端截图</summary>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-phone-ios-island.webp" width="24%" alt="iOS · 灵动岛实时活动" />
@@ -115,15 +190,13 @@
 
 </details>
 
-### 平板与折叠屏
+<details>
+<summary>平板与折叠屏</summary>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-tablet-split.webp" width="49%" alt="大屏播放" />
   <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-tablet-lyrics.webp" width="49%" alt="大屏歌词舞台" />
 </p>
-
-<details>
-<summary>展开查看更多平板与折叠屏截图</summary>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v26-tablet-playlist.webp" width="49%" alt="大屏歌单列表" />
@@ -132,130 +205,49 @@
 
 </details>
 
----
+## 常见问题
 
-## 核心特性
+**如何批量修改歌曲信息？**
 
-> 完整改动及升级说明见 [3.0 RC 1 发布说明](https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-rc.1)
+在「歌曲标签」中勾选多首歌曲，填写要统一修改的字段并保存
 
-### 1. 本地曲库与全端格式兼容
-- **格式支持**：覆盖 `FLAC`、`ALAC`、`WAV / RF64`、`AIFF / AIFC`、`APE`、`WavPack (.wv)`、`DSD (.dsf / .dff)`、`Musepack (.mpc)`、`TrueAudio (.tta)`、`MP3`、`AAC / M4A / M4B / MP4`、`OPUS`、`OGG / Speex`、`WMA`、`Matroska (.mka)`、`AC-3`、`AMR` 等常见与发烧级无损封装
-- **纯净扫描边界**：仅扫描你手动选定的目录与文件，不遍历未指定路径
+**如何降低界面功耗？**
 
-### 2. 「歌曲标签」与「文件管理」工作台
-- **歌曲标签工作台**：支持单曲深度标签读写（标题、歌手、专辑、专辑艺人、作曲、流派、年份、音轨号、碟片号、备注、内嵌歌词与封面），支持**多选批量写入**、**文件名解析**、**保存时按「歌手 - 歌名」重命名**与外部 `.lrc` 导入
-- **在线元数据补全**：接入 **Apple iTunes Search API（支持中/日/美区切换）+ Deezer Public API + LRCLIB + MusicBrainz 兜底**，一键检索并自动填入元数据、高清专辑封面与同步歌词
-- **文件管理工作台**：集中管理已收录音乐文件夹（添加、打开目录、移除、刷新）与本地音频文件清单，支持一键跳转标签编辑或播放
+在「设置 → 外观 → 颜色与动效」中开启「低性能模式」
 
-### 3. 界面、主题与装饰
-- **三套空间形态**：扁平、浮岛、画布（自由平铺歌单封面墙，支持滚轮缩放与拖拽排序）
-- **3.0 材质与 3D 唱片墙**：流光、流沙、纯色动态背景；全量 3.0 液态玻璃折射与物理驱动滑块；首页支持 **标准 / 展架 / 弧墙** 切换，呈现光学亚克力 CD 盒藏品感
-- **个性化装饰**：本地音质微缩徽章（HQ / SQ / Hi-Res）、液态玻璃 2× HiDPI 歌词分享卡片、桌面小组件封面取色、3D 唱片盒材质与展架层板皮肤
+## 反馈
 
-### 4. 歌词与沉浸舞台
-- **逐字、对唱与注音**：支持逐字软波前扫光、TTML 对唱左右分列与和声并发、双语翻译对照；日文歌词无外部数据时由内置分词算法自动生成罗马音 / 平假名 / 片假名注音
-- **舞台调节**：支持九种舞台特效、自定义对齐、字号/模糊度精细调节，支持多选复制或导出分享卡片
-
-### 5. 播放与全平台适配
-- **专业音频管线**：支持输出设备切换、Windows 音频独占输出、Android 14+ USB 解码器直出、倍速播放、十段均衡器、音量均衡、无缝播放与交叉淡入淡出
-- **五端原生体验**：Windows / macOS / Linux 独立桌面歌词、迷你播放器、系统托盘与媒体键集成；Android / iOS 适配手机和平板，Android 支持折叠屏悬停及 **2×2 / 4×2 桌面小组件**
-
-### 6. 开放扩展与可选来源
-- 支持标准 **HTTP REST**、本地或远程 **JS**、**MusicFree 订阅**按需接入自建曲库或个人扩展服务；同时在「设置 → 音源管理」保留可选在线兼容入口，不喧宾夺主，可随时关闭
-
----
-
-## 下载
-
-**推荐下载 [枢音 3.0 RC 1](https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-rc.1) 不再推荐使用历史版本**
-
-> 原始发布渠道仅限 [CRUX 官网](https://cruxplayer.cruxs.net/) 与 [GitHub Releases](https://github.com/WanFengnie/CruxPlayer/releases)，其他渠道均为第三方转载，与本项目无关 
-
-| 平台 | 架构 | 发行包文件名 | 最低系统要求 | 安装方式 |
-| :--- | :--- | :--- | :--- | :--- |
-| **Windows** | x64 | `CruxPlayer-v*.*.*.zip` | Windows 10 及以上 | 解压后运行 `CruxPlayer.exe` |
-| **Windows** | ARM64 | `CruxPlayer-v*.*.*-win-arm64.zip` | Windows 10 / 11 ARM64 | 解压后运行 `CruxPlayer.exe` |
-| **macOS** | Apple Silicon | `CruxPlayer-v*.*.*-mac-arm64.dmg` | macOS 14.0 及以上 | 打开 `.dmg`，拖入「应用程序」 |
-| **Linux** | x64 | `CruxPlayer-v*.*.*-linux-x64.tar.gz` | 现代桌面发行版 | 解压后运行 `./CruxPlayer.sh` |
-| **Linux** | ARM64 | `CruxPlayer-v*.*.*-linux-arm64.tar.gz` | 现代桌面发行版 | 解压后运行 `./CruxPlayer.sh` |
-| **Android** | ARM64 | `CruxPlayer-v*.*.*.apk` | Android 8.0 (API 26) 及以上 | 下载 `.apk` 直接安装 |
-| **iOS** | ARM64 | `CruxPlayer-v*.*.*.ipa` | iOS 15.0 及以上 | 下载 `.ipa` 后通过侧载/自签工具安装 |
-
-### 安全与首次运行提示
-
-因个人免费项目未购买商业数字签名证书或加入苹果开发者公证计划，Windows SmartScreen、部分杀毒软件或 macOS Gatekeeper 可能将程序标记为“未知发布者”或拦截运行；程序无任何恶意代码或后台后门，可按对应平台说明放行，或自行上传查毒检测 
-
-<details>
-<summary>Windows 安装与 SmartScreen 放行说明</summary>
-
-1. **方式一：解除锁定（推荐，只对本程序生效，当前版本永久）**
-   - 下载到 zip 后，右键 **压缩包** → **属性** → 若底部出现“此文件来自其他计算机…”，勾选 **解除锁定** → **确定**，再解压运行（或对解压目录内的 `CruxPlayer.exe` 执行相同操作） 
-2. **方式二：直接放行这一次**
-   - 在提示框点 **更多信息 → 仍要运行** 
-
-</details>
-
-<details>
-<summary>macOS 首次打开放行说明</summary>
-
-1. 将 `CruxPlayer.app` 拖入「应用程序」后，终端执行：`xattr -cr /Applications/CruxPlayer.app`，之后双击即可打开
-2. 或在「应用程序」里右键应用 →「打开」→ 再点「打开」（更换新版本需重做） 
-
-从 Ling 升级前请先退出旧版，新版启动时会尝试将「应用程序」或同目录中匹配的旧版 `Ling.app` 移入废纸篓，如 Dock 仍指向旧版，请重新固定 `CruxPlayer.app`
-
-</details>
-
-<details>
-<summary>iOS 侧载安装提示</summary>
-
-- 本项目暂未上架 App Store，需下载 `.ipa` 后通过侧载 / 自签工具安装 
-- 首次打开若提示「未受信任的开发者」，请在系统「设置 → 通用 → VPN 与设备管理」中信任对应证书 
-
-</details>
-
----
+[报告问题或提出建议](https://github.com/WanFengnie/CruxPlayer/issues/new/choose) · [安全与合规反馈](SECURITY.md)
 
 ## 隐私处理
 
-- **本地数据存储**：播放配置、歌单、本地曲库索引与播放记忆均保存在当前设备本地目录或应用沙箱内；程序不包含任何遥测（Telemetry）、行为追踪或广告代码 
-- **凭据隔离保护**：自定义扩展 Token 或可选平台凭据在 Windows 端采用当前用户范围加密（DPAPI），仅限当前 Windows 用户解密；macOS / Linux / Android / iOS 端均保存在各自系统应用目录或沙箱中 
-- **磁盘读取边界**：仅扫描你明确选定或添加的音乐文件夹，不执行全盘遍历；Android 端拒绝存储权限外不影响扩展功能 
-- **网络通信边界**：网络请求仅用于你主动启用的扩展/在线接口、你手动点击的「联网补全」元数据查询（iTunes / Deezer / LRCLIB / MusicBrainz）及静态版本更新检查，不存在任何订单核验或设备绑定上传 
+- **本地数据存储**：播放配置、歌单、本地曲库索引与播放记忆均保存在当前设备本地目录或应用沙箱内；程序不包含任何遥测（Telemetry）、行为追踪或广告代码
+- **凭据隔离保护**：自定义扩展 Token 或可选平台凭据在 Windows 端采用当前用户范围加密（DPAPI），仅限当前 Windows 用户解密；macOS / Linux / Android / iOS 端均保存在各自系统应用目录或沙箱中
+- **磁盘读取边界**：仅扫描你选定的文件和文件夹
+- **网络请求**　检查更新、联网补全歌曲信息、使用在线音源和扩展时会访问对应服务
+- **赞助验证**　启用订单验证的版本在提交订单时会发送订单号、设备标识和平台信息，解绑时会发送感谢凭证、设备标识和平台信息
 
-## 数据存储
+<details>
+<summary>数据存储位置</summary>
 
 | 平台 | 配置、歌单与播放记忆 | 本地曲库索引与缓存 |
 | :--- | :--- | :--- |
 | **Windows** | `%APPDATA%\Ling\settings.json` | `%APPDATA%\Ling\local_library.json`；缓存位于 `%LOCALAPPDATA%\Ling\covers`、`%LOCALAPPDATA%\Ling\imgcache` |
 | **macOS** | `~/Library/Application Support/Ling/settings.json` | `~/Library/Application Support/Ling/`（索引与 `covers`、`imgcache`） |
-| **Linux** | `~/.local/share/Ling/settings.json` | `~/.local/share/Ling/`（索引与 `covers`、`imgcache`） |
+| **Linux** | `~/.config/Ling/settings.json` | `~/.config/Ling/`（索引），缓存默认位于 `~/.local/share/Ling/` |
 | **Android** | `/data/data/io.github.wanfengnie.lingmusic/` | 位于应用私有数据目录；卸载或清除应用数据即可一并删除 |
 | **iOS** | 沙箱 `Library/Application Support/Ling/` | 位于沙箱 `Library/Application Support/Ling/`；本地音乐可放在「文件」App 可见的 `Documents/Music/` |
 
-> 音频缓存目录可在设置中自定义；卸载应用或删除对应数据目录即可清除所有本地数据
+音频缓存目录可在设置中自定义
 
----
-
-## 常见问题
-
-**如何从旧版升级？**
-
-- 升级沿用原有本地数据位置，曲库索引、歌单、偏好设置和播放记忆可随升级保留
-- **Windows / Linux** 退出旧版后将新版完整解压到新目录，避免混用旧文件，Windows 中原先指向 `Ling.exe` 的快捷方式请换成 `CruxPlayer.exe`
-- **Android** 使用相同签名的安装包覆盖升级，保留应用数据并沿用原有应用标识，无需卸载重装
-- **iOS** 继续使用原来的签名或侧载身份覆盖安装，保留应用数据并沿用原有应用标识，无需卸载重装
-- **macOS** 见上方 macOS 升级说明
-
-- **如何批量整理本地音乐标签与封面？**<br>
-  进入左侧边栏「歌曲标签」，可勾选多首歌曲批量写入专辑、专辑艺人、流派、年份与作曲；单曲编辑器支持本地选图换封面、导入 `.lrc`、从文件名解析，以及通过公开接口一键补全元数据与同步歌词
-- **觉得界面掉帧或耗电较高怎么办？**<br>
-  可在「设置 → 通用」中关闭实时毛玻璃或切换「低性能模式」
-
----
+</details>
 
 ## 使用的开源组件
 
-程序发行包中的独立动态库按其原许可证分发，详见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) 
+程序发行包中的独立动态库按其原许可证分发，详见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
+
+<details>
+<summary>组件版本与许可证</summary>
 
 | 组件 | 许可 | 用途 |
 | :--- | :--- | :--- |
@@ -265,6 +257,8 @@
 
 - LGPL-2.1 全文：[`licenses/LGPL-2.1.txt`](licenses/LGPL-2.1.txt)
 - 本项目未修改 TagLibSharp，对应源码：https://github.com/mono/taglib-sharp/tree/TaglibSharp-2.3.0.0
+
+</details>
 
 ## 版权
 
