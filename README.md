@@ -15,9 +15,9 @@
     <img alt=".NET 10" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/dotnet.svg?v=7" />
     <img alt="Avalonia 12.2.2" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/avalonia.svg?v=7" />
   </p>
-  <p>
-    <sub>如果你喜欢，欢迎点亮 ⭐ Star，或通过 <a href="https://afdian.com/a/Wanfengnie">爱发电</a> 支持项目的持续更新</sub>
-  </p>
+  <h5>
+    如果你喜欢，欢迎点亮 ⭐ Star，或通过 <a href="https://afdian.com/a/Wanfengnie">爱发电</a> 支持项目的持续更新
+  </h5>
 </div>
 
 <div align="center">
