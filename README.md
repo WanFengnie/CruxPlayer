@@ -159,9 +159,9 @@
 | **Android** | Android 8.0（API 26）及以上，ARM64 | 直接安装 APK |
 | **iOS** | iOS 15.0 及以上，ARM64 | 使用侧载或自签工具安装 IPA |
 
-**Linux**　播放 MP3、FLAC 等格式需安装 FFmpeg，确保终端能运行 `ffmpeg` 和 `ffprobe`
+**Windows / Linux**　完整解压后请保留 `app/ffmpeg` 目录（Windows NativeAOT 包为根目录下的 `ffmpeg`），附带该目录的版本无需另装 FFmpeg，旧版或精简包缺少该目录时，可将 `ffmpeg` 和 `ffprobe` 加入系统搜索路径
 
-**Windows**　部分格式需借助 FFmpeg 解码，可将 `ffmpeg.exe` 和 `ffprobe.exe` 放入 `app` 目录或添加到系统搜索路径
+可通过 CUE 文件将整轨专辑拆分为独立曲目播放，拖入 M3U、M3U8、PLS 或 XSPF 可将其中的本地曲目按顺序加入播放队列
 
 </dd></dl>
 </details>

@@ -93,6 +93,14 @@ Android 版除上述组件外，还在 APK 内捆绑下列库（各个构件以�
 
 ---
 
+## 7. FFmpeg 与 ffprobe（随附 FFmpeg 的 Windows 和 Linux 包）
+
+- Copyright the FFmpeg developers，随附独立命令行工具和共享库，用于本地音频信息读取与解码
+- [FFmpeg 源码](https://github.com/FFmpeg/FFmpeg/tree/945159fc5ba05803b630b64bfe62ace6d50b85ad) · [BtbN 构建脚本与依赖](https://github.com/BtbN/FFmpeg-Builds/tree/c749f2e6531ef8ff4b83c5babe7af739d5243aa6) · [二进制发行页](https://github.com/BtbN/FFmpeg-Builds/releases/tag/autobuild-2026-11-30-12-45)
+- 工具目录位于 `app/ffmpeg`（Windows NativeAOT 包为 `ffmpeg`），构建版本、下载地址与 SHA-256 见该目录的 `ORIGIN.txt`，FFmpeg 许可为 LGPL v3 或更新版本，见同目录的 `LICENSE.txt` 和 [GNU GPL v3](licenses/GPL-3.0.txt)
+
+---
+
 ## 与本项目协议的关系
 
 本文件只约束随包分发的第三方库。枢音程序本体的使用条件见 [README.md](README.md)「项目协议」。二者冲突时：第三方库按其原许可证执行；程序本体按项目协议执行。
