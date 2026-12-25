@@ -1317,7 +1317,7 @@ try {
   .dl-notes {
     margin-top: 18px;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
     align-items: start;
   }
@@ -1353,6 +1353,8 @@ try {
     border-top: 1px solid var(--rule);
     line-height: 1.65;
   }
+
+  .note-body a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
   details.note-box code {
     font-family: var(--mono);
@@ -2090,14 +2092,24 @@ try {
       <details class="note-box">
         <summary>Windows 首次运行提示</summary>
         <div class="note-body">
-          未购买商业代码签名证书，首次启动可能触发 SmartScreen 提示；请自行放行，具体步骤参见：<a href="https://github.com/WanFengnie/CruxPlayer" target="_blank" rel="noopener">GitHub 仓库</a>
+          Windows 版未使用商业代码签名证书，首次运行时可能出现 SmartScreen 提示，请先核对下载来源和文件校验值<br>
+          <a href="https://github.com/WanFengnie/CruxPlayer#install-windows" target="_blank" rel="noopener">查看 Windows 安装与首次运行说明 ↗</a>
         </div>
       </details>
 
       <details class="note-box">
         <summary>macOS 首次打开提示</summary>
         <div class="note-body">
-          项目未加入苹果开发者计划、未经苹果公证，首次打开会被系统拦截（或提示“已损坏无法打开”）；请自行放行，具体步骤参见：<a href="https://github.com/WanFengnie/CruxPlayer" target="_blank" rel="noopener">GitHub 仓库</a>
+          macOS 版未经 Apple 公证，首次打开时可能出现无法验证开发者的提示，请先核对下载来源和文件校验值<br>
+          <a href="https://github.com/WanFengnie/CruxPlayer#install-macos" target="_blank" rel="noopener">查看 macOS 安装与首次运行说明 ↗</a>
+        </div>
+      </details>
+
+      <details class="note-box">
+        <summary>Linux 安装与运行依赖</summary>
+        <div class="note-body">
+          解压 tar.gz 后运行 <code>./CruxPlayer.sh</code><br>
+          运行需要 FFmpeg、fontconfig 和 PulseAudio 兼容库，使用 PipeWire 时需提供 PulseAudio 兼容服务
         </div>
       </details>
 
@@ -2491,6 +2503,12 @@ try {
   (function detectPlatform() {
     var ua = navigator.userAgent || '';
     var platform = navigator.platform || '';
+    function markIfArm(channel, label) {
+      if (!navigator.userAgentData || !navigator.userAgentData.getHighEntropyValues) return;
+      navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (hints) {
+        if (hints && /^(arm|arm64)$/i.test(hints.architecture)) applyRecommendedChannel(channel, label);
+      }).catch(function () {});
+    }
     if (/Android/i.test(ua)) {
       applyRecommendedChannel('android', 'Android');
       return;
@@ -2500,7 +2518,8 @@ try {
       return;
     }
     if (/Mac/i.test(platform) || /Macintosh/i.test(ua)) {
-      applyRecommendedChannel('macos-arm64', 'macOS');
+      // Intel Mac 与 Apple Silicon 可能使用相同的浏览器标识，仅在确认架构时标记当前设备
+      markIfArm('macos-arm64', 'macOS');
       return;
     }
     if (/Linux/i.test(ua) && !/CrOS/i.test(ua)) {
@@ -2512,13 +2531,7 @@ try {
     if (/Win/i.test(platform) || /Windows/i.test(ua)) {
       var isArm = /ARM64|WOA/i.test(ua);
       applyRecommendedChannel(isArm ? 'windows-arm64' : 'windows-x64', 'Windows');
-      if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
-        navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (hints) {
-          if (hints && hints.architecture === 'arm') {
-            applyRecommendedChannel('windows-arm64', 'Windows');
-          }
-        }).catch(function () {});
-      }
+      markIfArm('windows-arm64', 'Windows');
     }
   })();
 
@@ -2721,41 +2734,27 @@ try {
     }
   }
 
-  function applyReleaseAssets(ver, assets) {
-    if (!ver || !Array.isArray(assets) || !assets.length) return;
-    var byName = {};
-    assets.forEach(function (a) {
-      if (a && a.name) byName[a.name] = a;
-    });
-    document.querySelectorAll('.dl-card[data-channel]').forEach(function (card) {
-      var tpl = card.getAttribute('data-asset');
-      if (!tpl) return;
-      if (card.dataset.ver !== ver) return;
-      var asset = byName[tpl.replace('{ver}', ver)];
-      if (!asset) return;
-      var sizeText = formatBytes(asset.size);
-      var sha = asset.digest && asset.digest.indexOf('sha256:') === 0 ? asset.digest.slice(7) : '';
-      if (!sizeText && !sha) return;
-      var meta = card.querySelector('.dl-meta');
-      if (!meta) {
-        meta = document.createElement('div');
-        meta.className = 'dl-meta';
-        if (card.firstElementChild) card.firstElementChild.appendChild(meta);
-      }
-      meta.innerHTML = '';
-      if (sizeText) {
-        var sz = document.createElement('span');
-        sz.textContent = '大小：' + sizeText;
-        meta.appendChild(sz);
-      }
-      if (sha) {
-        var hashBtn = document.createElement('button');
-        hashBtn.type = 'button';
-        hashBtn.className = 'dl-hash';
-        copyHashButton(hashBtn, sha);
-        meta.appendChild(hashBtn);
-      }
-    });
+  function showAssetInfo(card, sizeText, sha) {
+    if (!sizeText && !sha) return;
+    var meta = card.querySelector('.dl-meta');
+    if (!meta) {
+      meta = document.createElement('div');
+      meta.className = 'dl-meta';
+      if (card.firstElementChild) card.firstElementChild.appendChild(meta);
+    }
+    meta.innerHTML = '';
+    if (sizeText) {
+      var sz = document.createElement('span');
+      sz.textContent = '大小：' + sizeText;
+      meta.appendChild(sz);
+    }
+    if (sha) {
+      var hashBtn = document.createElement('button');
+      hashBtn.type = 'button';
+      hashBtn.className = 'dl-hash';
+      copyHashButton(hashBtn, sha);
+      meta.appendChild(hashBtn);
+    }
   }
 
   function showNetworkFallback() {
@@ -2771,153 +2770,142 @@ try {
     }
   }
 
-  function applyReleaseData(rel, ver) {
-    if (!rel) return false;
-    var relVer = (rel.tag_name || '').replace(/^v/, '') || ver;
-    renderReleaseChangelog(rel.tag_name, rel.body);
-    applyReleaseAssets(relVer, rel.assets);
-    return true;
+  // 与 update_manifest.py 的版本顺序一致，同一版本号下 beta < rc < 正式版
+  var versionPattern = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(beta|rc)\.([1-9]|[1-4]\d))?$/;
+  function compareVersions(a, b) {
+    var left = a.match(versionPattern);
+    var right = b.match(versionPattern);
+    var stage = { beta: 0, rc: 1 };
+    return left[1] - right[1] || left[2] - right[2] || left[3] - right[3] ||
+      (left[4] ? stage[left[4]] : 2) - (right[4] ? stage[right[4]] : 2) ||
+      (left[5] || 0) - (right[5] || 0);
   }
 
-  function loadReleaseFromGitHub(ver, cacheKey) {
-    var apiUrl = ver
-      ? 'https://api.github.com/repos/WanFengnie/CruxPlayer/releases/tags/v' + encodeURIComponent(ver)
-      : 'https://api.github.com/repos/WanFengnie/CruxPlayer/releases/latest';
-    return fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } })
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then(function (rel) {
-        if (!rel) throw new Error('Empty release');
-        try {
-          sessionStorage.setItem(cacheKey, JSON.stringify({
-            tag_name: rel.tag_name,
-            body: rel.body,
-            assets: (rel.assets || []).map(function (a) {
-              return { name: a.name, size: a.size, digest: a.digest };
-            })
-          }));
-        } catch (e) {}
-        applyReleaseData(rel, ver);
-        showNetworkFallback();
-      });
+  function releaseVersion(rel) {
+    var ver = String(rel && rel.tag_name || '').replace(/^v/, '');
+    return versionPattern.test(ver) ? ver : '';
   }
 
-  function loadReleaseNotes(ver) {
-    var cacheKey = 'ling-release-' + (ver || 'latest');
-    try {
-      var cached = sessionStorage.getItem(cacheKey);
-      if (cached) {
-        var parsed = JSON.parse(cached);
-        if (parsed && parsed.body) {
-          applyReleaseData(parsed, ver);
-          showNetworkFallback();
-          return;
-        }
-      }
-    } catch (e) {}
-
-    fetch('release.json', { cache: 'no-cache' })
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then(function (localRel) {
-        var localVer = (localRel && localRel.tag_name || '').replace(/^v/, '');
-        if (localRel && (!ver || localVer === ver)) {
-          applyReleaseData(localRel, ver);
-          showNetworkFallback();
-          return;
-        }
-        return loadReleaseFromGitHub(ver, cacheKey);
-      })
-      .catch(function () {
-        loadReleaseFromGitHub(ver, cacheKey).catch(function () {
-          showNetworkFallback();
-        });
-      });
+  function channelFor(group, key) {
+    var entry = group && group[key];
+    return entry && typeof entry.version === 'string' && versionPattern.test(entry.version) ? entry : null;
   }
 
-  // 官网推荐版本独立于客户端正式通道，同版本正式包发布后优先使用正式包
-  var recommended = '3.0.1-rc.1';
-  var recommendedBase = recommended.split('-')[0];
-  // Load latest.json manifest
-  fetch('latest.json', { cache: 'no-cache' })
-    .then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    })
-    .catch(function () { return {}; })
-    .then(function (data) {
-      var channels = (data && data.stable) || {};
-      var firstVer = '';
-      var mixed = false;
-      document.querySelectorAll('.dl-card[data-channel]').forEach(function (card) {
-        var key = card.dataset.channel;
-        var ch = channels[key];
-        var preview = data && data.preview && data.preview[key];
-        if (!ch || !/^\d+\.\d+\.\d+$/.test(ch.version) ||
-            ch.version.localeCompare(recommendedBase, 'en', { numeric: true }) < 0) {
-          ch = { version: recommended };
-        }
-        var base = ch && ch.version;
-        if (preview && /^\d+\.\d+\.\d+-(beta|rc)\.\d+$/.test(preview.version) &&
-            preview.version.split('-')[0].localeCompare(base.split('-')[0], 'en', { numeric: true }) > 0) {
-          var link = document.createElement('a');
-          link.href = 'https://github.com/WanFengnie/CruxPlayer/releases/tag/v' + preview.version;
-          link.textContent = '预览版 v' + preview.version;
-          link.className = 'dl-preview';
-          card.appendChild(link);
-        }
-        card.dataset.ver = base;
-        if (!firstVer) firstVer = base;
-        else if (base !== firstVer) mixed = true;
-        var btn = card.querySelector('.dl-btn');
-        var assetTpl = card.getAttribute('data-asset');
-        if (btn && ch.version && assetTpl) {
-          var filename = assetTpl.replace('{ver}', ch.version);
-          btn.href = 'https://github.com/WanFengnie/CruxPlayer/releases/download/v' + ch.version + '/' + filename;
-          var format = filename.endsWith('.tar.gz') ? 'tar.gz' : filename.split('.').pop().toUpperCase();
-          btn.textContent = '下载 ' + format + ' · v' + ch.version;
-        } else if (btn && ch.url) {
-          btn.href = ch.url;
-        }
-        var existingMeta = card.querySelector('.dl-meta');
-        if (ch.size || ch.sha256) {
-          if (!existingMeta) {
-            existingMeta = document.createElement('div');
-            existingMeta.className = 'dl-meta';
-            if (card.firstElementChild) card.firstElementChild.appendChild(existingMeta);
-          }
-          existingMeta.innerHTML = '';
-          if (ch.size) {
-            var sz = document.createElement('span');
-            sz.textContent = '大小：' + ch.size;
-            existingMeta.appendChild(sz);
-          }
-          if (ch.sha256) {
-            var hashBtn = document.createElement('button');
-            hashBtn.type = 'button';
-            hashBtn.className = 'dl-hash';
-            copyHashButton(hashBtn, ch.sha256);
-            existingMeta.appendChild(hashBtn);
-          }
-        }
-      });
-      if (firstVer) {
-        var dlStatus = document.getElementById('dlStatus');
-        if (dlStatus) dlStatus.textContent = mixed ? '各平台版本见下载按钮' : '最新版本 v' + firstVer;
-      } else {
-        document.getElementById('dlStatus').textContent = '请前往发布页选择版本';
-      }
-      loadReleaseNotes(firstVer);
-    })
-    .catch(function () {
-      var dlStatus = document.getElementById('dlStatus');
-      if (dlStatus) dlStatus.textContent = '当前展示最新发行版通道';
-      loadReleaseNotes('');
+  function assetFor(card, rel) {
+    var name = card.dataset.asset.replace('{ver}', releaseVersion(rel));
+    return rel && Array.isArray(rel.assets) && rel.assets.find(function (asset) {
+      return asset && asset.name === name && asset.size > 0 && (!asset.state || asset.state === 'uploaded');
     });
+  }
+
+  async function readJson(url) {
+    try {
+      var options = { cache: 'no-cache' };
+      if (window.AbortSignal && AbortSignal.timeout) options.signal = AbortSignal.timeout(8000);
+      var res = await fetch(url, options);
+      if (res.ok) return await res.json();
+    } catch (e) {}
+    return null;
+  }
+
+  async function releaseFor(ver, cards, local) {
+    function matches(rel) {
+      return releaseVersion(rel) === ver && cards.every(function (card) { return assetFor(card, rel); });
+    }
+    if (matches(local)) return local;
+    var key = 'ling-release-' + ver;
+    try {
+      var cached = JSON.parse(sessionStorage.getItem(key));
+      if (matches(cached)) return cached;
+    } catch (e) {}
+    var rel = await readJson('https://api.github.com/repos/WanFengnie/CruxPlayer/releases/tags/v' + ver);
+    if (releaseVersion(rel) !== ver) return releaseVersion(local) === ver ? local : null;
+    try {
+      sessionStorage.setItem(key, JSON.stringify({
+        tag_name: rel.tag_name, body: rel.body,
+        assets: (rel.assets || []).filter(function (a) { return a.state === 'uploaded'; }).map(function (a) {
+          return { name: a.name, size: a.size, digest: a.digest };
+        })
+      }));
+    } catch (e) {}
+    return rel;
+  }
+
+  async function loadDownloads() {
+    var metadata = readJson('release.json');
+    var data = await readJson('latest.json') || {};
+    var local;
+    var releases = 'https://github.com/WanFengnie/CruxPlayer/releases';
+    if (!data.channels && !data.stable) {
+      local = await metadata;
+      if (!releaseVersion(local)) {
+        local = await readJson('https://api.github.com/repos/WanFengnie/CruxPlayer/releases/latest');
+      }
+    }
+
+    var byVersion = new Map();
+    var missing = false;
+    document.querySelectorAll('.dl-card[data-channel]').forEach(function (card) {
+      var key = card.dataset.channel;
+      var channel = channelFor(data.channels, key);
+      var stable = channelFor(data.stable, key);
+      var preview = channelFor(data.preview, key);
+      var btn = card.querySelector('.dl-btn');
+      // 默认通道仅登记已上传的平台，预览通道不能替换正式版
+      if (stable && !stable.version.includes('-') &&
+          (!channel || compareVersions(stable.version, channel.version) > 0)) channel = stable;
+      if (!channel && releaseVersion(local) && assetFor(card, local)) {
+        channel = { version: releaseVersion(local) };
+      }
+      if (!channel) {
+        missing = true;
+        btn.href = releases;
+        btn.textContent = '前往发布页';
+        return;
+      }
+      var ver = channel.version;
+      card.dataset.ver = ver;
+      if (!byVersion.has(ver)) byVersion.set(ver, []);
+      byVersion.get(ver).push(card);
+      var filename = card.dataset.asset.replace('{ver}', ver);
+      var format = filename.endsWith('.tar.gz') ? 'tar.gz' : filename.split('.').pop().toUpperCase();
+      btn.href = releases + '/download/v' + ver + '/' + filename;
+      btn.textContent = '下载 ' + format + ' · v' + ver;
+      showAssetInfo(card, channel.size, channel.sha256);
+      if (preview && preview.version.includes('-') &&
+          compareVersions(preview.version, ver) > 0) {
+        var link = document.createElement('a');
+        link.href = releases + '/tag/v' + preview.version;
+        link.textContent = '预览版 v' + preview.version;
+        link.className = 'dl-preview';
+        card.appendChild(link);
+      }
+    });
+
+    var versions = Array.from(byVersion.keys()).sort(compareVersions);
+    var newest = versions[versions.length - 1];
+    var status = document.getElementById('dlStatus');
+    if (!newest) status.textContent = '请前往发布页选择版本';
+    else if (missing || versions.length > 1) status.textContent = '各平台版本见下载按钮';
+    else status.textContent = '最新版本 v' + newest;
+
+    // 分批发包时各平台可能处于不同版本，按标签和文件名同时匹配校验信息
+    if (!local) local = await metadata;
+    await Promise.all(versions.map(async function (ver) {
+      var cards = byVersion.get(ver);
+      var rel = await releaseFor(ver, cards, local);
+      if (!rel) return;
+      if (ver === newest) renderReleaseChangelog(rel.tag_name, rel.body);
+      cards.forEach(function (card) {
+        var asset = assetFor(card, rel);
+        if (!asset) return;
+        var sha = asset.digest && asset.digest.indexOf('sha256:') === 0 ? asset.digest.slice(7) : '';
+        showAssetInfo(card, formatBytes(asset.size), sha);
+      });
+    }));
+  }
+
+  loadDownloads().then(showNetworkFallback, showNetworkFallback);
 })();
 </script>
 <script type="module">
