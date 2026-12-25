@@ -101,6 +101,13 @@ Android 版除上述组件外，还在 APK 内捆绑下列库（各个构件以�
 
 ---
 
+## 8. LingAudio 中的 FFmpeg（Android、macOS、iOS）
+
+- Copyright the FFmpeg developers，采用 [FFmpeg 8.1.3 原始源码](https://ffmpeg.org/releases/ffmpeg-8.1.3.tar.xz) 构建，仅启用所需的音频读取、解码与采样转换，配置为 LGPL 2.1 或更新版本
+- 包内的 `LingAudio-NOTICE.txt` 记录源码地址和校验值，`LingAudio-LGPL-2.1.txt` 为许可证，`LingAudio-source/` 含接口源码、构建脚本及配置，移除各文件末尾附加的 `.txt` 可恢复原文件名
+
+---
+
 ## 与本项目协议的关系
 
 本文件只约束随包分发的第三方库。枢音程序本体的使用条件见 [README 中的使用协议与免责声明](README.md#使用协议与免责声明)。二者冲突时：第三方库按其原许可证执行；程序本体按项目协议执行。
