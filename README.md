@@ -153,7 +153,7 @@
 
 | 平台 | 系统与架构 | 安装方式 |
 | :--- | :--- | :--- |
-| **Windows** | Windows 10 及以上，x64 / ARM64 | 解压 ZIP，运行 `CruxPlayer.exe` |
+| **Windows** | Windows 10 版本 1809 及以上，x64 / ARM64 | 解压 ZIP，运行 `CruxPlayer.exe` |
 | **macOS** | macOS 14.0 及以上，Apple Silicon | 打开 DMG，将应用拖入「应用程序」 |
 | **Linux** | 现代桌面发行版，x64 / ARM64 | 解压 tar.gz，运行 `./CruxPlayer.sh` |
 | **Android** | Android 8.0（API 26）及以上，ARM64 | 直接安装 APK |
@@ -221,7 +221,8 @@ macOS 版未经 Apple 公证，首次打开时可能出现无法验证开发者�
 - **本地存储**　应用设置、歌单、曲库索引和播放记录保存在当前设备
 - **文件访问**　扫描曲库时读取音乐文件，保存歌曲标签时会修改对应文件
 - **网络访问**　检查更新、在线音源和扩展会访问网络，联网补全会向相应服务发送歌名、歌手等信息
-- **登录凭据**　登录凭据和音源密钥加密保存在本地，导出设置备份时不包含这些信息
+- **登录凭据**　内置音源的登录凭据加密保存在本机，不随设置备份导出
+- **备份提醒**　v3.0.1-rc.1 的设置文件和导出备份可能包含明文的自定义音源令牌和插件参数，请勿公开分享
 
 <details>
 <summary><strong>数据存储位置</strong></summary>
@@ -235,7 +236,9 @@ macOS 版未经 Apple 公证，首次打开时可能出现无法验证开发者�
 | **Android** | `/data/data/io.github.wanfengnie.lingmusic/` | 位于应用私有数据目录；卸载或清除应用数据即可一并删除 |
 | **iOS** | 沙箱 `Library/Application Support/Ling/` | 位于沙箱 `Library/Application Support/Ling/`；本地音乐可放在「文件」App 可见的 `Documents/Music/` |
 
-音频缓存目录可在设置中自定义
+播放队列单独保存在设置文件同目录下的 `lastqueue.json` 中
+
+桌面端可在「设置 → 数据」中更改音频缓存位置，重启应用后生效
 
 </dd></dl>
 </details>
