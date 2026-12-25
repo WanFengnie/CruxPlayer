@@ -148,9 +148,7 @@
 </p>
 
 <details>
-<summary><strong>安装与升级指南</strong></summary>
-
-#### 各平台安装包与系统要求
+<summary>各平台安装包与系统要求</summary>
 
 | 平台 | 系统与架构 | 安装方式 |
 | :--- | :--- | :--- |
@@ -164,7 +162,10 @@
 
 **Windows**　部分格式需借助 FFmpeg 解码，可将 `ffmpeg.exe` 和 `ffprobe.exe` 放入 `app` 目录或添加到系统搜索路径
 
-#### 从旧版升级
+</details>
+
+<details>
+<summary>从旧版升级</summary>
 
 新版沿用原有本地数据位置，可保留曲库索引、歌单、偏好设置和播放记忆
 
@@ -174,21 +175,30 @@
 - **Android**　使用相同签名的安装包覆盖安装，无需卸载旧版
 - **iOS**　沿用原来的签名或侧载身份覆盖安装，无需卸载旧版
 
-#### Windows 安装与首次运行
+</details>
+
+<details>
+<summary>Windows 安装与首次运行</summary>
 
 Windows 版未使用商业代码签名证书，首次运行时可能出现 SmartScreen 提示
 
 1. 下载对应架构的 ZIP 压缩包，完整解压后运行 `CruxPlayer.exe`
 2. 若出现「Windows 已保护你的电脑」，请先核对下载来源和文件校验值，确认无误后选择「更多信息」→「仍要运行」
 
-#### macOS 安装与首次运行
+</details>
+
+<details>
+<summary>macOS 安装与首次运行</summary>
 
 macOS 版未经 Apple 公证，首次打开时可能出现无法验证开发者的提示
 
 1. 打开 DMG，将 `CruxPlayer.app` 拖入「应用程序」，再从「应用程序」中打开
 2. 若系统无法验证开发者，请先核对下载来源和文件校验值，确认无误后前往「系统设置」→「隐私与安全」，在「安全性」中找到枢音，按提示选择「仍要打开」
 
-#### iOS 侧载安装
+</details>
+
+<details>
+<summary>iOS 侧载安装</summary>
 
 枢音暂未上架 App Store，请下载 IPA 文件并使用侧载或自签工具安装
 
