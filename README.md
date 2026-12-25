@@ -27,11 +27,9 @@
 
 ## 下载
 
-**推荐下载 [枢音 3.0 RC 1](https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-rc.1) 不再推荐使用历史版本**
+[![最新版本](https://img.shields.io/github/v/release/WanFengnie/CruxPlayer?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=24292f)](https://github.com/WanFengnie/CruxPlayer/releases/latest) · [更新日志与升级说明](https://github.com/WanFengnie/CruxPlayer/releases/latest)
 
 > 原始发布渠道仅限 [CRUX 官网](https://cruxplayer.cruxs.net/) 与 [GitHub Releases](https://github.com/WanFengnie/CruxPlayer/releases)，其他渠道均为第三方转载，与本项目无关
-
-> 完整改动及升级说明见 [3.0 RC 1 发布说明](https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-rc.1)
 
 ## 功能
 
