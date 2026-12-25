@@ -4,9 +4,9 @@
     <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/app-dark.png" width="112" alt="枢音 Crux Player" />
   </picture>
 
-  <p><strong>枢音 · Crux Player</strong></p>
+  <h1>枢音 · Crux Player</h1>
 
-  <h2>现代化界面设计与注重交互逻辑的跨平台音乐播放器</h2>
+  <h3>现代化界面设计与注重交互逻辑的跨平台音乐播放器</h3>
   <p><code>Windows</code> · <code>macOS</code> · <code>Linux</code> · <code>Android</code> · <code>iOS</code></p>
 
   <p>
