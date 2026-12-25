@@ -571,11 +571,7 @@ try {
   .preview-links svg { width: 18px; height: 18px; }
   .preview-links a:hover { color: var(--ink); }
 
-  /* 两张横屏共用底线，桌面给平板的悬停上移留出余量 */
-  .screen-set {
-    --landscape-bottom: 7%;
-    aspect-ratio: 100 / 52.5;
-  }
+  .screen-set { aspect-ratio: 100 / 52.5; }
 
   .screen-set button, .playback-pair button, .deck-shot {
     display: block;
@@ -590,8 +586,10 @@ try {
   .screen-set button, .playback-pair button { box-shadow: var(--shot-shadow); }
   .screen-set button { position: absolute; }
   .screen-set img, .playback-pair img, .deck-shot img { display: block; width: 100%; height: auto; border-radius: inherit; }
-  .screen-desktop { bottom: calc(var(--landscape-bottom) + var(--shot-lift)); left: 0; width: 73%; }
-  .screen-tablet { bottom: var(--landscape-bottom); left: 48%; width: 43.5%; }
+  /* 横屏共用一条底线，悬停时也保持齐平 */
+  .screen-desktop, .screen-tablet { bottom: 7%; }
+  .screen-desktop { left: 0; width: 73%; }
+  .screen-tablet { left: 48%; width: 43.5%; }
   .screen-set .screen-phone { bottom: 0; right: 0; width: 12.5%; border-radius: var(--radius-lg); }
 
   .preview-chapter {
@@ -633,7 +631,7 @@ try {
   .screen-menu { align-self: center; padding-bottom: 52px; }
   .screen-browser [hidden] { display: none; }
   .deck-shot { width: 100%; overflow: hidden; }
-  .desktop-panels .deck-shot, .compare-stage {
+  .desktop-panels .deck-shot, .compare-stage, #preview-stage .deck-shot {
     aspect-ratio: 2113 / 1389;
     box-shadow: var(--shot-shadow);
   }
@@ -657,6 +655,7 @@ try {
   }
   .tab-btn.active { color: var(--ink); background: var(--pill-bg); font-weight: 600; }
   .desktop-panels .tab-strip { margin-top: 20px; }
+  #preview-stage .deck-shot { margin-top: clamp(18px, 3vw, 32px); }
   .screen-rail { flex-direction: column; align-items: stretch; gap: 2px; }
   .screen-rail .tab-btn {
     text-align: left;
@@ -703,6 +702,10 @@ try {
   }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .screen-set button:hover, .playback-pair button:hover { transform: translateY(calc(-1 * var(--shot-lift))); }
+    @media (width > 560px) {
+      .screen-set:has(.screen-desktop:hover) .screen-tablet,
+      .screen-set:has(.screen-tablet:hover) .screen-desktop { transform: translateY(calc(-1 * var(--shot-lift))); }
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
     .screen-set button, .playback-pair button { transition: transform .24s var(--ease); }
@@ -744,38 +747,39 @@ try {
     .phone-gallery h4 { margin: 14px 0 4px; font-size: 15px; }
     .tab-btn { font-size: 12px; padding: 9px 8px; }
     .desktop-panels .tab-strip { margin-top: 14px; gap: 2px; }
-    .screen-rail { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
-    .screen-rail .tab-btn { padding: 9px 2px; font-size: 13px; }
-    .tablet-browser .screen-rail { grid-template-columns: repeat(5, 1fr); gap: 0; }
-    .tablet-browser .tab-btn { font-size: clamp(12px, 3.35vw, 13px); }
+    .screen-rail { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; }
+    .screen-rail .tab-btn { padding: 9px 2px; font-size: clamp(12px, 3.35vw, 13px); }
+    #preview-stage .playback-head { display: block; }
+    #preview-stage .tab-strip { margin-top: 12px; justify-content: flex-start; gap: 0; }
+    #preview-stage .tab-btn { padding-inline: clamp(4px, 2vw, 12px); }
     .screen-browser { gap: 14px; }
     .is-phone { border-radius: 14px; }
     .is-tablet img[src$="tablet-hover.webp"] { width: 78%; }
-  }
-
-  @media (max-width: 560px) {
     #preview .sec-head { display: block; margin-bottom: 18px; }
     .preview-links { margin-top: 8px; gap: 8px; justify-content: space-between; }
     .preview-links a { gap: 5px; font-size: 13px; }
     .preview-links svg { width: 16px; }
+  }
+
+  @media (max-width: 560px) {
     /* 窄屏把平板移至桌面下方，手机沿右侧衔接两行 */
     .screen-set { aspect-ratio: 100 / 109.5; }
     .screen-desktop { top: 0; bottom: auto; width: 89%; }
     .screen-tablet { bottom: 3.6%; left: 0; width: 69%; }
     .screen-set .screen-phone { width: 27%; }
     .deck-shot:not(.is-phone) { border-radius: 9px; }
-    .screen-rail { grid-template-columns: repeat(3, 1fr); }
     .desktop-panels [data-deck="glass"] { display: grid; grid-template-columns: repeat(3, auto); }
     .desktop-panels [data-deck="glass"] .tab-btn { padding-inline: 4px; }
   }
 
-  @media (max-width: 410px) {
+  @media (max-width: 450px) {
     .preview-links svg { display: none; }
   }
 
   @media (max-width: 380px) {
     .desktop-panels [data-deck="core"] { display: grid; grid-template-columns: repeat(2, auto); }
-    .desktop-panels [data-deck="stage"] .tab-btn { padding-inline: 5px; }
+    .preview-links a { font-size: 12px; }
+    #preview-stage .tab-btn { padding-inline: 5px; }
     .desktop-panels [data-deck="glass"] { grid-template-columns: repeat(2, auto); }
   }
 
@@ -961,47 +965,30 @@ try {
     to { transform: rotate(360deg); }
   }
 
-  /* Features Bento Grid */
-  .bento {
+  /* 功能特性 */
+  #features {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: 18% minmax(0, 1fr);
+    column-gap: 3%;
+    align-items: start;
   }
+  #features .sec-head { margin-top: -8px; }
+  .feature-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px clamp(28px, 5vw, 72px);
+  }
+  .feature-list article:nth-child(n+3) { border-top: 1px solid var(--rule); padding-top: 24px; }
+  .feature-list h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+  .feature-list p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.8; text-wrap: pretty; }
 
-  .bento-card {
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .bento-card h3 {
-    margin: 0;
-    font-size: 16.5px;
-    font-weight: 600;
-  }
-
-  .bento-card p {
-    margin: 0;
-    font-size: 13.8px;
-    color: var(--muted);
-  }
-
-  /* Download Grid */
-  .dl-banner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-
-  .dl-status {
-    font-size: 13.5px;
-    color: var(--muted);
-    font-family: var(--mono);
-  }
+  /* 下载 */
+  #download .sec-head { align-items: center; margin-bottom: 20px; }
+  .dl-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+  .dl-status { color: var(--muted); font: 13px/1.6 var(--mono); }
+  .dl-releases { font-size: 14px; font-weight: 500; }
+  .dl-releases:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .dl-more { display: none; }
 
   .dl-grid {
     display: flex;
@@ -1013,28 +1000,23 @@ try {
     flex: 1 0 calc((100% - 3 * 14px) / 4);
     min-width: 0;
     position: relative;
-    padding: 18px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 14px;
   }
 
-  .dl-card.is-recommended {
-    border-color: var(--ink);
-    background: var(--glass-bg-hover);
-  }
-
+  .dl-card.is-recommended { border-color: var(--rule-strong); background: var(--glass-bg-hover); }
+  .dl-card.is-recommended > div { position: relative; }
+  .dl-card.is-recommended .dl-arch { display: inline-block; margin-right: 56px; }
   .dl-badge {
     position: absolute;
-    top: 14px;
-    right: 14px;
-    padding: 2px 8px;
-    border-radius: var(--radius-pill);
-    background: var(--accent);
-    color: var(--accent-ink);
-    font-size: 11px;
+    top: 2px;
+    right: 0;
+    font-size: 12px;
     font-weight: 600;
+    color: var(--muted);
   }
   .dl-meta {
     margin-top: 8px;
@@ -1052,23 +1034,18 @@ try {
     justify-content: space-between;
     gap: 6px;
     width: 100%;
-    border: 1px dashed var(--rule-strong);
-    background: var(--pill-bg);
-    color: var(--ink);
-    border-radius: 7px;
-    padding: 4px 8px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 3px 0;
     font-family: var(--mono);
     font-size: 11px;
     text-align: left;
     cursor: pointer;
-    transition: border-color 0.18s ease, background-color 0.18s ease;
+    transition: color 0.18s ease;
   }
 
-  .dl-hash:hover {
-    border-style: solid;
-    border-color: var(--ink);
-    background: var(--glass-bg-hover);
-  }
+  .dl-hash:hover { color: var(--ink); }
 
   .dl-hash-text {
     overflow: hidden;
@@ -1097,20 +1074,20 @@ try {
   }
 
   .dl-hash:hover .dl-hash-copy { color: var(--ink); }
-  .dl-hash.is-copied { border-style: solid; border-color: #2E9E5B; }
   .dl-hash.is-copied .dl-hash-copy { color: #2E9E5B; font-weight: 600; }
 
   .dl-card h3 {
+    display: inline;
     margin: 0;
     font-size: 16px;
     font-weight: 600;
   }
 
   .dl-arch {
-    font-family: var(--mono);
-    font-size: 12px;
+    display: inline;
+    margin-left: 4px;
+    font: 12px/1.5 var(--mono);
     color: var(--muted);
-    margin-top: 2px;
   }
 
   .dl-req {
@@ -1142,29 +1119,26 @@ try {
     transition: opacity 0.18s ease;
   }
 
+  .dl-card:not(.is-recommended) .dl-btn { background: var(--pill-bg); color: var(--ink); }
+  .dl-card:not(.is-recommended) .dl-btn:hover { background: var(--rule); opacity: 1; }
   .dl-preview { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
   .dl-btn:hover { opacity: 0.88; }
 
-  .dl-notes {
-    margin-top: 18px;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    align-items: start;
+  .dl-source {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 18px 0 28px;
+    text-align: center;
   }
 
-  .dl-notes > :first-child { grid-column: 1 / -1; }
-
   details.note-box {
-    background: var(--glass-bg);
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-md);
-    padding: 14px 16px;
-    font-size: 13.5px;
+    border-top: 1px solid var(--rule);
+    font-size: 14px;
     color: var(--muted);
   }
 
   details.note-box summary {
+    padding: 14px 0;
     cursor: pointer;
     font-weight: 600;
     color: var(--ink);
@@ -1179,10 +1153,8 @@ try {
   details.note-box[open] summary::after { content: "−"; }
 
   details.note-box .note-body {
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid var(--rule);
-    line-height: 1.65;
+    padding: 2px 0 20px;
+    line-height: 1.8;
   }
 
   .note-body a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
@@ -1197,13 +1169,9 @@ try {
   }
 
   .dl-platform-note {
-    margin: 14px 0 0;
-    padding: 12px 16px;
-    background: var(--glass-bg);
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-md);
+    margin: 26px 0 0;
     font-size: 13px;
-    line-height: 1.6;
+    line-height: 1.8;
     color: var(--muted);
   }
 
@@ -1212,9 +1180,7 @@ try {
     font-weight: 600;
   }
 
-  .changelog-box {
-    margin-top: 14px;
-  }
+  .changelog-box { border-bottom: 1px solid var(--rule); }
 
   .changelog-cols {
     display: grid;
@@ -1241,102 +1207,60 @@ try {
     .changelog-cols { grid-template-columns: 1fr; }
   }
 
-  /* Sponsor & Support */
+  /* 支持与页尾 */
   .support-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: clamp(40px, 8vw, 100px);
+    max-width: 920px;
+    margin: 0 auto;
   }
-
   .sponsor-card {
-    padding: 28px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 20px;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
   }
-
   .sponsor-head {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
-  }
-
-  .sponsor-badge {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
-    background: var(--pill-bg);
-    border: 1px solid var(--rule);
-    flex-shrink: 0;
+    gap: 9px;
+    margin-bottom: 12px;
   }
+  .sponsor-badge { display: inline-flex; }
+  .sponsor-badge svg { width: 22px; height: 22px; }
+  .sponsor-badge.star svg { fill: #edac2c; }
+  .sponsor-badge.heart svg { fill: var(--brand); }
+  .sponsor-card h2 { margin: 0; font-size: 22px; font-weight: 650; }
+  .sponsor-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; text-wrap: balance; }
+  .sponsor-card .btn { height: 42px; padding: 0 20px; font-size: 14px; }
 
-  .sponsor-badge svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  .sponsor-badge.star svg { fill: #f5b942; }
-  .sponsor-badge.heart svg { fill: #fc3c44; }
-
-  .sponsor-card h2 {
-    margin: 0;
-    font-size: 20px;
-  }
-
-  .sponsor-card p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.65;
-  }
-
-  @media (max-width: 720px) {
-    .support-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* Footer */
   footer {
-    border-top: 1px solid var(--rule);
-    padding: 36px 0 calc(36px + env(safe-area-inset-bottom));
-    margin-top: 24px;
+    margin-top: 32px;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
     font-size: 13px;
     color: var(--muted);
+    text-align: center;
   }
-
-  .foot-inner {
+  .foot-mark {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    gap: 28px;
+    margin-bottom: 22px;
+    color: var(--ink);
   }
-
-  .foot-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-
-  .foot-links a:hover { color: var(--ink); }
-
-  .foot-legal {
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--rule);
-    font-size: 12px;
-    line-height: 1.7;
-    opacity: 0.85;
-  }
-
+  .foot-mark::before, .foot-mark::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  .foot-mark svg { width: 40px; }
+  .foot-inner { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; color: var(--ink); font-size: 14px; }
+  .foot-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .foot-legal { margin-top: 14px; font-size: 12px; line-height: 1.9; text-wrap: balance; }
+  .foot-policies { display: flex; justify-content: center; gap: 0 16px; margin-top: 8px; }
   .foot-legal a {
+    white-space: nowrap;
     text-decoration: underline;
     text-underline-offset: 2px;
   }
@@ -1430,18 +1354,53 @@ try {
 
   /* Responsive */
   @media (max-width: 980px) {
-    .dl-card { flex-basis: calc((100% - 14px) / 2); }
-    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .dl-notes { grid-template-columns: 1fr; }
+    #features { display: block; }
+    #features .sec-head { margin-top: 0; }
+  }
+
+  @media (720px < width <= 1120px) {
+    .dl-card { flex-basis: calc((100% - 28px) / 3); }
+    .dl-card.is-recommended {
+      flex-basis: 100%;
+      display: grid;
+      grid-template-columns: 1fr minmax(210px, 34%);
+      align-items: center;
+    }
+    .dl-card.is-recommended > div { max-width: 320px; grid-row: 1 / 3; }
+    .dl-card.is-recommended .dl-btn { align-self: end; }
+    .dl-card.is-recommended .dl-btn:only-of-type { grid-row: 1 / 3; align-self: center; }
+    .dl-card.is-recommended .dl-preview { text-align: center; align-self: start; }
   }
 
   @media (max-width: 720px) {
     .topbar-inner { display: flex; justify-content: space-between; }
     .nav-links, .nav-repo { display: none; }
     .menu-toggle { display: inline-flex; }
-    .bento { grid-template-columns: minmax(0, 1fr); }
-    .dl-card { flex-basis: 100%; }
-    .dl-card.is-recommended { order: -1; }
+    .feature-list { grid-template-columns: minmax(0, 1fr); row-gap: 18px; }
+    .feature-list article { display: grid; grid-template-columns: 5em 1fr; gap: 14px; align-items: baseline; }
+    .feature-list article:nth-child(n+2) { border-top: 1px solid var(--rule); padding-top: 18px; }
+    .feature-list h3 { margin: 0; font-size: 16px; }
+    .feature-list p { font-size: 14px; }
+    .dl-card { flex-basis: calc((100% - 14px) / 2); }
+    .dl-card.is-recommended { flex-basis: 100%; }
+    .dl-more:not([hidden]) {
+      display: flex;
+      flex-basis: 100%;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: 500 14px var(--font);
+      cursor: pointer;
+    }
+    .dl-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .dl-more:not([hidden])[aria-expanded="false"] ~ .dl-card { display: none; }
+    .support-grid { grid-template-columns: 1fr; max-width: 410px; gap: 56px; }
+    .sponsor-card { gap: 18px; }
     .compare-badge {
       top: 10px;
       padding: 3px 9px;
@@ -1449,15 +1408,14 @@ try {
     }
     .compare-badge.left { left: 10px; }
     .compare-badge.right { right: 10px; }
-    .sponsor-card {
-      flex-direction: column;
-      align-items: stretch;
-      padding: 20px;
-      gap: 16px;
-    }
-    .sponsor-card .btn {
-      width: 100%;
-    }
+  }
+
+  @media (max-width: 510px) {
+    .dl-card { flex-basis: 100%; }
+    #download .sec-head { align-items: flex-start; }
+    .dl-title { flex-direction: column; }
+    .dl-releases { margin-top: 9px; font-size: 13px; }
+    .foot-policies { display: grid; grid-template-columns: repeat(2, max-content); gap: 4px 20px; }
   }
 
   .showcase-note {
@@ -1573,6 +1531,9 @@ try {
         <a href="#preview-tablet">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 17h4"/></svg>平板与折叠屏
         </a>
+        <a href="#preview-stage">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 5h18M3 10h11M3 15h7M20 10v8"/><ellipse cx="17" cy="18" rx="3" ry="2.5"/></svg>歌词舞台
+        </a>
       </nav>
     </div>
 
@@ -1623,7 +1584,6 @@ try {
         <div class="tab-strip screen-rail" role="tablist" aria-label="桌面端预览">
           <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="panel-compare" id="tab-compare">外观对比</button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-np" id="tab-np">播放页</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-stage" id="tab-stage">歌词舞台</button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-library" id="tab-library">曲库浏览</button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-glass" id="tab-glass" aria-label="玻璃材质与参数调节">玻璃材质</button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-core" id="tab-core" aria-label="核心功能与细节">功能细节</button>
@@ -1659,18 +1619,6 @@ try {
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-np-solid.webp">纯色</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-np-immersive.webp">沉浸封面</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-np-lightvinyl.webp">光影唱片</button>
-          </div>
-        </div>
-        <div class="deck-card" role="tabpanel" id="panel-stage" aria-labelledby="tab-stage" hidden>
-          <button type="button" class="deck-shot" aria-label="放大查看歌词舞台">
-            <img id="deck-stage" src="img/v30-stage-focus.webp" alt="歌词舞台切换" loading="lazy">
-          </button>
-          <div class="tab-strip" data-deck="stage" role="tablist" aria-label="歌词舞台切换">
-            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-stage-focus.webp">聚焦 · 显影</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-flow.webp">流光</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-neon.webp">霓虹</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-typewriter.webp">打字机</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-scatter.webp">星散</button>
           </div>
         </div>
         <div class="deck-card" role="tabpanel" id="panel-library" aria-labelledby="tab-library" hidden>
@@ -1728,23 +1676,23 @@ try {
         </article>
         <article class="deck-card">
           <button type="button" class="deck-shot is-phone" aria-label="放大查看播放页外观">
-            <img id="deck-mobile-np" src="img/v30-phone-np-rounded.webp" alt="移动端播放页外观预览" loading="lazy">
+            <img id="deck-mobile-np" src="img/v30-phone-np-pixel.webp" alt="手机端 · 像素封面" loading="lazy">
           </button>
           <h4>播放页外观</h4>
           <div class="tab-strip" data-deck="mobile-np" role="tablist" aria-label="移动端播放页外观切换">
-            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-phone-np-rounded.webp">圆角</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-np-rounded.webp">圆角</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-np-vinyl.webp">黑胶</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-np-pixel.webp">像素</button>
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-phone-np-pixel.webp">像素</button>
           </div>
         </article>
         <article class="deck-card">
           <button type="button" class="deck-shot is-phone" aria-label="放大查看歌词与背景">
-            <img id="deck-mobile-lyrics" src="img/v30-phone-lyrics-ruby.webp" alt="移动端歌词与背景预览" loading="lazy">
+            <img id="deck-mobile-lyrics" src="img/v30-phone-lyrics-karaoke.webp" alt="手机端 · 逐字歌词" loading="lazy">
           </button>
           <h4>歌词与背景</h4>
           <div class="tab-strip" data-deck="mobile-lyrics" role="tablist" aria-label="移动端歌词与背景切换">
-            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-phone-lyrics-ruby.webp">注音</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-lyrics-karaoke.webp">逐字</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-lyrics-ruby.webp">注音</button>
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-phone-lyrics-karaoke.webp">逐字</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-lyrics-sand.webp">流沙</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-lyrics-flow.webp">流光</button>
           </div>
@@ -1766,44 +1714,60 @@ try {
       <div class="screen-menu">
         <h3>平板与折叠屏</h3>
         <div class="tab-strip screen-rail" data-deck="tablet-fold" role="tablist" aria-label="平板与折叠屏形态切换">
-          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-tablet-split.webp">分栏播放</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-tablet-split.webp">分栏播放</button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-tablet-playlist.webp">歌单列表</button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-tablet-lyrics.webp">歌词模式</button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-tablet-hover.webp">悬停模式</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-tablet-standard.webp">曲库首页</button>
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-tablet-standard.webp">曲库首页</button>
         </div>
       </div>
       <button type="button" class="deck-shot is-tablet" aria-label="放大查看平板与折叠屏">
-        <img id="deck-tablet-fold" src="img/v30-tablet-split.webp" alt="平板与折叠屏形态预览" loading="lazy">
+        <img id="deck-tablet-fold" src="img/v30-tablet-standard.webp" alt="平板 · 曲库首页" loading="lazy">
       </button>
+    </div>
+
+    <div class="preview-chapter deck-card" id="preview-stage">
+      <div class="playback-head">
+        <h3>歌词舞台</h3>
+        <div class="tab-strip" data-deck="stage" role="tablist" aria-label="歌词舞台切换">
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-stage-focus.webp">聚焦 · 显影</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-flow.webp">流光</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-neon.webp">霓虹</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-typewriter.webp">打字机</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-scatter.webp">星散</button>
+          </div>
+      </div>
+      <button type="button" class="deck-shot" aria-label="放大查看歌词舞台">
+          <img id="deck-stage" src="img/v30-stage-focus.webp" width="2113" height="1389" alt="歌词舞台 · 聚焦 · 显影" loading="lazy">
+        </button>
     </div>
     <p class="showcase-note">图中出现的歌曲、歌词与封面仅作功能演示，版权归原作者及版权方所有<br>歌词页使用示例文本，所选歌曲无特定含义，如有不妥，请联系更换</p>
   </section>
 
   <section id="features">
     <div class="sec-head"><h2>功能特性</h2></div>
-    <div class="bento">
-      <article class="card bento-card">
+    <div class="feature-list">
+      <article>
         <h3>界面与布局</h3>
         <p>从列表、展架到环幕，按习惯浏览曲库，播放页可调整封面、背景和布局</p>
       </article>
-      <article class="card bento-card">
+      <article>
         <h3>歌词舞台</h3>
         <p>自由搭配歌词效果与动态背景，支持逐字高亮、译文对照、日语注音与对唱分列</p>
       </article>
-      <article class="card bento-card">
+      <article>
         <h3>曲库管理</h3>
         <p>统一浏览多个文件夹中的音乐，批量编辑歌曲标签，联网补全封面和歌词</p>
       </article>
-      <article class="card bento-card">
+      <article>
         <h3>播放与输出</h3>
         <p>支持无损播放、均衡器、变速和无缝播放，Windows 可选共享或独占输出</p>
       </article>
-      <article class="card bento-card">
+      <article>
         <h3>歌单与扩展</h3>
         <p>聚合歌单可同时收录本地与在线音乐，支持 HTTP 音源和 JS 插件（测试功能）</p>
       </article>
-      <article class="card bento-card">
+      <article>
         <h3>多端适配</h3>
         <p>针对桌面、平板、折叠屏和手机调整布局，支持备份与恢复设置、歌单及播放记录</p>
       </article>
@@ -1812,16 +1776,18 @@ try {
 
   <section id="download">
     <div class="sec-head">
-      <h2>下载</h2>
-      <p>仅通过官网与 GitHub Releases 发布</p>
+      <div class="dl-title">
+        <h2>下载</h2>
+        <span class="dl-status" id="dlStatus">正在读取版本清单…</span>
+      </div>
+      <a class="dl-releases" href="https://github.com/WanFengnie/CruxPlayer/releases" rel="noopener">GitHub Releases ↗</a>
     </div>
 
-    <div class="dl-banner">
-      <span class="dl-status" id="dlStatus">正在读取版本清单…</span>
-      <a class="btn btn-ghost" style="height:34px;padding:0 14px;font-size:13px" href="https://github.com/WanFengnie/CruxPlayer/releases" rel="noopener">GitHub Releases ↗</a>
-    </div>
-
-    <div class="dl-grid">
+    <div class="dl-grid" id="download-list">
+      <button type="button" class="dl-more" id="dlMore" aria-expanded="false" aria-controls="download-list" hidden>
+        其他平台
+        <svg viewBox="0 0 16 16" height="16" width="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+      </button>
       <article class="card dl-card" data-channel="windows-x64" data-asset="CruxPlayer-v{ver}.zip">
         <div>
           <h3>Windows</h3>
@@ -1893,8 +1859,10 @@ try {
       </article>
     </div>
 
+    <p class="dl-source">仅通过官网与 GitHub Releases 发布</p>
+
     <div class="dl-notes">
-      <details class="note-box" open>
+      <details class="note-box">
         <summary>旧版升级说明</summary>
         <div class="note-body">
           3.0 起泠音乐更名为枢音 Crux Player<br>
@@ -1953,7 +1921,7 @@ try {
 
   <section id="sponsor">
     <div class="support-grid">
-      <div class="card sponsor-card">
+      <div class="sponsor-card">
         <div>
           <div class="sponsor-head">
             <span class="sponsor-badge star" aria-hidden="true">
@@ -1965,7 +1933,7 @@ try {
         </div>
         <a class="btn btn-primary" href="https://github.com/WanFengnie/CruxPlayer" target="_blank" rel="noopener">前往 GitHub 点 Star</a>
       </div>
-      <div class="card sponsor-card">
+      <div class="sponsor-card">
         <div>
           <div class="sponsor-head">
             <span class="sponsor-badge heart" aria-hidden="true">
@@ -1982,24 +1950,29 @@ try {
 </main>
 
 <footer>
+  <div class="wrap foot-mark" aria-hidden="true">
+    <svg viewBox="0 0 180 158" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"><path d="M8 73.5V84.5M49 45.5V112.5M90 17.5V140.5M131 45.5V112.5M172 73.5V84.5"/></svg>
+  </div>
   <div class="wrap foot-inner">
-    <div>
-      Copyright &copy; 2026 <a href="https://github.com/WanFengnie" rel="noopener">WanFengnie</a>. All rights reserved.
-    </div>
     <div class="foot-links">
       <a href="https://github.com/WanFengnie/CruxPlayer" rel="noopener">GitHub</a>
       <a href="https://github.com/WanFengnie/CruxPlayer/releases" rel="noopener">Releases</a>
       <a href="https://github.com/WanFengnie/CruxPlayer/issues" rel="noopener">反馈 Issue</a>
     </div>
+    <div>
+      Copyright &copy; 2026 <a href="https://github.com/WanFengnie" rel="noopener">WanFengnie</a>. All rights reserved.
+    </div>
   </div>
   <div class="wrap foot-legal">
     本软件为免费无广告本地音乐播放器，未经许可不得用于商业分发、二次打包或牟利<br>
     可选第三方在线扩展仅用于个人学习与技术交流，相关权利归各自权利人所有<br>
-    如涉及版权或合规问题，随时配合立即移除<br>
-    <a href="https://github.com/WanFengnie/CruxPlayer#版权声明">版权声明</a> ·
-    <a href="https://github.com/WanFengnie/CruxPlayer#使用协议与免责声明">使用协议与免责声明</a> ·
-    <a href="https://github.com/WanFengnie/CruxPlayer/blob/main/THIRD-PARTY-NOTICES.md">第三方组件与许可</a> ·
-    <a href="https://github.com/WanFengnie/CruxPlayer/blob/main/SECURITY.md">安全与合规反馈</a>
+    如涉及版权或合规问题，随时配合立即移除
+    <div class="foot-policies">
+      <a href="https://github.com/WanFengnie/CruxPlayer#版权声明">版权声明</a>
+      <a href="https://github.com/WanFengnie/CruxPlayer#使用协议与免责声明">使用协议与免责声明</a>
+      <a href="https://github.com/WanFengnie/CruxPlayer/blob/main/THIRD-PARTY-NOTICES.md">第三方组件与许可</a>
+      <a href="https://github.com/WanFengnie/CruxPlayer/blob/main/SECURITY.md">安全与合规反馈</a>
+    </div>
   </div>
 </footer>
 
@@ -2260,7 +2233,14 @@ try {
     });
   });
 
-  // Smart Download Highlight (OS / Arch detection)
+  // 窄屏只在能识别当前设备时收起其他平台
+  var downloadList = document.getElementById('download-list');
+  var morePlatforms = document.getElementById('dlMore');
+  morePlatforms.addEventListener('click', function () {
+    var expanded = morePlatforms.getAttribute('aria-expanded') === 'true';
+    morePlatforms.setAttribute('aria-expanded', String(!expanded));
+  });
+
   function applyRecommendedChannel(channel, label) {
     if (!channel) return;
     var heroBtn = document.getElementById('heroDownloadBtn');
@@ -2270,12 +2250,16 @@ try {
     document.querySelectorAll('.dl-card[data-channel]').forEach(function (card) {
       var isMatch = card.getAttribute('data-channel') === channel;
       card.classList.toggle('is-recommended', isMatch);
+      if (isMatch && card !== downloadList.firstElementChild) {
+        downloadList.prepend(card, morePlatforms);
+        morePlatforms.hidden = false;
+      }
       var existing = card.querySelector('.dl-badge');
       if (isMatch && !existing) {
         var badge = document.createElement('span');
         badge.className = 'dl-badge';
         badge.textContent = '当前设备';
-        card.appendChild(badge);
+        card.querySelector('.dl-arch').after(badge);
       } else if (!isMatch && existing) {
         existing.remove();
       }
