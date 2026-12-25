@@ -28,87 +28,6 @@
   </p>
 </div>
 
-## 下载
-
-[最新版本 v3.0.1-rc.1](https://github.com/WanFengnie/CruxPlayer/releases/latest) · [各平台下载](https://cruxplayer.cruxs.net/#download) · [更新日志与升级说明](https://github.com/WanFengnie/CruxPlayer/releases/latest)
-
-> 原始发布渠道仅限 [CRUX 官网](https://cruxplayer.cruxs.net/) 与 [GitHub Releases](https://github.com/WanFengnie/CruxPlayer/releases)，其他渠道均为第三方转载，与本项目无关
-
-## 功能
-
-- **本地曲库**　按歌曲、专辑、歌手或文件夹浏览音乐，首页可切换列表、展架和环幕
-- **歌曲标签**　批量修改专辑、歌手和年份，从文件名提取歌名，联网补全封面和歌词
-- **播放**　支持倍速、均衡器、无缝播放和交叉淡入淡出，Windows 可选择共享或独占输出
-- **播放页**　切换专辑封面与黑胶唱片，手机上左右滑动查看封面和歌词
-- **歌词舞台**　支持逐字歌词、译文、对唱分列和日语注音，可单独选择歌词效果和背景
-- **歌词分享**　选取多行歌词复制文字，或生成纯白、纯黑、液态玻璃样式的图片
-- **桌面与手机**　桌面端提供桌面歌词和迷你播放器，Android 支持 2×2 和 4×2 桌面小组件
-- **音源扩展**　支持 HTTP 和 JS 扩展，可导入 MusicFree JSON 订阅
-
-## 安装与升级
-
-<details>
-<summary>各平台安装包与系统要求</summary>
-
-| 平台 | 架构 | 发行包文件名 | 最低系统要求 | 安装方式 |
-| :--- | :--- | :--- | :--- | :--- |
-| **Windows** | x64 | `CruxPlayer-v*.*.*.zip` | Windows 10 及以上 | 解压后运行 `CruxPlayer.exe` |
-| **Windows** | ARM64 | `CruxPlayer-v*.*.*-win-arm64.zip` | Windows 10 / 11 ARM64 | 解压后运行 `CruxPlayer.exe` |
-| **macOS** | Apple Silicon | `CruxPlayer-v*.*.*-mac-arm64.dmg` | macOS 14.0 及以上 | 打开 `.dmg`，拖入「应用程序」 |
-| **Linux** | x64 | `CruxPlayer-v*.*.*-linux-x64.tar.gz` | 现代桌面发行版 | 解压后运行 `./CruxPlayer.sh` |
-| **Linux** | ARM64 | `CruxPlayer-v*.*.*-linux-arm64.tar.gz` | 现代桌面发行版 | 解压后运行 `./CruxPlayer.sh` |
-| **Android** | ARM64 | `CruxPlayer-v*.*.*.apk` | Android 8.0 (API 26) 及以上 | 下载 `.apk` 直接安装 |
-| **iOS** | ARM64 | `CruxPlayer-v*.*.*.ipa` | iOS 15.0 及以上 | 下载 `.ipa` 后通过侧载/自签工具安装 |
-
-</details>
-
-<details>
-<summary>从旧版升级</summary>
-
-**macOS 升级说明**
-
-从 Ling 升级前请先退出旧版，新版启动时会尝试将「应用程序」或同目录中匹配的旧版 `Ling.app` 移入废纸篓，如 Dock 仍指向旧版，请重新固定 `CruxPlayer.app`
-
-**如何从旧版升级？**
-
-- 升级沿用原有本地数据位置，曲库索引、歌单、偏好设置和播放记忆可随升级保留
-- **Windows / Linux** 退出旧版后将新版完整解压到新目录，避免混用旧文件，Windows 中原先指向 `Ling.exe` 的快捷方式请换成 `CruxPlayer.exe`
-- **Android** 使用相同签名的安装包覆盖升级，保留应用数据并沿用原有应用标识，无需卸载重装
-- **iOS** 继续使用原来的签名或侧载身份覆盖安装，保留应用数据并沿用原有应用标识，无需卸载重装
-- **macOS** 见上方 macOS 升级说明
-
-</details>
-
-### 首次运行
-
-Windows 版未购买商业代码签名证书，macOS 版未经 Apple 公证，首次运行可能出现系统提示
-
-<details>
-<summary>Windows 安装与 SmartScreen 放行说明</summary>
-
-1. **方式一：解除锁定（推荐，只对本程序生效，当前版本永久）**
-   - 下载到 zip 后，右键 **压缩包** → **属性** → 若底部出现“此文件来自其他计算机…”，勾选 **解除锁定** → **确定**，再解压运行（或对解压目录内的 `CruxPlayer.exe` 执行相同操作）
-2. **方式二：直接放行这一次**
-   - 在提示框点 **更多信息 → 仍要运行**
-
-</details>
-
-<details>
-<summary>macOS 首次打开放行说明</summary>
-
-1. 将 `CruxPlayer.app` 拖入「应用程序」后，终端执行：`xattr -cr /Applications/CruxPlayer.app`，之后双击即可打开
-2. 或在「应用程序」里右键应用 →「打开」→ 再点「打开」（更换新版本需重做）
-
-</details>
-
-<details>
-<summary>iOS 侧载安装提示</summary>
-
-- 本项目暂未上架 App Store，需下载 `.ipa` 后通过侧载 / 自签工具安装
-- 首次打开若提示「未受信任的开发者」，请在系统「设置 → 通用 → VPN 与设备管理」中信任对应证书
-
-</details>
-
 ## 界面预览
 
 > 以下为旧版界面截图，3.0 RC 的播放页、歌单和设置已重新设计
@@ -206,6 +125,87 @@ Windows 版未购买商业代码签名证书，macOS 版未经 Apple 公证，�
 
 </details>
 
+## 功能特性
+
+- **本地曲库**　按歌曲、专辑、歌手或文件夹浏览音乐，首页可切换列表、展架和环幕
+- **歌曲标签**　批量修改专辑、歌手和年份，从文件名提取歌名，联网补全封面和歌词
+- **播放**　支持倍速、均衡器、无缝播放和交叉淡入淡出，Windows 可选择共享或独占输出
+- **播放页**　切换专辑封面与黑胶唱片，手机上左右滑动查看封面和歌词
+- **歌词舞台**　支持逐字歌词、译文、对唱分列和日语注音，可单独选择歌词效果和背景
+- **歌词分享**　选取多行歌词复制文字，或生成纯白、纯黑、液态玻璃样式的图片
+- **桌面与手机**　桌面端提供桌面歌词和迷你播放器，Android 支持 2×2 和 4×2 桌面小组件
+- **音源扩展**　支持 HTTP 和 JS 扩展，可导入 MusicFree JSON 订阅
+
+## 下载
+
+[最新版本 v3.0.1-rc.1](https://github.com/WanFengnie/CruxPlayer/releases/latest) · [各平台下载](https://cruxplayer.cruxs.net/#download) · [更新日志与升级说明](https://github.com/WanFengnie/CruxPlayer/releases/latest)
+
+> 原始发布渠道仅限 [CRUX 官网](https://cruxplayer.cruxs.net/) 与 [GitHub Releases](https://github.com/WanFengnie/CruxPlayer/releases)，其他渠道均为第三方转载，与本项目无关
+
+## 安装与升级
+
+<details>
+<summary>各平台安装包与系统要求</summary>
+
+| 平台 | 架构 | 发行包文件名 | 最低系统要求 | 安装方式 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Windows** | x64 | `CruxPlayer-v*.*.*.zip` | Windows 10 及以上 | 解压后运行 `CruxPlayer.exe` |
+| **Windows** | ARM64 | `CruxPlayer-v*.*.*-win-arm64.zip` | Windows 10 / 11 ARM64 | 解压后运行 `CruxPlayer.exe` |
+| **macOS** | Apple Silicon | `CruxPlayer-v*.*.*-mac-arm64.dmg` | macOS 14.0 及以上 | 打开 `.dmg`，拖入「应用程序」 |
+| **Linux** | x64 | `CruxPlayer-v*.*.*-linux-x64.tar.gz` | 现代桌面发行版 | 解压后运行 `./CruxPlayer.sh` |
+| **Linux** | ARM64 | `CruxPlayer-v*.*.*-linux-arm64.tar.gz` | 现代桌面发行版 | 解压后运行 `./CruxPlayer.sh` |
+| **Android** | ARM64 | `CruxPlayer-v*.*.*.apk` | Android 8.0 (API 26) 及以上 | 下载 `.apk` 直接安装 |
+| **iOS** | ARM64 | `CruxPlayer-v*.*.*.ipa` | iOS 15.0 及以上 | 下载 `.ipa` 后通过侧载/自签工具安装 |
+
+</details>
+
+<details>
+<summary>从旧版升级</summary>
+
+**macOS 升级说明**
+
+从 Ling 升级前请先退出旧版，新版启动时会尝试将「应用程序」或同目录中匹配的旧版 `Ling.app` 移入废纸篓，如 Dock 仍指向旧版，请重新固定 `CruxPlayer.app`
+
+**如何从旧版升级？**
+
+- 升级沿用原有本地数据位置，曲库索引、歌单、偏好设置和播放记忆可随升级保留
+- **Windows / Linux** 退出旧版后将新版完整解压到新目录，避免混用旧文件，Windows 中原先指向 `Ling.exe` 的快捷方式请换成 `CruxPlayer.exe`
+- **Android** 使用相同签名的安装包覆盖升级，保留应用数据并沿用原有应用标识，无需卸载重装
+- **iOS** 继续使用原来的签名或侧载身份覆盖安装，保留应用数据并沿用原有应用标识，无需卸载重装
+- **macOS** 见上方 macOS 升级说明
+
+</details>
+
+### 首次运行
+
+Windows 版未购买商业代码签名证书，macOS 版未经 Apple 公证，首次运行可能出现系统提示
+
+<details>
+<summary>Windows 安装与 SmartScreen 放行说明</summary>
+
+1. **方式一：解除锁定（推荐，只对本程序生效，当前版本永久）**
+   - 下载到 zip 后，右键 **压缩包** → **属性** → 若底部出现“此文件来自其他计算机…”，勾选 **解除锁定** → **确定**，再解压运行（或对解压目录内的 `CruxPlayer.exe` 执行相同操作）
+2. **方式二：直接放行这一次**
+   - 在提示框点 **更多信息 → 仍要运行**
+
+</details>
+
+<details>
+<summary>macOS 首次打开放行说明</summary>
+
+1. 将 `CruxPlayer.app` 拖入「应用程序」后，终端执行：`xattr -cr /Applications/CruxPlayer.app`，之后双击即可打开
+2. 或在「应用程序」里右键应用 →「打开」→ 再点「打开」（更换新版本需重做）
+
+</details>
+
+<details>
+<summary>iOS 侧载安装提示</summary>
+
+- 本项目暂未上架 App Store，需下载 `.ipa` 后通过侧载 / 自签工具安装
+- 首次打开若提示「未受信任的开发者」，请在系统「设置 → 通用 → VPN 与设备管理」中信任对应证书
+
+</details>
+
 ## 常见问题
 
 **如何批量修改歌曲信息？**
@@ -215,10 +215,6 @@ Windows 版未购买商业代码签名证书，macOS 版未经 Apple 公证，�
 **如何降低界面功耗？**
 
 在「设置 → 外观 → 颜色与动效」中开启「低性能模式」
-
-## 反馈
-
-[报告问题或提出建议](https://github.com/WanFengnie/CruxPlayer/issues/new/choose) · [安全与合规反馈](SECURITY.md)
 
 ## 隐私处理
 
@@ -242,6 +238,10 @@ Windows 版未购买商业代码签名证书，macOS 版未经 Apple 公证，�
 音频缓存目录可在设置中自定义
 
 </details>
+
+## 反馈
+
+[报告问题或提出建议](https://github.com/WanFengnie/CruxPlayer/issues/new/choose) · [安全与合规反馈](SECURITY.md)
 
 ## 使用的开源组件
 
