@@ -570,7 +570,7 @@ try {
   .preview-links svg { width: 18px; height: 18px; }
   .preview-links a:hover { color: var(--ink); }
 
-  /* 桌面、悬停布局和手机使用各自截图的固有比例 */
+  /* 桌面、平板和手机使用各自截图的固有比例 */
   .screen-set { aspect-ratio: 100 / 48; }
 
   .screen-set button, .playback-pair button, .deck-shot {
@@ -587,7 +587,7 @@ try {
   .screen-set button { position: absolute; }
   .screen-set img, .playback-pair img, .deck-shot img { display: block; width: 100%; height: auto; border-radius: inherit; }
   .screen-desktop { left: 0; top: 0; width: 62%; }
-  .screen-fold { right: 14%; bottom: 6%; width: 32%; }
+  .screen-tablet { right: 18%; bottom: 5%; width: 41%; }
   .screen-set .screen-phone { right: 0; bottom: 0; width: 16%; border-radius: var(--radius-lg); }
 
   .preview-chapter {
@@ -754,10 +754,10 @@ try {
     .preview-links { margin-top: 8px; gap: 8px; justify-content: space-between; }
     .preview-links a { gap: 5px; font-size: 13px; }
     .preview-links svg { width: 16px; }
-    .screen-set { aspect-ratio: 100 / 122; }
+    .screen-set { aspect-ratio: 100 / 102; }
     .screen-desktop { width: 100%; }
-    .screen-fold { width: 56%; left: 4%; bottom: 4%; }
-    .screen-set .screen-phone { width: 32%; right: 4%; }
+    .screen-tablet { width: 66%; right: 34%; bottom: 0; }
+    .screen-set .screen-phone { width: 30%; }
     .deck-shot:not(.is-phone) { border-radius: 9px; }
     .screen-rail { grid-template-columns: repeat(3, 1fr); }
     .desktop-panels [data-deck="glass"] { display: grid; grid-template-columns: repeat(3, auto); }
@@ -1575,8 +1575,8 @@ try {
       <button class="screen-desktop" type="button" aria-label="放大查看桌面端环幕">
         <img src="img/v30-home-curved.webp" width="2113" height="1389" loading="lazy" alt="桌面端 · 环幕">
       </button>
-      <button class="screen-fold" type="button" aria-label="放大查看折叠屏悬停模式">
-        <img src="img/v30-tablet-hover.webp" width="2107" height="2340" loading="lazy" alt="折叠屏 · 悬停模式">
+      <button class="screen-tablet" type="button" aria-label="放大查看平板播放页">
+        <img src="img/v30-tablet-split.webp" width="2115" height="1323" loading="lazy" alt="平板 · 分栏播放页">
       </button>
       <button class="screen-phone" type="button" aria-label="放大查看手机端歌单">
         <img src="img/v30-phone-playlist-blue-hd.webp" width="1724" height="3731" loading="lazy" alt="手机端 · 歌单取色">
