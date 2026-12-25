@@ -586,11 +586,10 @@ try {
   .screen-set button, .playback-pair button { box-shadow: var(--shot-shadow); }
   .screen-set button { position: absolute; }
   .screen-set img, .playback-pair img, .deck-shot img { display: block; width: 100%; height: auto; border-radius: inherit; }
-  /* 横屏共用一条底线，悬停时也保持齐平 */
-  .screen-desktop, .screen-tablet { bottom: 7%; }
-  .screen-desktop { left: 0; width: 73%; }
-  .screen-tablet { left: 48%; width: 43.5%; }
-  .screen-set .screen-phone { bottom: 0; right: 0; width: 12.5%; border-radius: var(--radius-lg); }
+  /* 平板从曲库第二列之后叠入，手机与平板近等高 */
+  .screen-desktop { top: 0; left: 0; width: 67%; }
+  .screen-tablet { bottom: 7%; left: 33%; width: 56%; }
+  .screen-set .screen-phone { bottom: 0; right: 0; width: 16%; border-radius: var(--radius-lg); }
 
   .preview-chapter {
     margin-top: var(--chapter-gap);
@@ -764,7 +763,7 @@ try {
   @media (max-width: 560px) {
     /* 窄屏把平板移至桌面下方，手机沿右侧衔接两行 */
     .screen-set { aspect-ratio: 100 / 109.5; }
-    .screen-desktop { top: 0; bottom: auto; width: 89%; }
+    .screen-desktop { width: 89%; }
     .screen-tablet { bottom: 3.6%; left: 0; width: 69%; }
     .screen-set .screen-phone { width: 27%; }
     .deck-shot:not(.is-phone) { border-radius: 9px; }
