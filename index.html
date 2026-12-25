@@ -157,7 +157,7 @@ try {
     --glass-bg-hover: rgba(255, 255, 255, 0.09);
     --glass-edge: rgba(255, 255, 255, 0.11);
     --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
-    --nav-bg: rgba(42, 44, 51, 0.90);
+    --nav-bg: rgba(25, 27, 37, 0.90);
     --menu-bg: rgba(24, 26, 32, 0.96);
     --menu-shadow: 0 20px 48px rgba(0, 0, 0, 0.52);
     --skeleton-bg: #181A1F;
@@ -228,15 +228,15 @@ try {
 
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .topbar-inner {
-      --nav-tint: rgb(252 251 250 / 66%);
+      --nav-tint: rgb(255 255 255 / 61%);
       background: var(--nav-tint);
       -webkit-backdrop-filter: blur(14px) saturate(140%);
       backdrop-filter: blur(14px) saturate(140%);
-      box-shadow: 0 2px 12px #18224012;
+      box-shadow: 0 1px 4px #18224014, 0 4px 18px #18224017;
     }
     [data-theme="dark"] .topbar-inner {
-      --nav-tint: rgb(46 48 55 / 78%);
-      box-shadow: 0 2px 12px #0002;
+      --nav-tint: rgb(27 31 46 / 70%);
+      box-shadow: 0 1px 5px #0005, 0 5px 18px #0004;
     }
     .topbar-inner.ps-glass {
       /* Use a single theme-aware tint instead of layering it over the default white fill. */
@@ -259,7 +259,8 @@ try {
     }
     .topbar-inner > .ps-glass__rim { display: none; }
     @media (prefers-reduced-transparency: reduce) {
-      .topbar-inner { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .topbar-inner { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+      [data-theme="dark"] .topbar-inner { background: #191b25; }
     }
   }
   .brand {
