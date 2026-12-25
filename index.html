@@ -570,8 +570,8 @@ try {
   .preview-links svg { width: 18px; height: 18px; }
   .preview-links a:hover { color: var(--ink); }
 
-  /* 桌面居后，前景两端共用底线，留出曲库首排和中央播放控件 */
-  .screen-set { aspect-ratio: 100 / 51.5; }
+  /* 三端从左上向右下依次前移，平板避开曲库首排，手机只叠平板右侧 */
+  .screen-set { aspect-ratio: 100 / 52.5; }
 
   .screen-set button, .playback-pair button, .deck-shot {
     display: block;
@@ -586,9 +586,9 @@ try {
   .screen-set button, .playback-pair button { box-shadow: var(--shot-shadow); }
   .screen-set button { position: absolute; }
   .screen-set img, .playback-pair img, .deck-shot img { display: block; width: 100%; height: auto; border-radius: inherit; }
-  .screen-desktop { top: 0; left: 6%; width: 73%; }
-  .screen-tablet { bottom: 0; right: 0; width: 46%; }
-  .screen-set .screen-phone { bottom: 0; left: 0; width: 16.8%; border-radius: var(--radius-lg); }
+  .screen-desktop { top: 0; left: 0; width: 69%; }
+  .screen-tablet { bottom: 7%; left: 45.4%; width: 46%; }
+  .screen-set .screen-phone { bottom: 0; right: 0; width: 13%; border-radius: var(--radius-lg); }
 
   .preview-chapter {
     margin-top: var(--chapter-gap);
@@ -754,11 +754,11 @@ try {
     .preview-links { margin-top: 8px; gap: 8px; justify-content: space-between; }
     .preview-links a { gap: 5px; font-size: 13px; }
     .preview-links svg { width: 16px; }
-    /* 窄屏只让手机叠在侧栏下方，平板移至桌面下方 */
-    .screen-set { aspect-ratio: 100 / 106; }
-    .screen-desktop { left: 11%; width: 89%; }
-    .screen-tablet { width: 70%; }
-    .screen-set .screen-phone { width: 26%; }
+    /* 窄屏把平板移至桌面下方，手机沿右侧衔接两行 */
+    .screen-set { aspect-ratio: 100 / 109.5; }
+    .screen-desktop { width: 89%; }
+    .screen-tablet { bottom: 3.6%; left: 0; width: 69%; }
+    .screen-set .screen-phone { width: 27%; }
     .deck-shot:not(.is-phone) { border-radius: 9px; }
     .screen-rail { grid-template-columns: repeat(3, 1fr); }
     .desktop-panels [data-deck="glass"] { display: grid; grid-template-columns: repeat(3, auto); }
