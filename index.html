@@ -518,12 +518,42 @@ try {
 
   /* 界面预览 */
   #preview {
-    --shot-shadow: 0 18px 42px -16px rgba(19, 24, 42, .26), 0 2px 6px rgba(19, 24, 42, .06), 0 0 0 1px var(--rule);
+    --shadow-tone: 27 31 40;
+    --spill: .14;
     --chapter-gap: clamp(64px, 8vw, 110px);
   }
 
-  [data-theme="dark"] #preview {
-    --shot-shadow: 0 22px 48px -12px rgba(0, 0, 0, .52), 0 0 0 1px var(--rule-strong);
+  [data-theme="dark"] #preview { --spill: .24; }
+  .screen-set, .playback-pair {
+    --shadow-tone: 13 40 64;
+    --cover-tone: 21 110 182;
+    position: relative;
+    isolation: isolate;
+  }
+  .playback-pair.playback-lyrics {
+    --shadow-tone: 55 33 56;
+    --cover-tone: 153 65 130;
+  }
+  .screen-set::before, .playback-pair::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: -16% -18px -20%;
+    background:
+      radial-gradient(ellipse 34% 48% at 34% 48%, rgb(var(--cover-tone) / var(--spill)), transparent),
+      radial-gradient(ellipse 36% 43% at 64% 57%, rgb(var(--shadow-tone) / var(--spill)), transparent);
+  }
+
+  #preview, .screen-set, .playback-pair {
+    --shot-shadow: 0 1px 3px rgb(8 10 18 / .14),
+                   0 9px 18px -8px rgb(var(--shadow-tone) / .22),
+                   0 32px 44px -22px rgb(var(--shadow-tone) / .32);
+  }
+  [data-theme="dark"] :is(#preview, .screen-set, .playback-pair) {
+    --shot-shadow: 0 1px 3px rgb(0 0 0 / .42),
+                   0 10px 22px -8px rgb(0 0 0 / .48),
+                   0 32px 48px -20px rgb(0 0 0 / .66);
   }
 
   #preview .sec-head { align-items: center; margin-bottom: clamp(26px, 4vw, 48px); }
@@ -541,13 +571,9 @@ try {
   .preview-links a:hover { color: var(--ink); }
 
   /* 桌面、悬停布局和手机使用各自截图的固有比例 */
-  .screen-set {
-    position: relative;
-    isolation: isolate;
-    aspect-ratio: 100 / 48;
-  }
+  .screen-set { aspect-ratio: 100 / 48; }
 
-  .screen-set button, .deck-shot {
+  .screen-set button, .playback-pair button, .deck-shot {
     display: block;
     position: relative;
     padding: 0;
@@ -557,8 +583,9 @@ try {
     cursor: zoom-in;
   }
 
-  .screen-set button { position: absolute; box-shadow: var(--shot-shadow); }
-  .screen-set img { display: block; width: 100%; height: auto; border-radius: inherit; }
+  .screen-set button, .playback-pair button { box-shadow: var(--shot-shadow); }
+  .screen-set button { position: absolute; }
+  .screen-set img, .playback-pair img, .deck-shot img { display: block; width: 100%; height: auto; border-radius: inherit; }
   .screen-desktop { left: 0; top: 0; width: 62%; }
   .screen-fold { right: 14%; bottom: 6%; width: 32%; }
   .screen-set .screen-phone { right: 0; bottom: 0; width: 16%; border-radius: var(--radius-lg); }
@@ -576,6 +603,23 @@ try {
     letter-spacing: -.02em;
   }
 
+  #preview-playback { margin-top: max(100px, var(--chapter-gap)); }
+  .playback-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .preview-chapter .playback-head h3 { margin: 0; }
+  /* 两组共用同一画布高度，切换时下方内容保持原位 */
+  .playback-pair:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.3%;
+    margin: clamp(22px, 3vw, 38px) clamp(-100px, 580px - 50vw, 0px) 0;
+    aspect-ratio: 100 / 42.1;
+  }
+  .playback-pair .playback-phone { width: 15.7%; border-radius: clamp(12px, 1.6vw, 22px); }
+  .playback-wide { width: 64%; }
+  .playback-split { width: 62%; }
+  .playback-fold { width: 35%; }
+
   .screen-browser {
     display: grid;
     grid-template-columns: 18% minmax(0, 1fr);
@@ -585,7 +629,6 @@ try {
   .screen-menu { align-self: center; padding-bottom: 52px; }
   .screen-browser [hidden] { display: none; }
   .deck-shot { width: 100%; overflow: hidden; }
-  .deck-shot img { display: block; width: 100%; height: auto; border-radius: inherit; }
   .desktop-panels .deck-shot, .compare-stage {
     aspect-ratio: 2113 / 1389;
     box-shadow: var(--shot-shadow);
@@ -655,10 +698,10 @@ try {
     .tab-btn:not(.active):hover { color: var(--ink); }
   }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .screen-set button:hover { transform: translateY(-5px); }
+    .screen-set button:hover, .playback-pair button:hover { transform: translateY(-4px); }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .screen-set button { transition: transform .24s var(--ease); }
+    .screen-set button, .playback-pair button { transition: transform .24s var(--ease); }
     .tab-btn { transition: color .16s ease, background-color .16s ease; }
     .screen-rail .tab-btn::before { transition: width .2s var(--ease), margin-right .2s var(--ease); }
     .deck-shot img, .compare-stage img { transition: opacity .18s ease; }
@@ -674,11 +717,23 @@ try {
     .screen-rail .tab-btn.active { background: var(--accent); color: var(--accent-ink); }
     .screen-rail .tab-btn::before { display: none; }
     .preview-chapter h3 { margin-bottom: 16px; }
-    .screen-set button { border-radius: 10px; }
+    .screen-set button, .playback-pair button { border-radius: 10px; }
     .screen-set .screen-phone { border-radius: 14px; }
   }
 
   @media (max-width: 720px) {
+    .playback-pair:not([hidden]) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      justify-items: center;
+      align-content: space-between;
+      gap: 0 4%;
+      aspect-ratio: 100 / 153;
+    }
+    .playback-wide, .playback-split { grid-column: 1 / -1; grid-row: 1; width: 100%; }
+    .playback-pair .playback-phone { width: 80%; border-radius: 14px; justify-self: end; }
+    .playback-pair .playback-phone:last-child { justify-self: start; }
+    .playback-fold { grid-column: 1 / -1; width: 77.5%; }
     .phone-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 5%; }
     .phone-gallery .deck-card { width: 100%; max-width: 240px; justify-self: center; }
     .phone-gallery .tab-btn { padding-inline: 0; width: min(25%, 46px); }
@@ -696,7 +751,7 @@ try {
 
   @media (max-width: 560px) {
     #preview .sec-head { display: block; margin-bottom: 18px; }
-    .preview-links { margin-top: 8px; gap: 20px; }
+    .preview-links { margin-top: 8px; gap: 8px; justify-content: space-between; }
     .preview-links a { gap: 5px; font-size: 13px; }
     .preview-links svg { width: 16px; }
     .screen-set { aspect-ratio: 100 / 122; }
@@ -707,6 +762,10 @@ try {
     .screen-rail { grid-template-columns: repeat(3, 1fr); }
     .desktop-panels [data-deck="glass"] { display: grid; grid-template-columns: repeat(3, auto); }
     .desktop-panels [data-deck="glass"] .tab-btn { padding-inline: 4px; }
+  }
+
+  @media (max-width: 410px) {
+    .preview-links svg { display: none; }
   }
 
   @media (max-width: 380px) {
@@ -1496,7 +1555,10 @@ try {
   <section id="preview">
     <div class="sec-head">
       <h2>界面预览</h2>
-      <nav class="preview-links" aria-label="按设备查看界面">
+      <nav class="preview-links" aria-label="界面预览导航">
+        <a href="#preview-playback">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg>播放页
+        </a>
         <a href="#preview-desktop">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2" y="4" width="20" height="14" rx="2.5"/><path d="M12 18v3M8 21h8"/></svg>桌面端
         </a>
@@ -1519,6 +1581,35 @@ try {
       <button class="screen-phone" type="button" aria-label="放大查看手机端歌单">
         <img src="img/v30-phone-playlist-blue-hd.webp" width="1724" height="3731" loading="lazy" alt="手机端 · 歌单取色">
       </button>
+    </div>
+
+    <div class="preview-chapter" id="preview-playback">
+      <div class="playback-head">
+        <h3>播放页</h3>
+        <div class="tab-strip" role="tablist" aria-label="播放页跨端对照">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="playback-lyrics" id="tab-playback-lyrics">桌面与手机</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="playback-folding" id="tab-playback-folding">平板与折叠屏</button>
+        </div>
+      </div>
+      <div class="playback-pair playback-lyrics" role="tabpanel" id="playback-lyrics" aria-labelledby="tab-playback-lyrics">
+        <button class="playback-phone" type="button" aria-label="放大查看手机端封面">
+          <img src="img/v30-phone-np-rounded.webp" width="1724" height="3731" loading="lazy" alt="手机端 · 封面">
+        </button>
+        <button class="playback-wide" type="button" aria-label="放大查看桌面端沉浸封面">
+          <img src="img/v30-np-immersive.webp" width="2113" height="1389" loading="lazy" alt="桌面端 · 沉浸封面">
+        </button>
+        <button class="playback-phone" type="button" aria-label="放大查看手机端歌词">
+          <img src="img/v30-phone-lyrics-ruby.webp" width="1724" height="3731" loading="lazy" alt="手机端 · 歌词">
+        </button>
+      </div>
+      <div class="playback-pair" role="tabpanel" id="playback-folding" aria-labelledby="tab-playback-folding" hidden>
+        <button class="playback-split" type="button" aria-label="放大查看平板分栏播放页">
+          <img src="img/v30-tablet-split.webp" width="2115" height="1323" loading="lazy" alt="平板 · 分栏播放页">
+        </button>
+        <button class="playback-fold" type="button" aria-label="放大查看折叠屏悬停播放页">
+          <img src="img/v30-tablet-hover.webp" width="2107" height="2340" loading="lazy" alt="折叠屏 · 悬停播放页">
+        </button>
+      </div>
     </div>
 
     <div class="preview-chapter screen-browser" id="preview-desktop">
@@ -2130,7 +2221,7 @@ try {
     });
   });
 
-  document.querySelectorAll('#preview-desktop .screen-rail .tab-btn').forEach(function (btn) {
+  document.querySelectorAll('#preview .tab-btn[aria-controls]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       activateTab(btn.parentElement, btn);
     });
@@ -2264,13 +2355,16 @@ try {
     if (lightbox.opener) lightbox.opener.focus({ preventScroll: true });
   }
 
-  var overview = Array.from(document.querySelectorAll('.screen-set button'));
-  overview.forEach(function (button, index) {
-    button.addEventListener('click', function () {
-      openLightbox(overview.map(function (shot) {
-        var img = shot.querySelector('img');
-        return { src: img.src, label: img.alt };
-      }), index);
+  document.querySelectorAll('.screen-set, .playback-pair').forEach(function (group) {
+    var shots = Array.from(group.querySelectorAll('button'));
+    var items = shots.map(function (shot) {
+      var img = shot.querySelector('img');
+      return { src: img.src, label: img.alt };
+    });
+    shots.forEach(function (button, index) {
+      button.addEventListener('click', function () {
+        openLightbox(items, index);
+      });
     });
   });
 
