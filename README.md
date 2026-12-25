@@ -243,47 +243,49 @@ macOS 版未经 Apple 公证，首次打开时可能出现无法验证开发者�
 </dd></dl>
 </details>
 
-## 反馈
+## 反馈与建议
 
-[报告问题或提出建议](https://github.com/WanFengnie/CruxPlayer/issues/new/choose) · [安全与合规反馈](SECURITY.md)
+[问题反馈](https://github.com/WanFengnie/CruxPlayer/issues/new?template=bug_report.yml) · [功能建议](https://github.com/WanFengnie/CruxPlayer/issues/new?template=feature_request.yml) · [安全与合规反馈](https://github.com/WanFengnie/CruxPlayer/blob/main/SECURITY.md)
 
-## 使用的开源组件
+## 开源致谢
 
-程序发行包中的独立动态库按其原许可证分发，详见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
+感谢以下开源项目及其开发者为枢音提供支持
 
-<details>
-<summary>组件版本与许可证</summary>
+| 用途 | 主要开源项目 |
+| :--- | :--- |
+| 界面与渲染 | Avalonia UI、SkiaSharp、ANGLE |
+| 音频处理 | NAudio、FFmpeg、ffprobe |
+| 歌曲标签 | TagLibSharp |
+| 文字排版与字体 | HarfBuzzSharp、Inter、Noto Sans SC |
+| 日语注音 | mecab-ipadic |
+| 音源扩展 | Jint、Acornima、AngleSharp |
 
-| 组件 | 许可 | 用途 |
-| :--- | :--- | :--- |
-| [Avalonia UI](https://github.com/AvaloniaUI/Avalonia) 12.2.2 | MIT | 跨平台 XAML UI 框架与 Skia 硬件加速渲染 |
-| [NAudio](https://github.com/naudio/NAudio) 3.4.0（Windows）/ 2.2.1（Linux） | MIT | Windows 音频解码与流媒体管道、Linux 音频处理 |
-| [TagLibSharp](https://github.com/mono/taglib-sharp) 2.3.0 | LGPL-2.1 | 本地音频标签元数据、内嵌封面与歌词解析 |
+各平台随附的组件有所不同，组件版本、许可证及源码链接见[第三方开源组件声明](https://github.com/WanFengnie/CruxPlayer/blob/main/THIRD-PARTY-NOTICES.md)
 
-- LGPL-2.1 全文：[`licenses/LGPL-2.1.txt`](licenses/LGPL-2.1.txt)
-- 本项目未修改 TagLibSharp，对应源码：https://github.com/mono/taglib-sharp/tree/TaglibSharp-2.3.0.0
+## 版权声明
 
-</details>
+本仓库用于枢音（Crux Player）的版本发布、文档维护及官网资源托管，播放器源代码不公开
 
-## 版权
+枢音播放器本体、原创交互界面设计及相关美术资源的著作权归 [WanFengnie](https://github.com/WanFengnie) 所有
 
-> 本仓库为**公开发布与文档仓库**，仅承载版本说明、官网素材与第三方开源声明，播放器源码不公开；仓库内不包含任何可编译的软件源代码
+未经原作者书面授权，严禁商业分发、二次打包转售或用于其他商业牟利活动，详见[软件许可声明](https://github.com/WanFengnie/CruxPlayer/blob/main/LICENSE)
 
-**播放器著作权归属**：枢音（Crux Player）播放器程序本体的架构实现、原创交互界面设计及相关美术资产等软件著作权与知识产权均归属于原作者（[WanFengnie](https://github.com/WanFengnie)）所有；未经原作者书面授权许可，严禁用于任何形式的商业分发、二次打包转售或商业牟利
+### 第三方音乐与扩展
 
-## 第三方音乐与扩展声明
+- 枢音为免费本地音乐播放器，仅限个人非商业用途
+- 高音质与会员曲库的访问权限以对应平台的账号权限为准，本软件不提供破解、解灰或越权解锁功能
+- 音频、封面、歌词、歌单及用户资料等第三方内容的相关权利归各自权利人所有
+- 在线扩展及插件接口仅供个人学习与技术交流，本软件不对第三方数据的合法性、准确性或可用性负责
+- 如软件内的资源、开源组件或扩展接口涉及版权或合规问题，请通过[安全与合规反馈](https://github.com/WanFengnie/CruxPlayer/blob/main/SECURITY.md)联系，随时配合立即移除
 
-本软件为个人免费本地音乐播放器，仅限个人学习、交流与本地试听使用，严禁用于任何商业用途
+### 使用协议与免责声明
 
-- 高音质与平台会员曲库取决于你在对应平台已取得的账号权限，本软件不提供任何破解、解灰或越权解锁
-- 所有在线内容（音频、封面、歌词、歌单、用户资料等）相关权利均归各自权利人所有
-- 软件主体是本地多媒体播放器；可选在线扩展及外部插件接口仅用于个人学习与技术交流，本软件不对第三方数据的合法性、准确性或可用性负责
-- 如软件内任何资源、开源组件或可选扩展接口涉及版权或合规问题，请通过反馈渠道联系，愿意随时配合立即移除
+1. **数据来源**　本软件本身不生产音频文件，在线音源和扩展按用户启用的服务及请求获取信息，能否播放及内容归属以对应服务方为准，本地曲库、歌单与标签由用户自行管理
+2. **版权与合规**　使用过程中可能缓存封面、歌词或凭据等数据，如权利人认为存在不妥或侵权，请联系作者处理，作者将配合删除相关功能或内容
+3. **免责声明**　因使用或无法使用本软件造成的任何直接、间接、偶然或结果性损害由使用者自行承担
+4. **使用限制**　须遵守当地法律法规，禁止利用本软件破解、盗链牟利、批量爬取、商业分发或侵犯版权
+5. **接受协议**　下载、运行或使用本软件，即代表你已知悉并同意上述声明与条款
 
-## 使用协议与免责
+---
 
-1. **数据来源**：本软件本身不生产音频文件；可选在线或扩展接口仅按用户启用与请求向对应服务获取信息，能否播放及内容归属以对应服务方为准；本地曲库、歌单与标签由用户自行管理
-2. **版权与合规**：使用过程中可能缓存封面、歌词或凭据等数据 如权利方认为存在不妥或侵权，请联系处理，作者将配合删除相关能力或内容
-3. **免责声明**：因使用或无法使用本软件造成的任何直接、间接、偶然或结果性损害由使用者自行承担
-4. **使用限制**：禁止在违反当地法律法规的情况下使用本软件，禁止用于破解、盗链牟利、批量爬取、商业分发或任何侵犯版权的行为
-5. **接受协议**：下载、运行或使用本软件，即代表你已知悉并同意上述声明与条款
+<p align="center"><sub>Copyright © 2024–2026 WanFengnie. All rights reserved.</sub></p>
