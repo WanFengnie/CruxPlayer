@@ -232,11 +232,11 @@ try {
       background: var(--nav-tint);
       -webkit-backdrop-filter: blur(14px) saturate(140%);
       backdrop-filter: blur(14px) saturate(140%);
-      box-shadow: 0 3px 14px #18224012, 0 1px 3px #1822400d;
+      box-shadow: 0 2px 12px #18224012;
     }
     [data-theme="dark"] .topbar-inner {
       --nav-tint: rgb(18 20 26 / 72%);
-      box-shadow: 0 4px 18px #0003;
+      box-shadow: 0 2px 12px #0002;
     }
     .topbar-inner.ps-glass {
       /* Use a single theme-aware tint instead of layering it over the default white fill. */
@@ -256,7 +256,6 @@ try {
     }
     .topbar-inner > .ps-glass__tint {
       background: var(--nav-tint);
-      mask-image: linear-gradient(#000c, #000 9% 91%, #000c);
     }
     .topbar-inner > .ps-glass__rim { display: none; }
     @media (prefers-reduced-transparency: reduce) {
@@ -2926,7 +2925,8 @@ try {
     const bar = document.querySelector('.topbar-inner');
     mountGlass(bar, {
       mode: 'frost', radius: bar.offsetHeight / 2, profile: 'circle',
-      depth: 7, dome: 3, strength: 12, blur: 3.4, chroma: 0, spec: 0.28
+      depth: 4, dome: 0, strength: 6, blur: 3.4,
+      edge: 0, glow: 0, chroma: 0, spec: 0
     });
   }
 </script>
