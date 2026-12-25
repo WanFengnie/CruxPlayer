@@ -527,6 +527,7 @@ try {
   .screen-set, .playback-pair {
     --shadow-tone: 13 40 64;
     --cover-tone: 21 110 182;
+    --shot-lift: 4px;
     position: relative;
     isolation: isolate;
   }
@@ -570,8 +571,11 @@ try {
   .preview-links svg { width: 18px; height: 18px; }
   .preview-links a:hover { color: var(--ink); }
 
-  /* 三端从左上向右下依次前移，平板避开曲库首排，手机只叠平板右侧 */
-  .screen-set { aspect-ratio: 100 / 52.5; }
+  /* 两张横屏共用底线，桌面给平板的悬停上移留出余量 */
+  .screen-set {
+    --landscape-bottom: 7%;
+    aspect-ratio: 100 / 52.5;
+  }
 
   .screen-set button, .playback-pair button, .deck-shot {
     display: block;
@@ -586,9 +590,9 @@ try {
   .screen-set button, .playback-pair button { box-shadow: var(--shot-shadow); }
   .screen-set button { position: absolute; }
   .screen-set img, .playback-pair img, .deck-shot img { display: block; width: 100%; height: auto; border-radius: inherit; }
-  .screen-desktop { top: 0; left: 0; width: 69%; }
-  .screen-tablet { bottom: 7%; left: 45.4%; width: 46%; }
-  .screen-set .screen-phone { bottom: 0; right: 0; width: 13%; border-radius: var(--radius-lg); }
+  .screen-desktop { bottom: calc(var(--landscape-bottom) + var(--shot-lift)); left: 0; width: 73%; }
+  .screen-tablet { bottom: var(--landscape-bottom); left: 48%; width: 43.5%; }
+  .screen-set .screen-phone { bottom: 0; right: 0; width: 12.5%; border-radius: var(--radius-lg); }
 
   .preview-chapter {
     margin-top: var(--chapter-gap);
@@ -698,7 +702,7 @@ try {
     .tab-btn:not(.active):hover { color: var(--ink); }
   }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .screen-set button:hover, .playback-pair button:hover { transform: translateY(-4px); }
+    .screen-set button:hover, .playback-pair button:hover { transform: translateY(calc(-1 * var(--shot-lift))); }
   }
   @media (prefers-reduced-motion: no-preference) {
     .screen-set button, .playback-pair button { transition: transform .24s var(--ease); }
@@ -756,7 +760,7 @@ try {
     .preview-links svg { width: 16px; }
     /* 窄屏把平板移至桌面下方，手机沿右侧衔接两行 */
     .screen-set { aspect-ratio: 100 / 109.5; }
-    .screen-desktop { width: 89%; }
+    .screen-desktop { top: 0; bottom: auto; width: 89%; }
     .screen-tablet { bottom: 3.6%; left: 0; width: 69%; }
     .screen-set .screen-phone { width: 27%; }
     .deck-shot:not(.is-phone) { border-radius: 9px; }
