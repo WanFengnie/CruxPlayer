@@ -982,6 +982,7 @@ try {
   .feature-list p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.8; text-wrap: pretty; }
 
   /* 下载 */
+  #download { padding-bottom: 0; }
   #download .sec-head { align-items: center; margin-bottom: 20px; }
   .dl-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
   .dl-status { color: var(--muted); font: 13px/1.6 var(--mono); }
@@ -1130,16 +1131,41 @@ try {
     text-align: center;
   }
 
+  .dl-notes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .dl-group {
+    --dl-indent: calc(25% + 16px);
+    display: grid;
+    grid-template-columns: var(--dl-indent) minmax(0, 1fr);
+    padding: 8px 24px;
+  }
+  .dl-group h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 48px;
+  }
+  .dl-platforms .note-box + .note-box { border-top: 1px solid var(--rule); }
+  @media (min-width: 880px) {
+    .dl-platforms {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 44px;
+    }
+  }
+  @media (width < 880px) {
+    .dl-platforms > div + div { border-top: 1px solid var(--rule); }
+  }
   details.note-box {
-    border-top: 1px solid var(--rule);
     font-size: 14px;
     color: var(--muted);
   }
 
   details.note-box summary {
-    padding: 14px 0;
+    min-height: 48px;
+    padding: 10px 0;
+    gap: 12px;
     cursor: pointer;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--ink);
     list-style: none;
     display: flex;
@@ -1148,14 +1174,29 @@ try {
   }
 
   details.note-box summary::-webkit-details-marker { display: none; }
-  details.note-box summary::after { content: "+"; font-family: var(--mono); color: var(--muted); }
-  details.note-box[open] summary::after { content: "−"; }
+  .note-box summary::after {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin-right: 4px;
+    border: solid var(--muted);
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .note-box[open] summary::after { transform: translateY(2px) rotate(225deg); }
+  details.note-box[open] summary { font-weight: 600; }
+  .note-box summary:hover::after { border-color: var(--ink); }
 
   details.note-box .note-body {
-    padding: 2px 0 20px;
+    padding: 0 0 14px;
     line-height: 1.8;
+    overflow-wrap: anywhere;
   }
 
+  .dl-platforms .note-body, .dl-platform-note { text-wrap: balance; }
+  .note-body p { margin: 10px 0 0; text-wrap: pretty; }
+  .note-body strong { color: var(--ink); }
   .note-body a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
   details.note-box code {
@@ -1168,59 +1209,61 @@ try {
   }
 
   .dl-platform-note {
-    margin: 26px 0 0;
-    font-size: 13px;
+    margin: 11px 0;
+    font-size: 14px;
     line-height: 1.8;
     color: var(--muted);
   }
 
-  .dl-platform-note strong {
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  .changelog-box { border-bottom: 1px solid var(--rule); }
-
-  .changelog-cols {
+  #changelogBox { grid-column: 1 / -1; }
+  #changelogTitle { margin-left: var(--dl-indent); border-top: 1px solid var(--rule); }
+  #changelogBody {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 20px;
+    border-top: 1px solid var(--rule);
+    padding-top: 18px;
   }
 
   .changelog-group h4 {
     margin: 0 0 8px;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 600;
     color: var(--ink);
   }
 
   .changelog-group ul {
     margin: 0;
-    padding-left: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
+    padding: 0;
+    columns: 26em 2;
+    column-gap: 32px;
+  }
+  .changelog-group li {
+    margin-left: 18px;
+    padding: 2.5px 0;
+    break-inside: avoid;
+    text-wrap: pretty;
   }
 
   @media (max-width: 720px) {
-    .changelog-cols { grid-template-columns: 1fr; }
+    .dl-group { --dl-indent: 0px; grid-template-columns: minmax(0, 1fr); padding: 6px 16px; }
+    .dl-group h3 { font-size: 16px; line-height: 42px; }
+    .dl-platform-note { margin: 0 0 10px; }
   }
 
   /* 支持与页尾 */
   .support-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(40px, 8vw, 100px);
-    max-width: 920px;
-    margin: 0 auto;
+    gap: 14px;
   }
   .sponsor-card {
+    padding: 28px clamp(18px, 3vw, 28px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
     text-align: center;
-    gap: 24px;
+    gap: 20px;
   }
   .sponsor-head {
     display: flex;
@@ -1233,8 +1276,9 @@ try {
   .sponsor-badge svg { width: 22px; height: 22px; }
   .sponsor-badge.star svg { fill: #edac2c; }
   .sponsor-badge.heart svg { fill: var(--brand); }
-  .sponsor-card h2 { margin: 0; font-size: 22px; font-weight: 650; }
-  .sponsor-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; text-wrap: balance; }
+  .sponsor-card h2 { margin: 0; font-size: 20px; font-weight: 650; }
+  .sponsor-card p { margin: 0; max-width: 29em; color: var(--muted); font-size: 14px; line-height: 1.8; text-wrap: balance; }
+  .sponsor-card p span { white-space: nowrap; }
   .sponsor-card .btn { height: 42px; padding: 0 20px; font-size: 14px; }
 
   footer {
@@ -1398,7 +1442,7 @@ try {
     }
     .dl-more[aria-expanded="true"] svg { transform: rotate(180deg); }
     .dl-more:not([hidden])[aria-expanded="false"] ~ .dl-card { display: none; }
-    .support-grid { grid-template-columns: 1fr; max-width: 410px; gap: 56px; }
+    .support-grid { grid-template-columns: minmax(0, 1fr); }
     .sponsor-card { gap: 18px; }
     .compare-badge {
       top: 10px;
@@ -1861,66 +1905,75 @@ try {
     <p class="dl-source">仅通过官网与 GitHub Releases 发布</p>
 
     <div class="dl-notes">
-      <details class="note-box">
-        <summary>旧版升级说明</summary>
-        <div class="note-body">
-          3.0 起泠音乐更名为枢音 Crux Player<br>
-          升级沿用原有本地数据位置，曲库索引、歌单、偏好设置和播放记忆可随升级保留<br>
-          <strong>Windows / Linux</strong> 退出旧版后将新版完整解压到新目录，避免混用旧文件，Windows 中原先指向 <code>Ling.exe</code> 的快捷方式请换成 <code>CruxPlayer.exe</code><br>
-          <strong>macOS</strong> 请先退出旧版，新版启动时会尝试将「应用程序」或同目录中匹配的旧版 <code>Ling.app</code> 移入废纸篓，如 Dock 仍指向旧版，请重新固定 <code>CruxPlayer.app</code><br>
-          <strong>Android</strong> 使用相同签名的安装包覆盖升级，保留应用数据并沿用原有应用标识，无需卸载重装<br>
-          <strong>iOS</strong> 继续使用原来的签名或侧载身份覆盖安装，保留应用数据并沿用原有应用标识，无需卸载重装
+      <div class="card dl-group">
+        <h3>安装与运行</h3>
+        <div class="dl-platforms">
+          <div>
+            <details class="note-box">
+              <summary>Windows 首次运行提示</summary>
+              <div class="note-body">
+                Windows 版未使用商业代码签名证书，首次运行时可能出现 SmartScreen 提示，请先核对下载来源和文件校验值<br>
+                <a href="https://github.com/WanFengnie/CruxPlayer#install-windows" target="_blank" rel="noopener">查看 Windows 安装与首次运行说明 ↗</a>
+              </div>
+            </details>
+            <details class="note-box">
+              <summary>Linux 安装与运行依赖</summary>
+              <div class="note-body">
+                解压 tar.gz 后运行 <code>./CruxPlayer.sh</code><br>
+                运行需要 FFmpeg、fontconfig 和 PulseAudio 兼容库，使用 PipeWire 时需提供 PulseAudio 兼容服务
+              </div>
+            </details>
+          </div>
+          <div>
+            <details class="note-box">
+              <summary>macOS 首次打开提示</summary>
+              <div class="note-body">
+                macOS 版未经 Apple 公证，首次打开时可能出现无法验证开发者的提示，请先核对下载来源和文件校验值<br>
+                <a href="https://github.com/WanFengnie/CruxPlayer#install-macos" target="_blank" rel="noopener">查看 macOS 安装与首次运行说明 ↗</a>
+              </div>
+            </details>
+            <details class="note-box">
+              <summary>iOS 侧载安装说明</summary>
+              <div class="note-body">
+                未上架 App Store，需使用侧载/自签工具安装 <code>.ipa</code>；安装后在系统「设置 → 通用 → VPN 与设备管理」信任证书并按需开启「开发者模式」
+              </div>
+            </details>
+          </div>
         </div>
-      </details>
-
-      <details class="note-box">
-        <summary>Windows 首次运行提示</summary>
-        <div class="note-body">
-          Windows 版未使用商业代码签名证书，首次运行时可能出现 SmartScreen 提示，请先核对下载来源和文件校验值<br>
-          <a href="https://github.com/WanFengnie/CruxPlayer#install-windows" target="_blank" rel="noopener">查看 Windows 安装与首次运行说明 ↗</a>
-        </div>
-      </details>
-
-      <details class="note-box">
-        <summary>macOS 首次打开提示</summary>
-        <div class="note-body">
-          macOS 版未经 Apple 公证，首次打开时可能出现无法验证开发者的提示，请先核对下载来源和文件校验值<br>
-          <a href="https://github.com/WanFengnie/CruxPlayer#install-macos" target="_blank" rel="noopener">查看 macOS 安装与首次运行说明 ↗</a>
-        </div>
-      </details>
-
-      <details class="note-box">
-        <summary>Linux 安装与运行依赖</summary>
-        <div class="note-body">
-          解压 tar.gz 后运行 <code>./CruxPlayer.sh</code><br>
-          运行需要 FFmpeg、fontconfig 和 PulseAudio 兼容库，使用 PipeWire 时需提供 PulseAudio 兼容服务
-        </div>
-      </details>
-
-      <details class="note-box">
-        <summary>iOS 侧载安装说明</summary>
-        <div class="note-body">
-          未上架 App Store，需使用侧载/自签工具安装 <code>.ipa</code>；安装后在系统「设置 → 通用 → VPN 与设备管理」信任证书并按需开启「开发者模式」
-        </div>
-      </details>
-    </div>
-
-    <details class="note-box changelog-box" id="changelogBox">
-      <summary id="changelogTitle">版本更新日志</summary>
-      <div class="note-body changelog-cols" id="changelogBody" style="grid-template-columns:1fr">
-        <span>正在拉取更新日志…</span>
       </div>
-    </details>
-
-    <p class="dl-platform-note">
-      <strong>隐私与数据</strong>　设置、歌单和播放记录保存在本机，检查更新、联网补全和使用在线音源时会访问相应服务<br>
-      v3.0.1-rc.1 的设置备份可能包含自定义音源令牌和插件参数，请勿公开分享
-    </p>
+      <div class="card dl-group">
+        <h3>版本与升级</h3>
+        <details class="note-box">
+          <summary>旧版升级说明</summary>
+          <div class="note-body">
+            3.0 起泠音乐更名为枢音 Crux Player<br>
+            升级沿用原有本地数据位置，曲库索引、歌单、偏好设置和播放记忆可随升级保留
+            <p><strong>Windows / Linux</strong> 退出旧版后将新版完整解压到新目录，避免混用旧文件，Windows 中原先指向 <code>Ling.exe</code> 的快捷方式请换成 <code>CruxPlayer.exe</code></p>
+            <p><strong>macOS</strong> 请先退出旧版，新版启动时会尝试将「应用程序」或同目录中匹配的旧版 <code>Ling.app</code> 移入废纸篓，如 Dock 仍指向旧版，请重新固定 <code>CruxPlayer.app</code></p>
+            <p><strong>Android</strong> 使用相同签名的安装包覆盖升级，保留应用数据并沿用原有应用标识，无需卸载重装</p>
+            <p><strong>iOS</strong> 继续使用原来的签名或侧载身份覆盖安装，保留应用数据并沿用原有应用标识，无需卸载重装</p>
+          </div>
+        </details>
+        <details class="note-box" id="changelogBox">
+          <summary id="changelogTitle">版本更新日志</summary>
+          <div class="note-body" id="changelogBody">
+            <span>正在拉取更新日志…</span>
+          </div>
+        </details>
+      </div>
+      <div class="card dl-group">
+        <h3>隐私与数据</h3>
+        <p class="dl-platform-note">
+          设置、歌单和播放记录保存在本机，检查更新、联网补全和使用在线音源时会访问相应服务<br>
+          v3.0.1-rc.1 的设置备份可能包含自定义音源令牌和插件参数，请勿公开分享
+        </p>
+      </div>
+    </div>
   </section>
 
   <section id="sponsor">
     <div class="support-grid">
-      <div class="sponsor-card">
+      <div class="card sponsor-card">
         <div>
           <div class="sponsor-head">
             <span class="sponsor-badge star" aria-hidden="true">
@@ -1928,11 +1981,11 @@ try {
             </span>
             <h2>点亮 Star</h2>
           </div>
-          <p>如果枢音对你有帮助，欢迎到 GitHub 点亮一颗 Star，让更多喜欢本地无损播放器的朋友看到它</p>
+          <p>如果枢音对你有帮助，欢迎到 GitHub 点亮<span>一颗 Star</span>，让更多喜欢本地无损播放器的朋友看到它</p>
         </div>
         <a class="btn btn-primary" href="https://github.com/WanFengnie/CruxPlayer" target="_blank" rel="noopener">前往 GitHub 点 Star</a>
       </div>
-      <div class="sponsor-card">
+      <div class="card sponsor-card">
         <div>
           <div class="sponsor-head">
             <span class="sponsor-badge heart" aria-hidden="true">
@@ -2490,7 +2543,6 @@ try {
     groups = groups.filter(function (g) { return g.items.length > 0; });
     if (!groups.length) return;
     bodyEl.innerHTML = '';
-    bodyEl.style.gridTemplateColumns = groups.length === 1 ? '1fr' : '';
     groups.forEach(function (g) {
       var box = document.createElement('div');
       box.className = 'changelog-group';
@@ -2542,7 +2594,6 @@ try {
     });
     var bodyEl = document.getElementById('changelogBody');
     if (bodyEl && !bodyEl.querySelector('.changelog-group')) {
-      bodyEl.style.gridTemplateColumns = '1fr';
       bodyEl.innerHTML = '<span>网络不佳，暂无法加载更新日志，请前往「发布页」查看</span>';
     }
   }
