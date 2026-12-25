@@ -570,8 +570,13 @@ try {
   .preview-links svg { width: 18px; height: 18px; }
   .preview-links a:hover { color: var(--ink); }
 
-  /* 桌面、平板和手机使用各自截图的固有比例 */
-  .screen-set { aspect-ratio: 100 / 48; }
+  /* 按截图宽高比分配行宽，同一行等高且保留完整画面 */
+  .screen-set {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 28px);
+    margin-inline: clamp(-100px, 580px - 50vw, 0px);
+  }
 
   .screen-set button, .playback-pair button, .deck-shot {
     display: block;
@@ -584,11 +589,11 @@ try {
   }
 
   .screen-set button, .playback-pair button { box-shadow: var(--shot-shadow); }
-  .screen-set button { position: absolute; }
+  .screen-set button { min-width: 0; flex-basis: 0; }
   .screen-set img, .playback-pair img, .deck-shot img { display: block; width: 100%; height: auto; border-radius: inherit; }
-  .screen-desktop { left: 0; top: 0; width: 62%; }
-  .screen-tablet { right: 18%; bottom: 5%; width: 41%; }
-  .screen-set .screen-phone { right: 0; bottom: 0; width: 16%; border-radius: var(--radius-lg); }
+  .screen-desktop { flex-grow: calc(2113 / 1389); }
+  .screen-tablet { flex-grow: calc(2115 / 1323); }
+  .screen-set .screen-phone { flex-grow: calc(1724 / 3731); border-radius: var(--radius-lg); }
 
   .preview-chapter {
     margin-top: var(--chapter-gap);
@@ -722,6 +727,8 @@ try {
   }
 
   @media (max-width: 720px) {
+    .screen-set { flex-wrap: wrap; }
+    .screen-set .screen-desktop { flex-basis: 100%; }
     .playback-pair:not([hidden]) {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -754,10 +761,6 @@ try {
     .preview-links { margin-top: 8px; gap: 8px; justify-content: space-between; }
     .preview-links a { gap: 5px; font-size: 13px; }
     .preview-links svg { width: 16px; }
-    .screen-set { aspect-ratio: 100 / 102; }
-    .screen-desktop { width: 100%; }
-    .screen-tablet { width: 66%; right: 34%; bottom: 0; }
-    .screen-set .screen-phone { width: 30%; }
     .deck-shot:not(.is-phone) { border-radius: 9px; }
     .screen-rail { grid-template-columns: repeat(3, 1fr); }
     .desktop-panels [data-deck="glass"] { display: grid; grid-template-columns: repeat(3, auto); }
