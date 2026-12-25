@@ -229,16 +229,17 @@ try {
 
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .topbar-inner {
-      background: linear-gradient(165deg, #ffffff38, transparent 46%, #ffffff12), rgb(252 251 250 / 58%);
-      -webkit-backdrop-filter: blur(12px) saturate(160%);
-      backdrop-filter: blur(12px) saturate(160%);
+      --nav-frost: blur(28px) saturate(165%);
+      background: linear-gradient(165deg, #ffffff38, transparent 46%, #ffffff12), rgb(252 251 250 / 81%);
+      -webkit-backdrop-filter: var(--nav-frost);
+      backdrop-filter: var(--nav-frost);
       box-shadow: inset 0 1px 1px #fffe, inset 0 -1px 2px #ffffff90, 0 3px 14px #18224012, 0 1px 3px #1822400d;
     }
     [data-theme="dark"] .topbar-inner {
-      background: linear-gradient(165deg, #ffffff12, transparent 45%, #ffffff08), rgb(18 20 26 / 64%);
+      background: linear-gradient(165deg, #ffffff12, transparent 45%, #ffffff08), rgb(18 20 26 / 83%);
       box-shadow: inset 0 1px 1px #ffffff42, inset 0 -1px 1px #ffffff1c, 0 4px 18px #0003;
     }
-    .topbar-inner.liquid { backdrop-filter: url(#nav-lens) blur(4px) saturate(155%); }
+    .topbar-inner.liquid { backdrop-filter: var(--nav-frost) url(#nav-lens); }
   }
 
   .brand {
@@ -299,6 +300,10 @@ try {
     justify-content: center;
     cursor: pointer;
     transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .nav-actions .icon-btn {
+    color: color-mix(in srgb, var(--ink) 78%, transparent);
   }
 
   .icon-btn:hover {
@@ -2221,7 +2226,7 @@ try {
   welcomeWave();
 
   // A capsule-shaped normal map bends the backdrop only along the rim.
-  if (window.chrome && CSS.supports('backdrop-filter','url(#nav-lens) blur(3px)')) {
+  if (window.chrome && CSS.supports('backdrop-filter','blur(28px) url(#nav-lens)')) {
     const bar = document.querySelector('.topbar-inner');
     const map = document.querySelector('#lens-map');
     const lens = document.createElement('canvas');
