@@ -6,7 +6,7 @@
 
   <h1>枢音 · Crux Player</h1>
 
-  <p>原生现代化的跨平台音乐播放器</p>
+  <p>现代化界面设计与注重交互逻辑的跨平台音乐播放器</p>
   <p><code>Windows</code> · <code>macOS</code> · <code>Linux</code> · <code>Android</code> · <code>iOS</code></p>
 
   <p>
@@ -16,14 +16,14 @@
     <img alt="Avalonia 12.2.2" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/avalonia.svg?v=6" />
   </p>
   <p>
-    <sub>免费无广告 · 如觉得好用，欢迎点击右上角 <strong>⭐ Star</strong> 或在 <a href="https://afdian.com/a/Wanfengnie"><strong>爱发电</strong></a> 纯自愿赞赏支持</sub>
+    <sub>如果你喜欢，欢迎点亮 ⭐ Star，或通过 <a href="https://afdian.com/a/Wanfengnie">爱发电</a> 支持项目的持续更新</sub>
   </p>
 </div>
 
 <div align="center">
   <p>
-    本软件为<strong>免费无损音乐播放器</strong><br>
-    可选第三方在线扩展仅用于个人学习与技术交流，相关权利归各自权利人所有<br>如涉及版权或合规问题，随时配合立即移除
+    本软件为<strong>免费无广告本地音乐播放器</strong><br>
+    <sub>可选第三方在线扩展仅用于个人学习与技术交流，相关权利归各自权利人所有<br>如涉及版权或合规问题，随时配合立即移除</sub>
   </p>
 </div>
 
