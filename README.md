@@ -10,10 +10,10 @@
   <p><code>Windows</code> · <code>macOS</code> · <code>Linux</code> · <code>Android</code> · <code>iOS</code></p>
 
   <p>
-    <a href="https://cruxplayer.cruxs.net/"><img alt="Website" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/website.svg?v=5" /></a>
-    <a href="https://cruxplayer.cruxs.net/#download"><img alt="Download" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/download.svg?v=4" /></a>
-    <img alt=".NET 10" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/dotnet.svg?v=4" />
-    <img alt="Avalonia 12.2.2" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/avalonia.svg?v=6" />
+    <a href="https://cruxplayer.cruxs.net/"><img alt="Website" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/website.svg?v=7" /></a>
+    <a href="https://cruxplayer.cruxs.net/#download"><img alt="Download" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/download.svg?v=7" /></a>
+    <img alt=".NET 10" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/dotnet.svg?v=7" />
+    <img alt="Avalonia 12.2.2" height="28" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/avalonia.svg?v=7" />
   </p>
   <p>
     <sub>如果你喜欢，欢迎点亮 ⭐ Star，或通过 <a href="https://afdian.com/a/Wanfengnie">爱发电</a> 支持项目的持续更新</sub>
