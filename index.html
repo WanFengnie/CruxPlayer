@@ -1636,6 +1636,40 @@ try {
     aspect-ratio: 2113 / 1389;
   }
   #preview .deck-shot img { object-fit: contain; }
+  .player-frame { display: contents; }
+  .player-frame:has(> img[src$="v30-feat-mini.webp"]) {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 2113 / 1389;
+    background:
+      radial-gradient(ellipse 91% 95% at 110% 128%, #302c68 12%, #7971bd 54%, transparent 75%),
+      radial-gradient(ellipse 110% 83% at 2% 113%, #56549a 8%, #aaa2e0 49%, #dcc5f1 60%, transparent 75%),
+      radial-gradient(ellipse at 94% 12%, #ffdcf0, transparent 61%),
+      linear-gradient(140deg, #838ed1, #dfb2ed 48%, #f5c5e5 63%, #8886d1);
+  }
+  .lightbox-inner .player-frame:has(> img[src$="v30-feat-mini.webp"]) {
+    width: min(850px, 94vw, 120vh);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .player-frame:has(> img[src$="v30-feat-mini.webp"])::before {
+    content: "";
+    grid-area: 1 / 1;
+    width: min(74%, 516px);
+    aspect-ratio: 516 / 129;
+    border-radius: 5% / 20%;
+    box-shadow: 0 18px 36px -7px #33204d66, 0 4px 10px -2px #35214433;
+  }
+  .player-frame img[src$="v30-feat-mini.webp"] {
+    grid-area: 1 / 1;
+    width: min(77%, 534px);
+    height: auto;
+    border: 0;
+    box-shadow: none;
+    clip-path: inset(6.4% 1.76% round 5% / 18%);
+  }
+  .deck-shot .player-frame { cursor: zoom-in; }
   .deck-shot.is-tablet img { height: auto; max-height: 100%; }
   @media (max-width: 640px) { .deck-shot.is-tablet { height: auto; } }
 </style>
@@ -1803,7 +1837,7 @@ try {
           </div>
         </div>
         <div class="deck-shot is-auto">
-          <img id="deck-core" src="img/v30-feat-lyrics.webp" alt="核心功能与细节预览" loading="lazy">
+          <div class="player-frame"><img id="deck-core" src="img/v30-feat-lyrics.webp" alt="核心功能与细节预览" loading="lazy"></div>
         </div>
       </article>
       <article class="card deck-card wide">
@@ -2129,7 +2163,7 @@ try {
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截图放大预览">
   <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭预览">&times;</button>
   <div class="lightbox-inner">
-    <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    <div class="player-frame"><img class="lightbox-img" id="lightboxImg" src="" alt=""></div>
     <div class="lightbox-bar">
       <button class="lightbox-btn" id="lightboxPrev" type="button">上一张</button>
       <span id="lightboxCaption"></span>
@@ -2537,7 +2571,7 @@ try {
   }
 
   document.querySelectorAll('.deck-shot img').forEach(function (img) {
-    img.addEventListener('click', function () {
+    (img.closest('.player-frame') || img).addEventListener('click', function () {
       var card = img.closest('.deck-card');
       var strip = card ? card.querySelector('.tab-strip[data-deck]') : null;
       var cardTitle = card && card.querySelector('h3') ? card.querySelector('h3').textContent : '';
