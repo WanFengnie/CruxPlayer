@@ -30,7 +30,7 @@
 
 ## 界面预览
 
-> 以下为旧版界面截图，3.0 RC 的播放页、歌单和设置已重新设计
+> **施工中🚧** 以下为旧版界面截图，3.0 已重新设计
 
 <details>
 <summary>桌面端（Windows / macOS / Linux）</summary>
@@ -140,15 +140,15 @@
 - **音源扩展**　支持 HTTP 音源、JS 插件和 MusicFree JSON 订阅（测试功能）
 
 ## 下载与安装
-
 <p>
   <a href="https://cruxplayer.cruxs.net/#download"><img alt="官网下载 v3.0.1-rc.1" height="32" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/download-v3-0-1-rc-1.svg" /></a>&nbsp;
   <a href="https://github.com/WanFengnie/CruxPlayer/releases/latest"><img alt="GitHub Releases" height="32" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/releases.svg" /></a><br>
-  <sub>原始发布渠道仅限 <a href="https://cruxplayer.cruxs.net/">官网</a> 与 GitHub Releases，其他渠道均为第三方转载，与本项目无关</sub>
+  原始发布渠道仅限 <a href="https://cruxplayer.cruxs.net/">官网</a> 与 <a href="https://github.com/WanFengnie/CruxPlayer/releases">GitHub Releases</a><br>
+  其他渠道均为第三方转载，与本项目无关
 </p>
 
 <details>
-<summary><strong>各平台安装包与系统要求</strong></summary>
+<summary><strong>各平台安装包与系统要求</strong></summary><br>
 <dl><dd>
 
 | 平台 | 系统与架构 | 安装方式 |
@@ -159,15 +159,50 @@
 | **Android** | Android 8.0（API 26）及以上，ARM64 | 直接安装 APK |
 | **iOS** | iOS 15.0 及以上，ARM64 | 使用侧载或自签工具安装 IPA |
 
-**Windows / Linux**　完整解压后请保留 `app/ffmpeg` 目录（Windows NativeAOT 包为根目录下的 `ffmpeg`），附带该目录的版本无需另装 FFmpeg，旧版或精简包缺少该目录时，可将 `ffmpeg` 和 `ffprobe` 加入系统搜索路径
+**桌面开发版（不含 v3.0.1-rc.1）**　Windows 和 Linux 用户完整解压后请保留 `app/ffmpeg` 目录（Windows NativeAOT 包为根目录下的 `ffmpeg`），附带该目录的版本无需另装 FFmpeg，旧版或精简包缺少该目录时，可将 `ffmpeg` 和 `ffprobe` 加入系统搜索路径
 
-可通过 CUE 文件将整轨专辑拆分为独立曲目播放，拖入 M3U、M3U8、PLS 或 XSPF 可将其中的本地曲目按顺序加入播放队列
+桌面开发版可通过 CUE 文件将整轨专辑拆分为独立曲目播放，拖入 M3U、M3U8、PLS 或 XSPF 可将其中的本地曲目按顺序加入播放队列
 
 </dd></dl>
 </details>
 
 <details>
-<summary><strong>从旧版升级</strong></summary>
+<summary><strong>Windows 安装与首次运行</strong></summary><br>
+<dl><dd>
+
+Windows 版未使用商业代码签名证书，首次运行时可能出现 SmartScreen 提示
+
+1. 下载对应架构的 ZIP 压缩包，完整解压后运行 `CruxPlayer.exe`
+2. 若出现「Windows 已保护你的电脑」，请先核对下载来源和文件校验值，确认无误后选择「更多信息」→「仍要运行」
+
+</dd></dl>
+</details>
+
+<details>
+<summary><strong>macOS 安装与首次运行</strong></summary><br>
+<dl><dd>
+
+macOS 版未经 Apple 公证，首次打开时可能出现无法验证开发者的提示
+
+1. 打开 DMG，将 `CruxPlayer.app` 拖入「应用程序」，再从「应用程序」中打开
+2. 若系统无法验证开发者，请先核对下载来源和文件校验值，确认无误后前往「系统设置」→「隐私与安全」，在「安全性」中找到枢音，按提示选择「仍要打开」
+
+</dd></dl>
+</details>
+
+<details>
+<summary><strong>iOS 侧载安装</strong></summary><br>
+<dl><dd>
+
+枢音暂未上架 App Store，请下载 IPA 文件并使用侧载或自签工具安装
+
+首次打开若提示「未受信任的开发者」，请前往「设置」→「通用」→「VPN 与设备管理」，核对签名身份后按系统提示操作
+
+</dd></dl>
+</details>
+
+<details>
+<summary><strong>从旧版升级</strong></summary><br>
 <dl><dd>
 
 新版沿用原有本地数据位置，可保留曲库索引、歌单、偏好设置和播放记忆
@@ -181,51 +216,10 @@
 </dd></dl>
 </details>
 
-<details>
-<summary><strong>Windows 安装与首次运行</strong></summary>
-<dl><dd>
-
-Windows 版未使用商业代码签名证书，首次运行时可能出现 SmartScreen 提示
-
-1. 下载对应架构的 ZIP 压缩包，完整解压后运行 `CruxPlayer.exe`
-2. 若出现「Windows 已保护你的电脑」，请先核对下载来源和文件校验值，确认无误后选择「更多信息」→「仍要运行」
-
-</dd></dl>
-</details>
-
-<details>
-<summary><strong>macOS 安装与首次运行</strong></summary>
-<dl><dd>
-
-macOS 版未经 Apple 公证，首次打开时可能出现无法验证开发者的提示
-
-1. 打开 DMG，将 `CruxPlayer.app` 拖入「应用程序」，再从「应用程序」中打开
-2. 若系统无法验证开发者，请先核对下载来源和文件校验值，确认无误后前往「系统设置」→「隐私与安全」，在「安全性」中找到枢音，按提示选择「仍要打开」
-
-</dd></dl>
-</details>
-
-<details>
-<summary><strong>iOS 侧载安装</strong></summary>
-<dl><dd>
-
-枢音暂未上架 App Store，请下载 IPA 文件并使用侧载或自签工具安装
-
-首次打开若提示「未受信任的开发者」，请前往「设置」→「通用」→「VPN 与设备管理」，核对签名身份后按系统提示操作
-
-</dd></dl>
-</details>
-
 ## 隐私与数据
 
-- **本地存储**　应用设置、歌单、曲库索引和播放记录保存在当前设备
-- **文件访问**　扫描曲库时读取音乐文件，保存歌曲标签时会修改对应文件
-- **网络访问**　检查更新、在线音源和扩展会访问网络，联网补全会向相应服务发送歌名、歌手等信息
-- **登录凭据**　内置音源的登录凭据加密保存在本机，不随设置备份导出
-- **备份提醒**　v3.0.1-rc.1 的设置文件和导出备份可能包含明文的自定义音源令牌和插件参数，请勿公开分享
-
 <details>
-<summary><strong>数据存储位置</strong></summary>
+<summary><strong>数据存储位置</strong></summary><br>
 <dl><dd>
 
 | 平台 | 配置、歌单与播放记忆 | 本地曲库索引与缓存 |
@@ -242,6 +236,12 @@ macOS 版未经 Apple 公证，首次打开时可能出现无法验证开发者�
 
 </dd></dl>
 </details>
+
+- **本地存储**　应用设置、歌单、曲库索引和播放记录保存在当前设备
+- **文件访问**　扫描曲库时读取音乐文件，保存歌曲标签时会修改对应文件
+- **网络访问**　检查更新、在线音源和扩展会访问网络，联网补全会向相应服务发送歌名、歌手等信息
+- **登录凭据**　内置音源的登录凭据加密保存在本机，不随设置备份导出
+- **备份提醒**　v3.0.1-rc.1 的设置文件和导出备份可能包含明文的自定义音源令牌和插件参数，请勿公开分享
 
 ## 反馈与建议
 
@@ -292,7 +292,7 @@ Copyright © 2024–2026 [WanFengnie](https://github.com/WanFengnie). All rights
 
 3. **使用限制**　不得利用本软件未经授权获取内容、批量采集数据、盗链、非法传播作品或从事其他侵犯第三方合法权益的活动
 
-4. **责任限制**　本软件按现状（AS IS）提供，作者不保证本软件适合特定用途、持续可用或完全无误<br>
+4. **责任限制**　本软件按现状提供，作者不保证本软件适合特定用途、持续可用或完全无误<br>
    **在适用法律允许的最大范围内，作者不对因使用或无法使用本软件而产生的损失承担责任**
 
 5. **条款接受**　请在下载、安装或使用本软件前仔细阅读上述条款，尤其是使用限制与责任限制条款，如不同意，请勿下载、安装或使用本软件
