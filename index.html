@@ -128,8 +128,10 @@ try {
     --accent: #222224;
     --accent-ink: #FFFFFF;
     --brand: #E53945;
-    --glass-bg: rgba(255, 255, 255, 0.48);
-    --glass-bg-hover: rgba(255, 255, 255, 0.72);
+    --card-bg: #fff;
+    --card-border: rgba(0, 0, 0, .047);
+    --card-shadow: 0 1px 3px rgba(26, 23, 18, .04), 0 6px 22px -8px rgba(26, 23, 18, .105);
+    --secondary: #eae9e6;
     --glass-edge: rgba(255, 255, 255, 0.78);
     --glass-shadow: 0 2px 12px #19191b0d, 0 1px 3px #19191b0b;
     --nav-bg: rgba(252, 251, 250, 0.88);
@@ -149,8 +151,10 @@ try {
     --accent: #F5F5F7;
     --accent-ink: #0A0A0C;
     --brand: #FC3C44;
-    --glass-bg: rgba(255, 255, 255, 0.05);
-    --glass-bg-hover: rgba(255, 255, 255, 0.09);
+    --card-bg: #1c1c1e;
+    --card-border: rgba(255, 255, 255, .063);
+    --card-shadow: 0 2px 15px rgba(0, 0, 0, .23);
+    --secondary: #2a2a2e;
     --glass-edge: rgba(255, 255, 255, 0.11);
     --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
     --nav-bg: rgba(27, 27, 28, 0.90);
@@ -445,19 +449,14 @@ try {
 
   .btn-primary:hover { opacity: 0.88; }
 
-  .btn-ghost {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-edge);
-    color: var(--ink);
-    backdrop-filter: blur(12px);
-  }
-
-  .btn-ghost:hover { background: var(--glass-bg-hover); }
+  .btn-secondary { background: var(--secondary); color: var(--ink); }
+  .btn-secondary:hover { background: var(--rule); }
 
   /* Section Common */
   section {
-    scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top) + 20px - 56px);
-    padding: 56px 0;
+    --section-pad: 56px;
+    scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top) + 20px - var(--section-pad));
+    padding: var(--section-pad) 0;
   }
 
   .sec-head {
@@ -505,22 +504,19 @@ try {
     flex-shrink: 0;
   }
 
-  /* Glass Card */
+  /* 信息与操作卡片 */
   .card {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-edge);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
     border-radius: var(--radius-lg);
-    box-shadow: var(--glass-shadow);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    box-shadow: var(--card-shadow);
     transition: border-color 0.2s ease, background-color 0.2s ease;
   }
 
   /* 界面预览 */
   #preview {
-    --shadow-tone: 27 31 40;
     --spill: .14;
-    --chapter-gap: clamp(64px, 8vw, 110px);
+    --shot-shadow: 0 2px 5px #11121a0f, 0 14px 36px -14px #11121a47;
   }
 
   [data-theme="dark"] #preview { --spill: .24; }
@@ -546,7 +542,7 @@ try {
       radial-gradient(ellipse 36% 43% at 64% 57%, rgb(var(--shadow-tone) / var(--spill)), transparent);
   }
 
-  #preview, .screen-set, .playback-pair {
+  .screen-set, .playback-pair {
     --shot-shadow: 0 1px 3px rgb(8 10 18 / .14),
                    0 9px 18px -8px rgb(var(--shadow-tone) / .22),
                    0 32px 44px -22px rgb(var(--shadow-tone) / .32);
@@ -558,7 +554,16 @@ try {
   }
 
   #preview .sec-head { align-items: center; margin-bottom: clamp(26px, 4vw, 48px); }
-  .preview-links { display: flex; gap: clamp(16px, 3vw, 36px); }
+  .preview-links, .preview-links > span {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2vw, 28px);
+  }
+  .preview-links > span + span::before {
+    content: "";
+    height: 14px;
+    border-left: 1px solid var(--rule-strong);
+  }
   .preview-links a {
     display: inline-flex;
     align-items: center;
@@ -592,28 +597,35 @@ try {
   .screen-set .screen-phone { bottom: 0; right: 0; width: 16%; border-radius: var(--radius-lg); }
 
   .preview-chapter {
-    margin-top: var(--chapter-gap);
-    scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top) + 34px);
+    --anchor-gap: clamp(8px, 9svh - 57px, 24px);
+    --shot-gap: clamp(8px, 5svh - 28px, 16px);
+    --anchor-top: calc(var(--nav-h) + env(safe-area-inset-top) + var(--anchor-gap));
+    margin-top: calc(74px + var(--anchor-gap));
+    scroll-margin-top: var(--anchor-top);
   }
-
   .preview-chapter h3 {
-    margin: 0 0 24px;
-    font-size: clamp(21px, 2.3vw, 26px);
+    margin: 0;
+    font-size: clamp(20px, 1.8vw, 24px);
     font-weight: 650;
     line-height: 1.35;
     letter-spacing: -.02em;
   }
+  .chapter-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .preview-chapter [hidden] { display: none; }
 
-  #preview-playback { margin-top: max(100px, var(--chapter-gap)); }
-  .playback-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .preview-chapter .playback-head h3 { margin: 0; }
   /* 两组共用同一画布高度，切换时下方内容保持原位 */
   .playback-pair:not([hidden]) {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 2.3%;
-    margin: clamp(22px, 3vw, 38px) clamp(-100px, 580px - 50vw, 0px) 0;
+    margin: clamp(20px, 2.5vw, 32px) clamp(-100px, 580px - 50vw, 0px) 0;
     aspect-ratio: 100 / 42.1;
   }
   .playback-pair .playback-phone { width: 15.7%; border-radius: clamp(12px, 1.6vw, 22px); }
@@ -621,14 +633,15 @@ try {
   .playback-split { width: 62%; }
   .playback-fold { width: 35%; }
 
-  .screen-browser {
-    display: grid;
-    grid-template-columns: 18% minmax(0, 1fr);
-    gap: 3%;
+  /* 锚点落位后为标题和切换项留出空间，按截图原始宽高比定宽 */
+  .desktop-panels, .is-tablet, #preview-stage .deck-shot {
+    --image-height: calc(100svh - var(--anchor-top) - 36px - var(--shot-gap) - var(--below-shot, 0px) - 8px);
+    --image-ratio: calc(2113 / 1389);
+    max-width: max(710px, var(--image-height) * var(--image-ratio));
+    margin: var(--shot-gap) auto 0;
   }
-
-  .screen-menu { align-self: center; padding-bottom: 52px; }
-  .screen-browser [hidden] { display: none; }
+  .desktop-panels { --below-shot: calc(var(--shot-gap) + 30px); }
+  .is-tablet { --image-ratio: calc(2115 / 1323); }
   .deck-shot { width: 100%; overflow: hidden; }
   .desktop-panels .deck-shot, .compare-stage, #preview-stage .deck-shot {
     aspect-ratio: 2113 / 1389;
@@ -639,7 +652,7 @@ try {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 2px;
     flex-wrap: wrap;
   }
   .tab-btn {
@@ -647,46 +660,34 @@ try {
     background: transparent;
     color: var(--muted);
     font: 500 13px/1.4 var(--font);
-    padding: 8px 12px;
+    padding: 6px 12px;
     border-radius: var(--radius-pill);
     cursor: pointer;
     white-space: nowrap;
   }
-  .tab-btn.active { color: var(--ink); background: var(--pill-bg); font-weight: 600; }
-  .desktop-panels .tab-strip { margin-top: 20px; }
-  #preview-stage .deck-shot { margin-top: clamp(18px, 3vw, 32px); }
-  .screen-rail { flex-direction: column; align-items: stretch; gap: 2px; }
-  .screen-rail .tab-btn {
-    text-align: left;
-    padding: 10px 0;
-    font-size: 16px;
-    background: transparent;
+  .tab-btn.active { color: var(--ink); background: var(--secondary); font-weight: 600; }
+  .chapter-head .tab-strip {
+    background: var(--pill-bg);
+    border-radius: var(--radius-pill);
+    padding: 3px;
   }
-  .screen-rail .tab-btn::before {
-    content: "";
-    display: inline-block;
-    vertical-align: middle;
-    height: 2px;
-    width: 0;
-    background: currentColor;
-    border-radius: 2px;
-  }
-  .screen-rail .tab-btn.active::before { width: 18px; margin-right: 10px; }
+  .chapter-head .tab-btn.active { background: var(--accent); color: var(--accent-ink); }
+  .desktop-panels .tab-strip { margin-top: var(--shot-gap); }
 
   .phone-gallery {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(18px, 3vw, 40px);
+    margin-top: 20px;
   }
-  .phone-gallery h4 { margin: 18px 0 6px; text-align: center; font-size: 16px; font-weight: 600; }
+  .phone-gallery h4 { margin: 14px 0 5px; text-align: center; font-size: 15px; font-weight: 600; }
   .is-phone {
     aspect-ratio: 1724 / 3731;
     border-radius: var(--radius-lg);
     box-shadow: var(--shot-shadow);
   }
   .phone-gallery .tab-strip { gap: 0; }
-  .phone-gallery .tab-btn { padding: 8px clamp(5px, .9vw, 11px); }
-  .tablet-browser .screen-menu { padding-bottom: 0; }
+  .phone-gallery .tab-btn { padding: 7px 9px; }
   .is-tablet {
     display: grid;
     place-items: center;
@@ -709,20 +710,18 @@ try {
   @media (prefers-reduced-motion: no-preference) {
     .screen-set button, .playback-pair button { transition: transform .24s var(--ease); }
     .tab-btn { transition: color .16s ease, background-color .16s ease; }
-    .screen-rail .tab-btn::before { transition: width .2s var(--ease), margin-right .2s var(--ease); }
     .deck-shot img, .compare-stage img { transition: opacity .18s ease; }
   }
 
+  @media (max-width: 995px) {
+    .phone-gallery { gap: 16px; }
+    .phone-gallery .tab-btn { padding: 8px 7px; font-size: 12px; }
+  }
+  @media (max-width: 810px) {
+    .phone-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+    .phone-gallery .deck-card { width: 100%; max-width: 240px; justify-self: center; }
+  }
   @media (max-width: 900px) {
-    .phone-gallery { gap: 32px 18px; }
-    .phone-gallery .tab-btn { padding-inline: 6px; font-size: 12px; }
-    .screen-browser { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-    .screen-menu { padding-bottom: 0; }
-    .screen-rail { flex-direction: row; justify-content: flex-start; }
-    .screen-rail .tab-btn { text-align: center; font-size: 14px; padding: 10px 14px; }
-    .screen-rail .tab-btn.active { background: var(--accent); color: var(--accent-ink); }
-    .screen-rail .tab-btn::before { display: none; }
-    .preview-chapter h3 { margin-bottom: 16px; }
     .screen-set button, .playback-pair button { border-radius: 10px; }
     .screen-set .screen-phone { border-radius: 14px; }
   }
@@ -740,22 +739,22 @@ try {
     .playback-pair .playback-phone { width: 80%; border-radius: 14px; justify-self: end; }
     .playback-pair .playback-phone:last-child { justify-self: start; }
     .playback-fold { grid-column: 1 / -1; width: 77.5%; }
-    .phone-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 5%; }
-    .phone-gallery .deck-card { width: 100%; max-width: 240px; justify-self: center; }
-    .phone-gallery .tab-btn { padding-inline: 0; width: min(25%, 46px); }
-    .phone-gallery h4 { margin: 14px 0 4px; font-size: 15px; }
-    .tab-btn { font-size: 12px; padding: 9px 8px; }
-    .desktop-panels .tab-strip { margin-top: 14px; gap: 2px; }
-    .screen-rail { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; }
-    .screen-rail .tab-btn { padding: 9px 2px; font-size: clamp(12px, 3.35vw, 13px); }
-    #preview-stage .playback-head { display: block; }
-    #preview-stage .tab-strip { margin-top: 12px; justify-content: flex-start; gap: 0; }
-    #preview-stage .tab-btn { padding-inline: clamp(4px, 2vw, 12px); }
-    .screen-browser { gap: 14px; }
+    .preview-chapter { --shot-gap: 12px; margin-top: 88px; }
+    .playback-pair:not([hidden]), .phone-gallery { margin-top: var(--shot-gap); }
+    .phone-gallery .tab-btn { padding: 8px 2px; width: min(25%, 46px); }
+    .phone-gallery h4 { margin: 10px 0 2px; font-size: 14px; }
+    .tab-btn { font-size: 12px; padding: 9px 7px; }
+    .chapter-head .tab-strip { gap: 0; }
+    .chapter-head .device-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; }
+    .device-tabs .tab-btn { padding-inline: 0; }
+    #preview-stage .tab-strip { width: 100%; justify-content: space-between; }
+    #preview-stage .tab-btn { padding-inline: 9px; }
+    .desktop-panels .tab-strip { margin-top: 8px; align-content: center; }
+    .desktop-panels .tab-btn { padding: 8px 6px; }
     .is-phone { border-radius: 14px; }
-    .is-tablet img[src$="tablet-hover.webp"] { width: 78%; }
     #preview .sec-head { display: block; margin-bottom: 18px; }
     .preview-links { margin-top: 8px; gap: 8px; justify-content: space-between; }
+    .preview-links > span { display: contents; }
     .preview-links a { gap: 5px; font-size: 13px; }
     .preview-links svg { width: 16px; }
   }
@@ -767,6 +766,8 @@ try {
     .screen-tablet { bottom: 3.6%; left: 0; width: 69%; }
     .screen-set .screen-phone { width: 27%; }
     .deck-shot:not(.is-phone) { border-radius: 9px; }
+    /* 最长的两组会折行，给所有桌面预览留出相同高度 */
+    .desktop-panels .tab-strip { min-height: 72px; }
     .desktop-panels [data-deck="glass"] { display: grid; grid-template-columns: repeat(3, auto); }
     .desktop-panels [data-deck="glass"] .tab-btn { padding-inline: 4px; }
   }
@@ -779,7 +780,9 @@ try {
     .desktop-panels [data-deck="core"] { display: grid; grid-template-columns: repeat(2, auto); }
     .preview-links a { font-size: 12px; }
     #preview-stage .tab-btn { padding-inline: 5px; }
-    .desktop-panels [data-deck="glass"] { grid-template-columns: repeat(2, auto); }
+    .phone-gallery { column-gap: 10px; }
+    .phone-gallery .tab-btn { font-size: 11.5px; }
+    .desktop-panels .tab-btn { padding-inline: 4px; }
   }
 
   /* Split comparison */
@@ -965,25 +968,22 @@ try {
   }
 
   /* 功能特性 */
-  #features {
-    display: grid;
-    grid-template-columns: 18% minmax(0, 1fr);
-    column-gap: 3%;
-    align-items: start;
-  }
-  #features .sec-head { margin-top: -8px; }
+  #features, #download { --section-pad: 40px; }
+  #features .sec-head, #download .sec-head { margin-bottom: 20px; }
   .feature-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px clamp(28px, 5vw, 72px);
+    column-gap: 20px;
+    padding: 0 24px;
   }
-  .feature-list article:nth-child(n+3) { border-top: 1px solid var(--rule); padding-top: 24px; }
-  .feature-list h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
-  .feature-list p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.8; text-wrap: pretty; }
+  .feature-list article { padding: 22px 0; }
+  .feature-list article:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .feature-list h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+  .feature-list p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.8; text-wrap: balance; }
 
   /* 下载 */
   #download { padding-bottom: 0; }
-  #download .sec-head { align-items: center; margin-bottom: 20px; }
+  #download .sec-head { align-items: center; }
   .dl-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
   .dl-status { color: var(--muted); font: 13px/1.6 var(--mono); }
   .dl-releases { font-size: 14px; font-weight: 500; }
@@ -1000,14 +1000,14 @@ try {
     flex: 1 0 calc((100% - 3 * 14px) / 4);
     min-width: 0;
     position: relative;
-    padding: 16px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 14px;
   }
 
-  .dl-card.is-recommended { border-color: var(--rule-strong); background: var(--glass-bg-hover); }
+  .dl-card.is-recommended { border-color: var(--rule-strong); }
   .dl-card.is-recommended > div { position: relative; }
   .dl-card.is-recommended .dl-arch { display: inline-block; margin-right: 56px; }
   .dl-badge {
@@ -1119,7 +1119,7 @@ try {
     transition: opacity 0.18s ease;
   }
 
-  .dl-card:not(.is-recommended) .dl-btn { background: var(--pill-bg); color: var(--ink); }
+  .dl-card:not(.is-recommended) .dl-btn { background: var(--secondary); color: var(--ink); }
   .dl-card:not(.is-recommended) .dl-btn:hover { background: var(--rule); opacity: 1; }
   .dl-preview { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
   .dl-btn:hover { opacity: 0.88; }
@@ -1133,9 +1133,8 @@ try {
 
   .dl-notes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .dl-group {
-    --dl-indent: calc(25% + 16px);
     display: grid;
-    grid-template-columns: var(--dl-indent) minmax(0, 1fr);
+    grid-template-columns: 21% minmax(0, 1fr);
     padding: 8px 24px;
   }
   .dl-group h3 {
@@ -1215,8 +1214,7 @@ try {
     color: var(--muted);
   }
 
-  #changelogBox { grid-column: 1 / -1; }
-  #changelogTitle { margin-left: var(--dl-indent); border-top: 1px solid var(--rule); }
+  #changelogBox { grid-column: -2 / -1; border-top: 1px solid var(--rule); }
   #changelogBody {
     display: grid;
     gap: 20px;
@@ -1245,7 +1243,7 @@ try {
   }
 
   @media (max-width: 720px) {
-    .dl-group { --dl-indent: 0px; grid-template-columns: minmax(0, 1fr); padding: 6px 16px; }
+    .dl-group { grid-template-columns: minmax(0, 1fr); padding: 6px 16px; }
     .dl-group h3 { font-size: 16px; line-height: 42px; }
     .dl-platform-note { margin: 0 0 10px; }
   }
@@ -1257,27 +1255,25 @@ try {
     gap: 14px;
   }
   .sponsor-card {
-    padding: 28px clamp(18px, 3vw, 28px);
+    padding: 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    align-items: center;
-    text-align: center;
-    gap: 20px;
+    align-items: flex-start;
+    gap: 18px;
   }
   .sponsor-head {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 9px;
-    margin-bottom: 12px;
+    gap: 7px;
+    margin-bottom: 8px;
   }
   .sponsor-badge { display: inline-flex; }
   .sponsor-badge svg { width: 22px; height: 22px; }
   .sponsor-badge.star svg { fill: #edac2c; }
   .sponsor-badge.heart svg { fill: var(--brand); }
-  .sponsor-card h2 { margin: 0; font-size: 20px; font-weight: 650; }
-  .sponsor-card p { margin: 0; max-width: 29em; color: var(--muted); font-size: 14px; line-height: 1.8; text-wrap: balance; }
+  .sponsor-card h2 { margin: 0; font-size: 17px; font-weight: 650; }
+  .sponsor-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; text-wrap: balance; }
   .sponsor-card p span { white-space: nowrap; }
   .sponsor-card .btn { height: 42px; padding: 0 20px; font-size: 14px; }
 
@@ -1301,6 +1297,7 @@ try {
   .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; color: var(--ink); font-size: 14px; }
   .foot-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .foot-legal { margin-top: 14px; font-size: 12px; line-height: 1.9; text-wrap: balance; }
+  .foot-legal > span, .showcase-note > span { display: block; }
   .foot-policies { display: flex; justify-content: center; gap: 0 16px; margin-top: 8px; }
   .foot-legal a {
     white-space: nowrap;
@@ -1396,9 +1393,8 @@ try {
   }
 
   /* Responsive */
-  @media (max-width: 980px) {
-    #features { display: block; }
-    #features .sec-head { margin-top: 0; }
+  @media (max-width: 1120px) {
+    .dl-card { padding: 16px; }
   }
 
   @media (720px < width <= 1120px) {
@@ -1419,11 +1415,10 @@ try {
     .topbar-inner { display: flex; justify-content: space-between; }
     .nav-links, .nav-repo { display: none; }
     .menu-toggle { display: inline-flex; }
-    .feature-list { grid-template-columns: minmax(0, 1fr); row-gap: 18px; }
-    .feature-list article { display: grid; grid-template-columns: 5em 1fr; gap: 14px; align-items: baseline; }
-    .feature-list article:nth-child(n+2) { border-top: 1px solid var(--rule); padding-top: 18px; }
-    .feature-list h3 { margin: 0; font-size: 16px; }
-    .feature-list p { font-size: 14px; }
+    .feature-list { grid-template-columns: minmax(0, 1fr); padding-inline: 16px; }
+    .feature-list article { display: grid; grid-template-columns: 5em 1fr; gap: 14px; align-items: baseline; padding: 15px 0; }
+    .feature-list article:nth-child(n+2) { border-top: 1px solid var(--rule); }
+    .feature-list h3 { margin: 0; font-size: 15px; }
     .dl-card { flex-basis: calc((100% - 14px) / 2); }
     .dl-card.is-recommended { flex-basis: 100%; }
     .dl-more:not([hidden]) {
@@ -1443,7 +1438,7 @@ try {
     .dl-more[aria-expanded="true"] svg { transform: rotate(180deg); }
     .dl-more:not([hidden])[aria-expanded="false"] ~ .dl-card { display: none; }
     .support-grid { grid-template-columns: minmax(0, 1fr); }
-    .sponsor-card { gap: 18px; }
+    .sponsor-card { padding: 20px; gap: 16px; }
     .compare-badge {
       top: 10px;
       padding: 3px 9px;
@@ -1562,21 +1557,25 @@ try {
     <div class="sec-head">
       <h2>界面预览</h2>
       <nav class="preview-links" aria-label="界面预览导航">
-        <a href="#preview-playback">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg>播放页
-        </a>
-        <a href="#preview-desktop">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2" y="4" width="20" height="14" rx="2.5"/><path d="M12 18v3M8 21h8"/></svg>桌面端
-        </a>
-        <a href="#preview-phone">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 19h2"/></svg>手机端
-        </a>
-        <a href="#preview-tablet">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 17h4"/></svg>平板与折叠屏
-        </a>
-        <a href="#preview-stage">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 5h18M3 10h11M3 15h7M20 10v8"/><ellipse cx="17" cy="18" rx="3" ry="2.5"/></svg>歌词舞台
-        </a>
+        <span>
+          <a href="#preview-desktop">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2" y="4" width="20" height="14" rx="2.5"/><path d="M12 18v3M8 21h8"/></svg>桌面端
+          </a>
+          <a href="#preview-phone">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 19h2"/></svg>手机端
+          </a>
+          <a href="#preview-tablet">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 17h4"/></svg>平板与折叠屏
+          </a>
+        </span>
+        <span>
+          <a href="#preview-playback">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg>播放页
+          </a>
+          <a href="#preview-stage">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 5h18M3 10h11M3 15h7M20 10v8"/><ellipse cx="17" cy="18" rx="3" ry="2.5"/></svg>歌词舞台
+          </a>
+        </span>
       </nav>
     </div>
 
@@ -1593,7 +1592,7 @@ try {
     </div>
 
     <div class="preview-chapter" id="preview-playback">
-      <div class="playback-head">
+      <div class="chapter-head">
         <h3>播放页</h3>
         <div class="tab-strip" role="tablist" aria-label="播放页跨端对照">
           <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="playback-lyrics" id="tab-playback-lyrics">桌面与手机</button>
@@ -1621,10 +1620,10 @@ try {
       </div>
     </div>
 
-    <div class="preview-chapter screen-browser" id="preview-desktop">
-      <div class="screen-menu">
+    <div class="preview-chapter" id="preview-desktop">
+      <div class="chapter-head">
         <h3>桌面端</h3>
-        <div class="tab-strip screen-rail" role="tablist" aria-label="桌面端预览">
+        <div class="tab-strip device-tabs" role="tablist" aria-label="桌面端预览">
           <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="panel-compare" id="tab-compare">外观对比</button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-np" id="tab-np">播放页</button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-library" id="tab-library">曲库浏览</button>
@@ -1753,10 +1752,10 @@ try {
       </div>
     </div>
 
-    <div class="preview-chapter screen-browser tablet-browser deck-card" id="preview-tablet">
-      <div class="screen-menu">
+    <div class="preview-chapter deck-card" id="preview-tablet">
+      <div class="chapter-head">
         <h3>平板与折叠屏</h3>
-        <div class="tab-strip screen-rail" data-deck="tablet-fold" role="tablist" aria-label="平板与折叠屏形态切换">
+        <div class="tab-strip device-tabs" data-deck="tablet-fold" role="tablist" aria-label="平板与折叠屏形态切换">
           <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-tablet-split.webp">分栏播放</button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-tablet-playlist.webp">歌单列表</button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-tablet-lyrics.webp">歌词模式</button>
@@ -1770,7 +1769,7 @@ try {
     </div>
 
     <div class="preview-chapter deck-card" id="preview-stage">
-      <div class="playback-head">
+      <div class="chapter-head">
         <h3>歌词舞台</h3>
         <div class="tab-strip" data-deck="stage" role="tablist" aria-label="歌词舞台切换">
             <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-stage-focus.webp">聚焦 · 显影</button>
@@ -1784,12 +1783,15 @@ try {
           <img id="deck-stage" src="img/v30-stage-focus.webp" width="2113" height="1389" alt="歌词舞台 · 聚焦 · 显影" loading="lazy">
         </button>
     </div>
-    <p class="showcase-note">图中出现的歌曲、歌词与封面仅作功能演示，版权归原作者及版权方所有<br>歌词页使用示例文本，所选歌曲无特定含义，如有不妥，请联系更换</p>
+    <p class="showcase-note">
+      <span>图中出现的歌曲、歌词与封面仅作功能演示，版权归原作者及版权方所有</span>
+      <span>歌词页使用示例文本，所选歌曲无特定含义，如有不妥，请联系更换</span>
+    </p>
   </section>
 
   <section id="features">
     <div class="sec-head"><h2>功能特性</h2></div>
-    <div class="feature-list">
+    <div class="card feature-list">
       <article>
         <h3>界面与布局</h3>
         <p>从列表、展架到环幕，按习惯浏览曲库，播放页可调整封面、背景和布局</p>
@@ -1983,7 +1985,7 @@ try {
           </div>
           <p>如果枢音对你有帮助，欢迎到 GitHub 点亮<span>一颗 Star</span>，让更多喜欢本地无损播放器的朋友看到它</p>
         </div>
-        <a class="btn btn-primary" href="https://github.com/WanFengnie/CruxPlayer" target="_blank" rel="noopener">前往 GitHub 点 Star</a>
+        <a class="btn btn-secondary" href="https://github.com/WanFengnie/CruxPlayer" target="_blank" rel="noopener">前往 GitHub 点 Star</a>
       </div>
       <div class="card sponsor-card">
         <div>
@@ -2016,9 +2018,9 @@ try {
     </div>
   </div>
   <div class="wrap foot-legal">
-    本软件为免费无广告本地音乐播放器，未经许可不得用于商业分发、二次打包或牟利<br>
-    可选第三方在线扩展仅用于个人学习与技术交流，相关权利归各自权利人所有<br>
-    如涉及版权或合规问题，随时配合立即移除
+    <span>本软件为免费无广告本地音乐播放器，未经许可不得用于商业分发、二次打包或牟利</span>
+    <span>可选第三方在线扩展仅用于个人学习与技术交流，相关权利归各自权利人所有</span>
+    <span>如涉及版权或合规问题，随时配合立即移除</span>
     <div class="foot-policies">
       <a href="https://github.com/WanFengnie/CruxPlayer#版权声明">版权声明</a>
       <a href="https://github.com/WanFengnie/CruxPlayer#使用协议与免责声明">使用协议与免责声明</a>
