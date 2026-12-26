@@ -5,6 +5,7 @@
   </picture>
 
   <h1>枢音 · Crux Player</h1>
+  <sub>原名「泠音乐 · Ling Music」</sub>
 
   <h3>现代化界面设计与注重交互逻辑的跨平台音乐播放器</h3>
   <p><code>Windows</code> · <code>macOS</code> · <code>Linux</code> · <code>Android</code> · <code>iOS</code></p>
@@ -29,16 +30,20 @@
 </div>
 
 ## 界面预览
+<p>
+  <sub>图中出现的歌曲、歌词与封面仅作功能演示 版权归原作者及版权方所有<br>
+  所选歌曲无特定含义，如有不妥，请联系更换</sub>
+</p>
 
 ### 桌面端（Windows / macOS / Linux）
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-np-immersive.webp" width="49%" alt="沉浸封面">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-np-vinyl.webp" width="49%" alt="播放页 · 黑胶唱片">
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-np-lightvinyl.webp" width="49%" alt="光影唱片">
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-home-shelf.webp" width="49%" alt="展架">
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-home-standard.webp" width="49%" alt="标准列表">
   <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-main-canvas-list.webp" width="49%" alt="画布（Beta）">
 </p>
 
@@ -58,7 +63,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-home-standard.webp" width="49%" alt="标准列表">
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-home-shelf.webp" width="49%" alt="展架">
   <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-home-curved.webp" width="49%" alt="环幕">
 </p>
 
@@ -71,7 +76,7 @@
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-np-rounded.webp" width="49%" alt="播放页 · 圆角封面">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-np-lightvinyl.webp" width="49%" alt="光影唱片">
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-np-vinyl.webp" width="49%" alt="播放页 · 黑胶唱片">
 </p>
 
 <p align="center">
@@ -96,19 +101,6 @@
   <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-feat-lyrics.webp" width="49%" alt="日语注音与译文">
 </p>
 
-#### 玻璃材质与参数调节
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-glass-live-default.webp" width="32%" alt="毛玻璃 · 默认">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-glass-live-clear.webp" width="32%" alt="毛玻璃 · 高透">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-glass-live-frost.webp" width="32%" alt="毛玻璃 · 磨砂">
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-glass-liquid-default.webp" width="32%" alt="液态玻璃 · 默认">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-glass-liquid-clear.webp" width="32%" alt="液态玻璃 · 高透">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-glass-liquid-frost.webp" width="32%" alt="液态玻璃 · 磨砂">
-</p>
 
 #### 歌曲标签与音效
 
@@ -122,10 +114,10 @@
 ### 手机端（Android / iOS）
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-np-rounded.webp" width="24%" alt="手机端播放页 · 圆角">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-lyrics-ruby.webp" width="24%" alt="手机端歌词与注音">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-playlist-blue-hd.webp" width="24%" alt="精选歌单">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-home-canvas.webp" width="24%" alt="手机端首页 · 画布">
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-playlist-blue-hd.webp" width="23%" alt="精选歌单">
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-np-rounded.webp" width="23%" alt="手机端播放页 · 圆角">
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-lyrics-ruby.webp" width="23%" alt="手机端歌词与注音">
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-home-canvas.webp" width="23%" alt="手机端首页 · 画布">
 </p>
 
 <details>
@@ -134,19 +126,19 @@
 #### 歌单与队列
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-playlist-light-hd.webp" width="24%" alt="手机端 · 浅色模式">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-playlist-dark-hd.webp" width="24%" alt="深色歌单">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-menu.webp" width="24%" alt="手机端 · 歌曲菜单">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-queue-hd.webp" width="24%" alt="手机端播放队列">
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-playlist-light-hd.webp" width="23%" alt="手机端 · 浅色模式">
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-playlist-dark-hd.webp" width="23%" alt="深色歌单">
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-menu.webp" width="23%" alt="手机端 · 歌曲菜单">
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-queue-hd.webp" width="23%" alt="手机端播放队列">
 </p>
 
 #### 播放页与歌词
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-np-vinyl.webp" width="24%" alt="手机端播放页 · 黑胶唱片">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-np-pixel.webp" width="24%" alt="手机端播放页 · 像素">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-lyrics-sand.webp" width="24%" alt="手机端歌词 · 流沙背景">
-  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-lyrics-flow.webp" width="24%" alt="手机端歌词 · 流光背景">
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-np-vinyl.webp" width="23%" alt="手机端播放页 · 黑胶唱片">
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-np-pixel.webp" width="23%" alt="手机端播放页 · 像素">
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-lyrics-sand.webp" width="23%" alt="手机端歌词 · 流沙背景">
+  <img src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/gh-pages/img/v30-phone-lyrics-flow.webp" width="23%" alt="手机端歌词 · 流光背景">
 </p>
 
 </details>
@@ -172,7 +164,11 @@
 
 </details>
 
-<p align="center"><sub>图中出现的歌曲、歌词与封面仅作功能演示，版权归原作者及版权方所有<br>所选歌曲无特定含义，如有不妥，请联系更换</sub></p>
+<p align="center">
+  <sub>图中出现的歌曲、歌词与封面仅作功能演示<br>
+  版权归原作者及版权方所有<br>
+  所选歌曲无特定含义，如有不妥，请联系更换</sub>
+</p>
 
 ## 功能特性
 
@@ -208,16 +204,14 @@
 | **Android** | Android 8.0（API 26）及以上，ARM64 | 直接安装 APK |
 | **iOS** | iOS 15.0 及以上，ARM64 | 使用侧载或自签工具安装 IPA |
 
-**桌面开发版（不含 v3.0.1-rc.1）**　Windows 和 Linux 用户完整解压后请保留 `app/ffmpeg` 目录（Windows NativeAOT 包为根目录下的 `ffmpeg`），附带该目录的版本无需另装 FFmpeg，旧版或精简包缺少该目录时，可将 `ffmpeg` 和 `ffprobe` 加入系统搜索路径
-
-桌面开发版可通过 CUE 文件将整轨专辑拆分为独立曲目播放，拖入 M3U、M3U8、PLS 或 XSPF 可将其中的本地曲目按顺序加入播放队列
+**Linux 运行依赖**　v3.0.1-rc.1 需要 FFmpeg、fontconfig 和 PulseAudio 兼容库，使用 PipeWire 时需提供 PulseAudio 兼容服务
 
 </dd></dl>
 </details>
 
 <details>
 <summary><strong>Windows 安装与首次运行</strong></summary><br>
-<dl><dd>
+<dl><dd><a name="install-windows"></a>
 
 Windows 版未使用商业代码签名证书，首次运行时可能出现 SmartScreen 提示
 
@@ -229,7 +223,7 @@ Windows 版未使用商业代码签名证书，首次运行时可能出现 Smart
 
 <details>
 <summary><strong>macOS 安装与首次运行</strong></summary><br>
-<dl><dd>
+<dl><dd><a name="install-macos"></a>
 
 macOS 版未经 Apple 公证，首次打开时可能出现无法验证开发者的提示
 
