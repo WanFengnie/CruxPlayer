@@ -679,6 +679,20 @@ try {
     margin: var(--shot-gap) auto 0;
   }
   .desktop-panels { --below-shot: calc(var(--shot-gap) + 30px); }
+  #preview-stage .deck-shot { --below-shot: calc(var(--shot-gap) + 40px); }
+  #preview-stage .demo-link:not([hidden]) {
+    display: flex;
+    margin: var(--shot-gap) auto 0;
+    padding: 0 16px;
+    min-height: 40px;
+    border-radius: var(--radius-pill);
+    background: var(--secondary);
+    color: var(--ink);
+  }
+  #preview-stage .demo-link:hover, #preview-stage .demo-link:focus-visible {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
   .is-tablet { --image-ratio: calc(2115 / 1323); }
   .deck-shot { width: 100%; overflow: hidden; }
   .desktop-panels .deck-shot, .compare-stage, #preview-stage .deck-shot {
@@ -773,8 +787,13 @@ try {
     .chapter-head .tab-strip { gap: 0; }
     .chapter-head .device-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; }
     .device-tabs .tab-btn { padding-inline: 0; }
-    #preview-stage .tab-strip { width: 100%; justify-content: space-between; }
-    #preview-stage .tab-btn { padding-inline: 9px; }
+    #preview-stage .tab-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: 100%;
+      border-radius: 20px;
+    }
+    #preview-stage .tab-btn { padding-inline: 0; }
     .desktop-panels .tab-strip { margin-top: 8px; align-content: center; }
     .desktop-panels .tab-btn { padding: 8px 6px; }
     .is-phone { border-radius: 14px; }
@@ -806,10 +825,10 @@ try {
   @media (max-width: 380px) {
     .desktop-panels [data-deck="core"] { display: grid; grid-template-columns: repeat(2, auto); }
     .preview-links a { font-size: 12px; }
-    #preview-stage .tab-btn { padding-inline: 5px; }
     .phone-gallery { column-gap: 10px; }
     .phone-gallery .tab-btn { font-size: 11.5px; }
     .desktop-panels .tab-btn { padding-inline: 4px; }
+    #panel-compare .tab-btn { font-size: 11.5px; word-spacing: -1.5px; }
   }
 
   /* Split comparison */
@@ -1433,6 +1452,7 @@ try {
     gap: 10px;
   }
   .lightbox.is-demo .lightbox-bar { grid-row: 2; }
+  .lightbox.is-demo #lightboxCaption { min-width: 6.5em; text-align: center; }
   #demoVideo {
     max-width: 100%;
     max-height: 100%;
@@ -1721,7 +1741,7 @@ try {
           <div class="tab-strip" role="tablist" aria-label="滑杆对比模式">
             <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-compare="theme">浅色 ⇄ 深色</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-compare="style">浮岛 ⇄ 扁平</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-compare="vinyl">黑胶 ⇄ 光影唱片</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-compare="vinyl">流沙 · 黑胶 ⇄ 流光 · 光影</button>
           </div>
         </div>
         <div class="deck-card" role="tabpanel" id="panel-np" aria-labelledby="tab-np" hidden>
@@ -1786,14 +1806,14 @@ try {
       <div class="phone-gallery">
         <article class="deck-card">
           <button type="button" class="deck-shot is-phone" aria-label="放大查看曲库与首页">
-            <img id="deck-mobile-home" src="img/v30-phone-home-canvas.webp" alt="手机端曲库与首页预览" loading="lazy">
+            <img id="deck-mobile-home" src="img/v30-phone-playlist-dark-hd.webp" alt="手机端 · 深色歌单" loading="lazy">
           </button>
           <h4>曲库与首页</h4>
           <div class="tab-strip" data-deck="mobile-home" role="tablist" aria-label="手机端曲库与首页切换">
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-playlist-light-hd.webp">浅色</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-playlist-dark-hd.webp">深色</button>
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-phone-playlist-dark-hd.webp">深色</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-playlist-blue-hd.webp">取色</button>
-            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-phone-home-canvas.webp">画布</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-home-canvas.webp">画布</button>
           </div>
         </article>
         <article class="deck-card">
@@ -1809,14 +1829,14 @@ try {
         </article>
         <article class="deck-card">
           <button type="button" class="deck-shot is-phone" aria-label="放大查看歌词与背景">
-            <img id="deck-mobile-lyrics" src="img/v30-phone-lyrics-karaoke.webp" alt="手机端 · 逐字歌词" loading="lazy">
+            <img id="deck-mobile-lyrics" src="img/v30-phone-lyrics-flow.webp" alt="手机端 · 流光背景" loading="lazy">
           </button>
           <h4>歌词与背景</h4>
           <div class="tab-strip" data-deck="mobile-lyrics" role="tablist" aria-label="移动端歌词与背景切换">
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-lyrics-ruby.webp">注音</button>
-            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-phone-lyrics-karaoke.webp">逐字</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-lyrics-karaoke.webp">逐字</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-lyrics-sand.webp">流沙</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-lyrics-flow.webp">流光</button>
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-phone-lyrics-flow.webp">流光</button>
           </div>
         </article>
         <article class="deck-card">
@@ -1857,11 +1877,11 @@ try {
       <div class="chapter-head">
         <h3>播放页</h3>
         <div class="tab-strip" role="tablist" aria-label="播放页跨端对照">
-          <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="playback-lyrics" id="tab-playback-lyrics">桌面与手机</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="playback-folding" id="tab-playback-folding">平板与折叠屏</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="playback-lyrics" id="tab-playback-lyrics">桌面与手机</button>
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="playback-folding" id="tab-playback-folding">平板与折叠屏</button>
         </div>
       </div>
-      <div class="playback-pair" role="tabpanel" id="playback-lyrics" aria-labelledby="tab-playback-lyrics">
+      <div class="playback-pair" role="tabpanel" id="playback-lyrics" aria-labelledby="tab-playback-lyrics" hidden>
         <button class="playback-wide" type="button" aria-label="放大查看桌面端沉浸封面">
           <img src="img/v30-np-immersive.webp" width="2113" height="1389" loading="lazy" alt="桌面端 · 沉浸封面">
         </button>
@@ -1869,7 +1889,7 @@ try {
           <img src="img/v30-phone-np-rounded.webp" width="1724" height="3731" loading="lazy" alt="手机端 · 封面">
         </button>
       </div>
-      <div class="playback-pair" role="tabpanel" id="playback-folding" aria-labelledby="tab-playback-folding" hidden>
+      <div class="playback-pair" role="tabpanel" id="playback-folding" aria-labelledby="tab-playback-folding">
         <button class="playback-split" type="button" aria-label="放大查看平板分栏播放页">
           <img src="img/v30-tablet-split.webp" width="2115" height="1323" loading="lazy" alt="平板 · 分栏播放页">
         </button>
@@ -1882,17 +1902,23 @@ try {
     <div class="preview-chapter deck-card" id="preview-stage">
       <div class="chapter-head">
         <h3>歌词舞台</h3>
-        <div class="tab-strip" data-deck="stage" role="tablist" aria-label="歌词舞台切换">
-            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-stage-focus.webp">聚焦 · 显影</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-flow.webp">流光</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-neon.webp">霓虹</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-typewriter.webp">打字机</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-scatter.webp">星散</button>
-          </div>
+        <div class="tab-strip" data-deck="stage" role="tablist" aria-label="歌词效果与舞台背景">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-stage-focus.webp">聚焦 · 显影</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-neon-flow.webp">霓虹 · 流光</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-wave-sand.webp">律动 · 流沙</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-pop-print.webp">弹跳 · 显影</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-typewriter-solid.webp">打字机 · 纯色</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-scatter-sand.webp">星散 · 流沙</button>
+        </div>
       </div>
       <button type="button" class="deck-shot" aria-label="放大查看歌词舞台">
-          <img id="deck-stage" src="img/v30-stage-focus.webp" width="2113" height="1389" alt="歌词舞台 · 聚焦 · 显影" loading="lazy">
-        </button>
+        <img id="deck-stage" src="img/v30-stage-focus.webp" width="2113" height="1389" alt="歌词舞台 · 聚焦 · 显影" loading="lazy">
+      </button>
+      <button class="demo-link" type="button" hidden data-device="歌词舞台" data-demo="img/v30-stage-effects.mp4"
+              data-scenes="聚焦 · 显影,霓虹 · 流光,律动 · 流沙,弹跳 · 显影,打字机 · 纯色,星散 · 流沙,升腾 · 流光,流光 · 显影"
+              aria-haspopup="dialog" aria-label="观看 8 种歌词动效，32 秒静音实录">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10 7.8 6.4 4.2-6.4 4.2z" fill="currentColor"/></svg>观看 8 种歌词动效
+      </button>
     </div>
     <p class="showcase-note">
       <span>图中出现的歌曲、歌词与封面仅作功能演示，版权归原作者及版权方所有</span>
@@ -2258,10 +2284,11 @@ try {
       ratio: 50
     },
     vinyl: {
-      before: 'img/v30-np-vinyl.webp',
+      before: 'img/v30-compare-sand-vinyl.webp',
       after: 'img/v30-np-lightvinyl.webp',
-      left: '黑胶唱片',
-      right: '光影唱片'
+      left: '流沙 · 黑胶唱片',
+      right: '流光 · 光影唱片',
+      ratio: 26.4 // 分隔线对准唱片中心
     }
   };
 
@@ -2536,7 +2563,8 @@ try {
     button.hidden = false;
     button.addEventListener('click', function () {
       var label = button.dataset.device + ' · ' + button.textContent.trim();
-      openLightbox([{ video: button.dataset.demo, label: label }], 0, button);
+      var scenes = button.dataset.scenes && button.dataset.scenes.split(',');
+      openLightbox([{ video: button.dataset.demo, label: label, scenes: scenes }], 0, button);
     });
   });
 
@@ -2561,18 +2589,21 @@ try {
     demoToggle.textContent = '重试';
   }
   async function loadDemo() {
-    var src = lbItems[lbIndex].video;
+    var item = lbItems[lbIndex];
+    var src = item.video;
     var request = demoRequest = new AbortController();
     renderLightbox();
     demoToggle.textContent = '载入中';
     try {
-      // 短片按需读取，支持未实现 Range 请求的静态服务器上拖动进度
+      // 多段演示优先交给浏览器边下边播，静态服务器忽略 Range 时复用整段响应以支持拖动
       if (location.protocol !== 'file:') {
-        var response = await fetch(src, { signal: request.signal });
+        var options = { signal: request.signal };
+        if (item.scenes) options.headers = { Range: 'bytes=0-0' };
+        var response = await fetch(src, options);
         if (!response.ok) throw new Error(response.status);
-        var blob = await response.blob();
+        var blob = response.status === 206 ? null : await response.blob();
         if (request.signal.aborted) return;
-        src = URL.createObjectURL(blob);
+        if (blob) src = URL.createObjectURL(blob);
       }
       demoRequest = null;
       demoVideo.src = src;
@@ -2592,6 +2623,12 @@ try {
   function syncDemo() {
     demoSeek.value = demoVideo.currentTime;
     demoSeek.style.setProperty('--played', demoSeek.value / demoSeek.max * 100 + '%');
+    var scenes = lbItems[lbIndex].scenes;
+    if (scenes && demoVideo.duration) {
+      // 各段等长，拖动进度或重播时同步显示当前组合
+      var index = Math.min(scenes.length - 1, Math.floor(demoVideo.currentTime / demoVideo.duration * scenes.length));
+      if (lightboxCaption.textContent !== scenes[index]) lightboxCaption.textContent = scenes[index];
+    }
     if (!demoVideo.paused && !demoVideo.ended) demoFrame = requestAnimationFrame(syncDemo);
   }
   function updateDemo() {
