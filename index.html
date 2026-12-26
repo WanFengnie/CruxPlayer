@@ -208,7 +208,6 @@ try {
   }
   @media (max-width: 720px) {
     .wrap { --gutter: clamp(20px, 5.6vw, 40px); }
-    .hero-info { margin-inline: -10px; }
   }
 
   /* Top navigation */
@@ -383,23 +382,29 @@ try {
   .cta-row { display: flex; justify-content: center; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
   .hero .btn { min-width: 8.5em; padding: 0 23px; }
   .hero-info {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     margin: 18px 0 0;
     color: var(--muted);
     font-size: clamp(12px, 3.3vw, 14px);
     line-height: 1.5;
   }
-  .hero-info span:first-child { flex: none; }
-  .former-name { display: block; margin-top: 6px; font-size: 12px; line-height: 18px; color: var(--muted); }
-  .hero-info span + span {
-    padding-left: 1em;
-    margin-left: 1em;
-    border-left: 1px solid var(--rule-strong);
-    word-spacing: .15em;
-    text-wrap: balance;
+  .hero-platforms {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: top;
   }
+  .mobile-platforms { white-space: nowrap; }
+  /* 分隔符画在空格上，换行时随行尾空格一起折叠 */
+  .hero-info > span:first-child::after {
+    content: " ";
+    word-spacing: 1.75em;
+    background: linear-gradient(var(--rule-strong) 0 0) center / 1px 1.5em no-repeat;
+  }
+  .hero-platforms span:not(:last-child)::after {
+    content: " ";
+    word-spacing: .86em;
+    background: radial-gradient(circle closest-side, currentColor 90%, transparent) center / .16em .16em no-repeat;
+  }
+  .former-name { display: block; margin-top: 6px; font-size: 12px; line-height: 18px; color: var(--muted); }
   .welcome {
     display: grid;
     place-items: center;
@@ -457,13 +462,10 @@ try {
     .cta-row { margin-top: 22px; gap: 10px; }
     .hero .btn { min-width: 7.5em; font-size: 14px; padding: 0 16px; height: 44px; }
     .hero-info { margin-top: 15px; }
-    .hero-info span + span { padding-left: .75em; margin-left: .75em; word-spacing: normal; }
+    .hero-info > span:first-child::after { word-spacing: 1.25em; }
+    .hero-platforms span:not(:last-child)::after { word-spacing: .56em; }
     .hero h1 { font-size: clamp(35px, 11.4vw, 58px); }
     .hero .lead { margin-inline: auto; max-width: 20em; }
-  }
-  @media (max-width: 339px) {
-    .hero-info { flex-direction: column; gap: 5px; }
-    .hero-info span + span { padding: 0; margin: 0; border: 0; }
   }
 
   .btn {
@@ -2012,7 +2014,10 @@ try {
       </div>
       <p class="hero-info">
         <span>免费无广告</span>
-        <span>Windows · macOS · Linux · Android · iOS</span>
+        <span class="hero-platforms" lang="en">
+          <span>Windows</span> <span>macOS</span> <span>Linux</span>
+          <span class="mobile-platforms"><span>Android</span> <span>iOS</span></span>
+        </span>
       </p>
       <small class="former-name">原名「泠音乐 · Ling Music」</small>
     </div>
