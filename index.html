@@ -13,7 +13,7 @@ try {
 }
 </script>
 <title>枢音 Crux Player — 跨平台音乐播放器</title>
-<meta name="description" content="枢音 Crux Player 是免费无广告的本地音乐播放器，支持 Windows、macOS、Linux、Android 和 iOS，可管理本地曲库、编辑歌曲标签、自定义播放界面与歌词舞台">
+<meta name="description" content="枢音 Crux Player 是免费无广告的本地音乐播放器，可自定义曲库布局、播放界面和歌词舞台，支持 Windows、macOS、Linux、Android 和 iOS">
 <meta name="keywords" content="枢音,Crux Player,本地音乐播放器,无损音乐播放器,FLAC播放器,Windows音乐播放器,Linux音乐播放器,Android音乐播放器,macOS音乐播放器,iOS音乐播放器,逐字歌词,日文注音,Avalonia,免费音乐播放器">
 <meta name="author" content="WanFengnie">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -30,21 +30,21 @@ try {
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="枢音 Crux Player">
 <meta property="og:title" content="枢音 Crux Player — 跨平台音乐播放器">
-<meta property="og:description" content="枢音 Crux Player 是免费无广告的本地音乐播放器，支持 Windows、macOS、Linux、Android 和 iOS，可管理本地曲库、编辑歌曲标签、自定义播放界面与歌词舞台">
-<meta property="og:image" content="https://cruxplayer.cruxs.net/app-dark.png">
+<meta property="og:description" content="枢音 Crux Player 是免费无广告的本地音乐播放器，可自定义曲库布局、播放界面和歌词舞台，支持 Windows、macOS、Linux、Android 和 iOS">
+<meta property="og:image" content="https://cruxplayer.cruxs.net/img/v30-share.png">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="2048">
-<meta property="og:image:height" content="2048">
-<meta property="og:image:alt" content="枢音 Crux Player 图标">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="枢音 Crux Player 的桌面曲库、平板播放页与手机歌单">
 <meta property="og:url" content="https://cruxplayer.cruxs.net/">
 <meta property="og:locale" content="zh_CN">
 
 <!-- Twitter -->
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="枢音 Crux Player — 跨平台音乐播放器">
-<meta name="twitter:description" content="枢音 Crux Player 是免费无广告的本地音乐播放器，支持 Windows、macOS、Linux、Android 和 iOS，可管理本地曲库、编辑歌曲标签、自定义播放界面与歌词舞台">
-<meta name="twitter:image" content="https://cruxplayer.cruxs.net/app-dark.png">
-<meta name="twitter:image:alt" content="枢音 Crux Player 图标">
+<meta name="twitter:description" content="枢音 Crux Player 是免费无广告的本地音乐播放器，可自定义曲库布局、播放界面和歌词舞台，支持 Windows、macOS、Linux、Android 和 iOS">
+<meta name="twitter:image" content="https://cruxplayer.cruxs.net/img/v30-share.png">
+<meta name="twitter:image:alt" content="枢音 Crux Player 的桌面曲库、平板播放页与手机歌单">
 
 <script type="application/ld+json">
 {
@@ -77,15 +77,17 @@ try {
         "priceCurrency": "CNY",
         "availability": "https://schema.org/InStock"
       },
-      "description": "枢音 Crux Player 是免费无广告的本地音乐播放器，支持 Windows、macOS、Linux、Android 和 iOS，可管理本地曲库、编辑歌曲标签、自定义播放界面与歌词舞台",
+      "description": "枢音 Crux Player 是免费无广告的本地音乐播放器，可自定义曲库布局、播放界面和歌词舞台，支持 Windows、macOS、Linux、Android 和 iOS",
       "featureList": [
+        "多种曲库视图与自定义播放页布局",
+        "歌词舞台、逐字高亮、译文对照与日语注音",
+        "桌面与平板分栏、手机滑动切换与折叠屏悬停模式",
         "本地曲库与歌曲标签管理",
-        "无损播放、均衡器与无缝播放",
-        "逐字歌词、译文对照与日语注音",
-        "自定义歌词效果与动态背景",
-        "聚合歌单与音源扩展"
+        "聚合歌单与音源扩展",
+        "无损播放、均衡器与无缝播放"
       ],
-      "image": "https://cruxplayer.cruxs.net/app-dark.png",
+      "image": "https://cruxplayer.cruxs.net/img/v30-share.png",
+      "screenshot": "https://cruxplayer.cruxs.net/img/v30-home-curved.webp",
       "url": "https://cruxplayer.cruxs.net/",
       "downloadUrl": "https://github.com/WanFengnie/CruxPlayer/releases",
       "installUrl": "https://github.com/WanFengnie/CruxPlayer/releases",
@@ -639,6 +641,21 @@ try {
     flex-wrap: wrap;
     gap: 12px;
   }
+  .demo-heading { display: flex; align-items: center; gap: 16px; }
+  .demo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 36px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: 500 13px/1.4 var(--font);
+    cursor: pointer;
+  }
+  .demo-link svg { width: 17px; height: 17px; }
+  .demo-link:hover, .demo-link:focus-visible { color: var(--ink); }
   .preview-chapter [hidden] { display: none; }
 
   /* 两张图按原始宽高比分配空间，切换时保留较高一组的画布高度 */
@@ -1401,10 +1418,71 @@ try {
 
   .lightbox-close:hover { background: rgba(255, 255, 255, 0.24); }
 
+  /* 演示沿用截图预览，播放控件独立于画面，避免遮住枢音的底栏 */
+  .lightbox:not(.is-demo) .demo-only, #lightbox.is-demo .player-frame { display: none; }
+  .lightbox.is-demo {
+    padding: calc(62px + env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
+  }
+  .lightbox.is-demo .lightbox-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    justify-items: center;
+    width: 100%;
+    max-height: 100%;
+    gap: 10px;
+  }
+  .lightbox.is-demo .lightbox-bar { grid-row: 2; }
+  #demoVideo {
+    max-width: 100%;
+    max-height: 100%;
+    min-width: 0;
+    min-height: 0;
+    border-radius: 14px;
+    background: #0a0a0c;
+    box-shadow: 0 16px 52px rgba(0, 0, 0, .36);
+    cursor: pointer;
+  }
+  #demoVideo:not([src]) { display: none; }
+  #demoSeek {
+    appearance: none;
+    width: clamp(168px, 26vw, 280px);
+    height: 32px;
+    margin: 0;
+    background: linear-gradient(to right, #f5f5f7 var(--played, 0%), #ffffff47 0) center / 100% 3px no-repeat;
+    cursor: pointer;
+  }
+  #demoSeek::-webkit-slider-thumb {
+    appearance: none;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #f5f5f7;
+  }
+  #demoSeek::-moz-range-thumb { width: 11px; height: 11px; border: none; background: #f5f5f7; }
+  .demo-notice {
+    margin: 0;
+    color: #c8c8cb;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+  .demo-notice span { display: inline-block; }
+
   @media (max-width: 560px) {
     .lightbox { padding: 12px; }
     .lightbox-img { max-height: min(78vh, calc(100dvh - 164px)); }
     #lightboxCaption { order: -1; width: 100%; text-align: center; }
+  }
+  @media (orientation: landscape) {
+    .lightbox.is-demo { padding: 24px max(64px, env(safe-area-inset-right)) 24px max(64px, env(safe-area-inset-left)); }
+  }
+  @media (max-height: 480px) and (orientation: landscape) {
+    .lightbox.is-demo { padding-block: 8px max(8px, env(safe-area-inset-bottom)); }
+    .lightbox.is-demo .lightbox-inner { gap: 6px; }
+    .lightbox.is-demo #lightboxCaption { order: 0; width: auto; }
+    #demoSeek { width: min(25vw, 180px); }
   }
 
   /* Responsive */
@@ -1614,7 +1692,12 @@ try {
 
     <div class="preview-chapter" id="preview-desktop">
       <div class="chapter-head">
-        <h3>桌面端</h3>
+        <div class="demo-heading">
+          <h3>桌面端</h3>
+          <button class="demo-link" type="button" hidden data-device="桌面端" data-demo="img/v30-desktop-open.mp4" aria-haspopup="dialog" aria-label="播放桌面端演示，从曲库到播放页，切换封面样式，6 秒">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10 7.8 6.4 4.2-6.4 4.2z" fill="currentColor"/></svg>从曲库到播放页
+          </button>
+        </div>
         <div class="tab-strip device-tabs" role="tablist" aria-label="桌面端预览">
           <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="panel-compare" id="tab-compare">外观对比</button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-np" id="tab-np">播放页</button>
@@ -1694,7 +1777,12 @@ try {
     </div>
 
     <div class="preview-chapter" id="preview-phone">
-      <h3>手机端</h3>
+      <div class="demo-heading">
+        <h3>手机端</h3>
+        <button class="demo-link" type="button" hidden data-device="手机端" data-demo="img/v30-phone-pull.mp4" aria-haspopup="dialog" aria-label="播放手机端演示，上下拖动播放页，4 秒">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10 7.8 6.4 4.2-6.4 4.2z" fill="currentColor"/></svg>上下拖动播放页
+        </button>
+      </div>
       <div class="phone-gallery">
         <article class="deck-card">
           <button type="button" class="deck-shot is-phone" aria-label="放大查看曲库与首页">
@@ -1746,7 +1834,12 @@ try {
 
     <div class="preview-chapter deck-card" id="preview-tablet">
       <div class="chapter-head">
-        <h3>平板与折叠屏</h3>
+        <div class="demo-heading">
+          <h3>平板与折叠屏</h3>
+          <button class="demo-link" type="button" hidden data-device="平板" data-demo="img/v30-tablet-collapse.mp4" aria-haspopup="dialog" aria-label="播放平板演示，收起播放页，回到曲库，4 秒">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10 7.8 6.4 4.2-6.4 4.2z" fill="currentColor"/></svg>收起播放页
+          </button>
+        </div>
         <div class="tab-strip device-tabs" data-deck="tablet-fold" role="tablist" aria-label="平板与折叠屏形态切换">
           <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-tablet-split.webp">分栏播放</button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-tablet-playlist.webp">歌单列表</button>
@@ -1819,20 +1912,20 @@ try {
         <p>自由搭配歌词效果与动态背景，支持逐字高亮、译文对照、日语注音与对唱分列</p>
       </article>
       <article>
-        <h3>曲库管理</h3>
-        <p>统一浏览多个文件夹中的音乐，批量编辑歌曲标签，联网补全封面和歌词</p>
+        <h3>跨平台适配</h3>
+        <p>桌面和平板可并排显示封面与歌词，手机可左右滑动切换，折叠屏支持悬停模式</p>
       </article>
       <article>
-        <h3>播放与输出</h3>
-        <p>支持无损播放、均衡器、变速和无缝播放，Windows 可选共享或独占输出</p>
+        <h3>曲库管理</h3>
+        <p>统一浏览多个文件夹中的音乐，批量编辑歌曲标签，联网补全封面和歌词</p>
       </article>
       <article>
         <h3>歌单与扩展</h3>
         <p>聚合歌单可同时收录本地与在线音乐，支持 HTTP 音源和 JS 插件（测试功能）</p>
       </article>
       <article>
-        <h3>多端适配</h3>
-        <p>针对桌面、平板、折叠屏和手机调整布局，支持备份与恢复设置、歌单及播放记录</p>
+        <h3>播放与输出</h3>
+        <p>支持无损播放、均衡器、变速和无缝播放，Windows 可选共享或独占输出</p>
       </article>
     </div>
   </section>
@@ -1984,7 +2077,8 @@ try {
       <div class="card dl-group">
         <h3>隐私与数据</h3>
         <p class="dl-platform-note">
-          设置、歌单和播放记录保存在本机，检查更新、联网补全和使用在线音源时会访问相应服务<br>
+          设置、本地歌单和最近播放记录保存在本机，支持备份与恢复<br>
+          检查更新、联网补全和使用在线音源时会访问相应服务<br>
           v3.0.1-rc.1 的设置备份可能包含自定义音源令牌和插件参数，请勿公开分享
         </p>
       </div>
@@ -2052,11 +2146,18 @@ try {
   <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭预览">&times;</button>
   <div class="lightbox-inner">
     <div class="player-frame"><img class="lightbox-img" id="lightboxImg" src="" alt=""></div>
+    <video class="demo-only" id="demoVideo" aria-labelledby="lightboxCaption" playsinline muted preload="none"></video>
     <div class="lightbox-bar">
       <button class="lightbox-btn" id="lightboxPrev" type="button">上一张</button>
       <span id="lightboxCaption" aria-live="polite"></span>
       <button class="lightbox-btn" id="lightboxNext" type="button">下一张</button>
+      <button class="lightbox-btn demo-only" id="demoToggle" type="button">播放</button>
+      <input class="demo-only" id="demoSeek" type="range" aria-label="演示进度" min="0" step="0.01" value="0" disabled>
     </div>
+    <p class="demo-only demo-notice">
+      <span>片中出现的歌曲、歌词与封面仅作功能演示，</span><span>版权归原作者及版权方所有</span><br>
+      所选歌曲无特定含义，如有不妥，请联系更换
+    </p>
   </div>
 </div>
 
@@ -2380,14 +2481,20 @@ try {
   var lightboxPrev = document.getElementById('lightboxPrev');
   var lightboxNext = document.getElementById('lightboxNext');
   var lightboxClose = document.getElementById('lightboxClose');
+  var demoVideo = document.getElementById('demoVideo');
+  var demoToggle = document.getElementById('demoToggle');
+  var demoSeek = document.getElementById('demoSeek');
+  var demoRequest, demoFrame;
   var lbItems = [];
   var lbIndex = 0;
 
   function renderLightbox() {
     if (!lbItems.length || !lightboxImg) return;
     var item = lbItems[lbIndex];
-    lightboxImg.src = item.src;
-    lightboxImg.alt = item.label || '';
+    if (!item.video) {
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.label || '';
+    }
     if (lightboxCaption) {
       lightboxCaption.textContent = (item.label || '') + (lbItems.length > 1 ? ' (' + (lbIndex + 1) + '/' + lbItems.length + ')' : '');
     }
@@ -2396,25 +2503,124 @@ try {
     if (lightboxNext) lightboxNext.style.display = showNav ? '' : 'none';
   }
 
-  function openLightbox(items, startIndex) {
+  function openLightbox(items, startIndex, opener) {
     if (!lightbox || !items || !items.length) return;
     lbItems = items;
     lbIndex = Math.max(0, Math.min(items.length - 1, startIndex || 0));
+    var video = lbItems[lbIndex].video;
+    lightbox.classList.toggle('is-demo', !!video);
+    lightbox.setAttribute('aria-label', video ? '交互演示' : '截图放大预览');
     renderLightbox();
-    lightbox.opener = document.activeElement;
+    lightbox.opener = opener || document.activeElement;
     document.querySelectorAll('body > nav, main, footer').forEach(function (el) { el.inert = true; });
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
-    lightboxClose.focus({ preventScroll: true });
+    if (video) loadDemo();
+    (video ? demoToggle : lightboxClose).focus({ preventScroll: true });
   }
 
   function closeLightbox() {
     if (!lightbox) return;
     lightbox.classList.remove('open');
+    if (lightbox.classList.contains('is-demo')) {
+      releaseDemo();
+      lightbox.classList.remove('is-demo');
+    }
     document.body.style.overflow = '';
     document.querySelectorAll('body > nav, main, footer').forEach(function (el) { el.inert = false; });
     if (lightbox.opener) lightbox.opener.focus({ preventScroll: true });
   }
+
+  document.querySelectorAll('.demo-link').forEach(function (button) {
+    if (!demoVideo.canPlayType('video/mp4; codecs="avc1.64002A"')) return;
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      var label = button.dataset.device + ' · ' + button.textContent.trim();
+      openLightbox([{ video: button.dataset.demo, label: label }], 0, button);
+    });
+  });
+
+  function releaseDemo() {
+    if (demoRequest) demoRequest.abort();
+    demoRequest = null;
+    cancelAnimationFrame(demoFrame);
+    var src = demoVideo.getAttribute('src');
+    if (src) {
+      demoVideo.pause();
+      demoVideo.removeAttribute('src');
+      demoVideo.load();
+      if (src.startsWith('blob:')) URL.revokeObjectURL(src);
+    }
+    demoSeek.disabled = true;
+    demoSeek.value = 0;
+    demoSeek.style.removeProperty('--played');
+  }
+  function showDemoError() {
+    releaseDemo();
+    lightboxCaption.textContent = '演示暂时无法播放';
+    demoToggle.textContent = '重试';
+  }
+  async function loadDemo() {
+    var src = lbItems[lbIndex].video;
+    var request = demoRequest = new AbortController();
+    renderLightbox();
+    demoToggle.textContent = '载入中';
+    try {
+      // 短片按需读取，支持未实现 Range 请求的静态服务器上拖动进度
+      if (location.protocol !== 'file:') {
+        var response = await fetch(src, { signal: request.signal });
+        if (!response.ok) throw new Error(response.status);
+        var blob = await response.blob();
+        if (request.signal.aborted) return;
+        src = URL.createObjectURL(blob);
+      }
+      demoRequest = null;
+      demoVideo.src = src;
+      demoToggle.textContent = '播放';
+      if (!document.hidden) toggleDemo();
+    } catch (error) {
+      if (!request.signal.aborted) showDemoError();
+    }
+  }
+  function toggleDemo() {
+    if (demoRequest) return;
+    if (!demoVideo.hasAttribute('src')) return loadDemo();
+    if (!demoVideo.paused) return demoVideo.pause();
+    // 浏览器若拦截播放，保留用户可以再次点击的播放按钮
+    demoVideo.play().catch(function () { if (demoVideo.paused) updateDemo(); });
+  }
+  function syncDemo() {
+    demoSeek.value = demoVideo.currentTime;
+    demoSeek.style.setProperty('--played', demoSeek.value / demoSeek.max * 100 + '%');
+    if (!demoVideo.paused && !demoVideo.ended) demoFrame = requestAnimationFrame(syncDemo);
+  }
+  function updateDemo() {
+    if (!demoVideo.hasAttribute('src')) return;
+    demoToggle.textContent = demoVideo.ended ? '重播' : demoVideo.paused ? '播放' : '暂停';
+    cancelAnimationFrame(demoFrame);
+    if (!demoSeek.disabled) syncDemo();
+  }
+  demoVideo.addEventListener('click', toggleDemo);
+  demoToggle.addEventListener('click', toggleDemo);
+  ['play', 'pause', 'ended', 'seeked'].forEach(function (event) {
+    demoVideo.addEventListener(event, updateDemo);
+  });
+  demoVideo.addEventListener('loadedmetadata', function () {
+    if (!demoVideo.hasAttribute('src')) return;
+    demoSeek.max = demoVideo.duration;
+    demoSeek.disabled = false;
+    updateDemo();
+  });
+  demoSeek.addEventListener('input', function () {
+    demoVideo.currentTime = Number(demoSeek.value);
+    updateDemo();
+  });
+  demoVideo.addEventListener('error', function () {
+    if (demoVideo.error && demoVideo.hasAttribute('src')) showDemoError();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && !demoVideo.paused) demoVideo.pause();
+  });
 
   document.querySelectorAll('.screen-set, .playback-pair').forEach(function (group) {
     var shots = Array.from(group.querySelectorAll('button'));
@@ -2472,7 +2678,7 @@ try {
   if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
   if (lightbox) {
     lightbox.addEventListener('click', function (e) {
-      if (e.target === lightbox) closeLightbox();
+      if (e.target === lightbox || e.target.matches('.is-demo .lightbox-inner')) closeLightbox();
     });
   }
   document.addEventListener('keydown', function (e) {
