@@ -372,7 +372,7 @@ try {
     position: relative;
     isolation: isolate;
     text-align: center;
-    padding-bottom: clamp(72px, 12svh, 140px);
+    padding-bottom: calc(clamp(72px, 12svh, 140px) - 24px);
   }
   .hero h1 { display: flex; justify-content: center; align-items: center; margin: 0 0 18px; font-size: clamp(44px, 4.8vw, 66px); line-height: 1.15; letter-spacing: -.04em; }
   .hero h1 span { margin-left: .32em; font-size: .84em; font-weight: 600; letter-spacing: -.035em; }
@@ -390,6 +390,7 @@ try {
     line-height: 1.5;
   }
   .hero-info span:first-child { flex: none; }
+  .former-name { display: block; margin-top: 6px; font-size: 12px; line-height: 18px; color: var(--muted); }
   .hero-info span + span {
     padding-left: 1em;
     margin-left: 1em;
@@ -1759,6 +1760,7 @@ try {
         <span>免费无广告</span>
         <span>Windows · macOS · Linux · Android · iOS</span>
       </p>
+      <small class="former-name">原名「泠音乐 · Ling Music」</small>
     </div>
   </header>
 
