@@ -1032,10 +1032,12 @@ try {
 
   /* 下载 */
   #download { padding-bottom: 0; }
-  #download .sec-head { align-items: center; }
+  #download .sec-head { align-items: center; row-gap: 4px; }
   .dl-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
   .dl-status { color: var(--muted); font: 13px/1.6 var(--mono); }
-  .dl-releases { font-size: 14px; font-weight: 500; }
+  .dl-source { color: var(--muted); font-size: 14px; }
+  .dl-releases { color: var(--ink); font-weight: 500; white-space: nowrap; }
+  .dl-releases span { margin-left: 2px; font-size: .8em; vertical-align: .14em; }
   .dl-releases:hover { text-decoration: underline; text-underline-offset: 3px; }
   .dl-more { display: none; }
 
@@ -1178,14 +1180,7 @@ try {
   .dl-preview { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
   .dl-btn:hover { opacity: 0.88; }
 
-  .dl-source {
-    color: var(--muted);
-    font-size: 13px;
-    margin: 18px 0 28px;
-    text-align: center;
-  }
-
-  .dl-notes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .dl-notes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 28px; }
   .dl-group {
     display: grid;
     grid-template-columns: 21% minmax(0, 1fr);
@@ -1566,9 +1561,7 @@ try {
 
   @media (max-width: 510px) {
     .dl-card { flex-basis: 100%; }
-    #download .sec-head { align-items: flex-start; }
-    .dl-title { flex-direction: column; }
-    .dl-releases { margin-top: 9px; font-size: 13px; }
+    .dl-source { flex-basis: 100%; font-size: 13px; }
     .foot-policies { display: grid; grid-template-columns: repeat(2, max-content); gap: 4px 20px; }
   }
 
@@ -1965,7 +1958,7 @@ try {
         <h2>下载</h2>
         <span class="dl-status" id="dlStatus">正在读取版本清单…</span>
       </div>
-      <a class="dl-releases" href="https://github.com/WanFengnie/CruxPlayer/releases" rel="noopener">GitHub Releases ↗</a>
+      <span class="dl-source">仅通过官网与 <a class="dl-releases" href="https://github.com/WanFengnie/CruxPlayer/releases" rel="noopener">GitHub Releases<span aria-hidden="true">↗</span></a> 发布</span>
     </div>
 
     <div class="dl-grid" id="download-list">
@@ -2043,8 +2036,6 @@ try {
         <a class="dl-btn" href="https://github.com/WanFengnie/CruxPlayer/releases/latest" rel="noopener">下载最新版</a>
       </article>
     </div>
-
-    <p class="dl-source">仅通过官网与 GitHub Releases 发布</p>
 
     <div class="dl-notes">
       <div class="card dl-group">
