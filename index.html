@@ -762,7 +762,7 @@ try {
     aspect-ratio: 2115 / 1323;
   }
   .is-tablet img { box-shadow: var(--shot-shadow); }
-  .is-tablet img[src$="tablet-hover.webp"] { width: 56.32%; }
+  .is-tablet img[src*="v30-tablet-hover.webp"] { width: 56.32%; }
 
   @media (hover: hover) and (pointer: fine) {
     .nav-links a:hover, .mobile-menu a:hover { opacity: 1; background: var(--pill-bg); }
@@ -1871,7 +1871,7 @@ try {
     text-align: center;
   }
   .player-frame { display: contents; }
-  .player-frame:has(> img[src$="v30-feat-mini.webp"]) {
+  .player-frame:has(> img[src*="v30-feat-mini.webp"]) {
     display: grid;
     place-items: center;
     width: 100%;
@@ -1882,12 +1882,12 @@ try {
       radial-gradient(ellipse at 94% 12%, #ffdcf0, transparent 61%),
       linear-gradient(140deg, #838ed1, #dfb2ed 48%, #f5c5e5 63%, #8886d1);
   }
-  .lightbox-inner .player-frame:has(> img[src$="v30-feat-mini.webp"]) {
+  .lightbox-inner .player-frame:has(> img[src*="v30-feat-mini.webp"]) {
     width: min(850px, 94vw, 120vh);
     border-radius: 14px;
     overflow: hidden;
   }
-  .player-frame:has(> img[src$="v30-feat-mini.webp"])::before {
+  .player-frame:has(> img[src*="v30-feat-mini.webp"])::before {
     content: "";
     grid-area: 1 / 1;
     width: min(74%, 516px);
@@ -1895,7 +1895,7 @@ try {
     border-radius: 5% / 20%;
     box-shadow: 0 18px 36px -7px #33204d66, 0 4px 10px -2px #35214433;
   }
-  .player-frame img[src$="v30-feat-mini.webp"] {
+  .player-frame img[src*="v30-feat-mini.webp"] {
     grid-area: 1 / 1;
     width: min(77%, 534px);
     height: auto;
@@ -2021,8 +2021,8 @@ try {
       <div class="desktop-panels">
         <div class="deck-card" role="tabpanel" id="panel-compare" aria-labelledby="tab-compare">
           <div class="compare-stage" id="compareStage">
-            <img id="compareAfter" class="compare-after" src="img/v30-main-island-dark.webp" alt="浮岛 · 深色" width="2113" height="1389" loading="lazy">
-            <img id="compareBefore" class="compare-before" src="img/v30-main-island-light.webp" alt="浮岛 · 浅色" loading="lazy">
+            <img id="compareAfter" class="compare-after" src="img/v30-main-island-dark.webp?v=8088e68f" alt="浮岛 · 深色" width="2113" height="1389" loading="lazy">
+            <img id="compareBefore" class="compare-before" src="img/v30-main-island-light.webp?v=8088e68f" alt="浮岛 · 浅色" loading="lazy">
             <span class="compare-badge left" id="compareLeftLabel">浮岛 · 浅色</span>
             <span class="compare-badge right" id="compareRightLabel">浮岛 · 深色</span>
             <div class="compare-divider" id="compareDivider" role="slider" tabindex="0" aria-label="左侧画面占比" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
@@ -2041,16 +2041,16 @@ try {
         </div>
         <div class="deck-card" role="tabpanel" id="panel-np" aria-labelledby="tab-np" hidden>
           <button type="button" class="deck-shot" aria-label="放大查看播放页">
-            <img id="deck-np" src="img/v30-np-rounded.webp" alt="播放页外观切换" loading="lazy">
+            <img id="deck-np" src="img/v30-np-rounded.webp?v=8088e68f" alt="播放页外观切换" loading="lazy">
           </button>
           <div class="tab-strip" data-deck="np" role="tablist" aria-label="播放页外观切换">
-            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-np-rounded.webp">圆角</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-np-vinyl.webp">黑胶</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-np-pixel.webp">像素</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-np-sand.webp">流沙</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-np-solid.webp">纯色</button>
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-np-rounded.webp?v=8088e68f">圆角</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-np-vinyl.webp?v=8088e68f">黑胶</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-np-pixel.webp?v=8088e68f">像素</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-np-sand.webp?v=8088e68f">流沙</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-np-solid.webp?v=8088e68f">纯色</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-np-immersive.webp">沉浸封面</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-np-lightvinyl.webp">光影唱片</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-np-lightvinyl.webp?v=8088e68f">光影唱片</button>
           </div>
         </div>
         <div class="deck-card" role="tabpanel" id="panel-library" aria-labelledby="tab-library" hidden>
@@ -2066,15 +2066,15 @@ try {
         </div>
         <div class="deck-card" role="tabpanel" id="panel-glass" aria-labelledby="tab-glass" hidden>
           <button type="button" class="deck-shot" aria-label="放大查看玻璃材质与参数调节">
-            <img id="deck-glass" src="img/v30-glass-liquid-default.webp" alt="玻璃材质与参数对比" loading="lazy">
+            <img id="deck-glass" src="img/v30-glass-liquid-default.webp?v=8088e68f" alt="玻璃材质与参数对比" loading="lazy">
           </button>
           <div class="tab-strip" data-deck="glass" role="tablist" aria-label="玻璃材质与参数切换">
-            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-glass-liquid-default.webp">液态玻璃·默认</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-glass-liquid-clear.webp">液态·高透</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-glass-liquid-frost.webp">液态·磨砂</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-glass-live-default.webp">毛玻璃·默认</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-glass-live-clear.webp">毛玻璃·高透</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-glass-live-frost.webp">毛玻璃·磨砂</button>
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-glass-liquid-default.webp?v=8088e68f">液态玻璃·默认</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-glass-liquid-clear.webp?v=8088e68f">液态·高透</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-glass-liquid-frost.webp?v=8088e68f">液态·磨砂</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-glass-live-default.webp?v=8088e68f">毛玻璃·默认</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-glass-live-clear.webp?v=8088e68f">毛玻璃·高透</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-glass-live-frost.webp?v=8088e68f">毛玻璃·磨砂</button>
           </div>
         </div>
         <div class="deck-card" role="tabpanel" id="panel-core" aria-labelledby="tab-core" hidden>
@@ -2083,9 +2083,9 @@ try {
           </button>
           <div class="tab-strip" data-deck="core" role="tablist" aria-label="核心功能与细节切换">
             <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-feat-lyrics.webp">逐字注音与翻译</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-feat-mini.webp">迷你播放器</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-feat-mini.webp?v=8088e68f">迷你播放器</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-feat-tag.webp">标签编辑</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-feat-audio.webp">均衡器与输出</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-feat-audio.webp?v=8088e68f">均衡器与输出</button>
           </div>
         </div>
       </div>
@@ -2122,35 +2122,35 @@ try {
         </article>
         <article class="deck-card">
           <button type="button" class="deck-shot is-phone" aria-label="放大查看播放页外观">
-            <img id="deck-mobile-np" src="img/v30-phone-np-pixel.webp" alt="手机端 · 像素封面" loading="lazy">
+            <img id="deck-mobile-np" src="img/v30-phone-np-pixel.webp?v=8088e68f" alt="手机端 · 像素封面" loading="lazy">
           </button>
           <h4>播放页外观</h4>
           <div class="tab-strip" data-deck="mobile-np" role="tablist" aria-label="移动端播放页外观切换">
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-np-rounded.webp">圆角</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-np-vinyl.webp">黑胶</button>
-            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-phone-np-pixel.webp">像素</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-np-rounded.webp?v=8088e68f">圆角</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-np-vinyl.webp?v=8088e68f">黑胶</button>
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-phone-np-pixel.webp?v=8088e68f">像素</button>
           </div>
         </article>
         <article class="deck-card">
           <button type="button" class="deck-shot is-phone" aria-label="放大查看歌词与背景">
-            <img id="deck-mobile-lyrics" src="img/v30-phone-lyrics-flow.webp" alt="手机端 · 流光背景" loading="lazy">
+            <img id="deck-mobile-lyrics" src="img/v30-phone-lyrics-flow.webp?v=8088e68f" alt="手机端 · 流光背景" loading="lazy">
           </button>
           <h4>歌词与背景</h4>
           <div class="tab-strip" data-deck="mobile-lyrics" role="tablist" aria-label="移动端歌词与背景切换">
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-lyrics-ruby.webp">注音</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-lyrics-karaoke.webp">逐字</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-lyrics-sand.webp">流沙</button>
-            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-phone-lyrics-flow.webp">流光</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-lyrics-karaoke.webp?v=8088e68f">逐字</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-lyrics-sand.webp?v=8088e68f">流沙</button>
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-phone-lyrics-flow.webp?v=8088e68f">流光</button>
           </div>
         </article>
         <article class="deck-card">
           <button type="button" class="deck-shot is-phone" aria-label="放大查看队列与菜单">
-            <img id="deck-mobile-extra" src="img/v30-phone-queue-hd.webp" alt="移动端队列与菜单预览" loading="lazy">
+            <img id="deck-mobile-extra" src="img/v30-phone-queue-hd.webp?v=8088e68f" alt="移动端队列与菜单预览" loading="lazy">
           </button>
           <h4>队列与菜单</h4>
           <div class="tab-strip" data-deck="mobile-extra" role="tablist" aria-label="移动端队列与菜单切换">
-            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-phone-queue-hd.webp">队列</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-menu.webp">菜单</button>
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-phone-queue-hd.webp?v=8088e68f">队列</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-phone-menu.webp?v=8088e68f">菜单</button>
           </div>
         </article>
       </div>
@@ -2167,8 +2167,8 @@ try {
         <div class="tab-strip device-tabs" data-deck="tablet-fold" role="tablist" aria-label="平板与折叠屏形态切换">
           <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-tablet-split.webp">分栏播放</button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-tablet-playlist.webp">歌单列表</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-tablet-lyrics.webp">歌词模式</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-tablet-hover.webp">悬停模式</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-tablet-lyrics.webp?v=8088e68f">歌词模式</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-tablet-hover.webp?v=8088e68f">悬停模式</button>
           <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-tablet-standard.webp">曲库首页</button>
         </div>
       </div>
@@ -2190,7 +2190,7 @@ try {
           <img src="img/v30-np-immersive.webp" width="2113" height="1389" loading="lazy" alt="桌面端 · 沉浸封面">
         </button>
         <button class="playback-phone" type="button" aria-label="放大查看手机端封面">
-          <img src="img/v30-phone-np-rounded.webp" width="1724" height="3731" loading="lazy" alt="手机端 · 封面">
+          <img src="img/v30-phone-np-rounded.webp?v=8088e68f" width="1724" height="3731" loading="lazy" alt="手机端 · 封面">
         </button>
       </div>
       <div class="playback-pair" role="tabpanel" id="playback-folding" aria-labelledby="tab-playback-folding">
@@ -2198,7 +2198,7 @@ try {
           <img src="img/v30-tablet-split.webp" width="2115" height="1323" loading="lazy" alt="平板 · 分栏播放页">
         </button>
         <button class="playback-fold" type="button" aria-label="放大查看折叠屏悬停播放页">
-          <img src="img/v30-tablet-hover.webp" width="2107" height="2340" loading="lazy" alt="折叠屏 · 悬停播放页">
+          <img src="img/v30-tablet-hover.webp?v=8088e68f" width="2107" height="2340" loading="lazy" alt="折叠屏 · 悬停播放页">
         </button>
       </div>
     </div>
@@ -2207,7 +2207,7 @@ try {
       <div class="chapter-head">
         <h3>歌词舞台</h3>
         <div class="tab-strip" data-deck="stage" role="tablist" aria-label="歌词效果与舞台背景">
-          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-stage-focus.webp">聚焦 · 显影</button>
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v30-stage-focus.webp?v=8088e68f">聚焦 · 显影</button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-neon-flow.webp">霓虹 · 流光</button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-wave-sand.webp">律动 · 流沙</button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v30-stage-pop-print.webp">弹跳 · 显影</button>
@@ -2216,7 +2216,7 @@ try {
         </div>
       </div>
       <button type="button" class="deck-shot" aria-label="放大查看歌词舞台">
-        <img id="deck-stage" src="img/v30-stage-focus.webp" width="2113" height="1389" alt="歌词舞台 · 聚焦 · 显影" loading="lazy">
+        <img id="deck-stage" src="img/v30-stage-focus.webp?v=8088e68f" width="2113" height="1389" alt="歌词舞台 · 聚焦 · 显影" loading="lazy">
       </button>
       <button class="demo-link" type="button" hidden data-device="歌词舞台" data-demo="img/v30-stage-effects.mp4"
               data-scenes="聚焦 · 显影,霓虹 · 流光,律动 · 流沙,弹跳 · 显影,打字机 · 纯色,星散 · 流沙,升腾 · 流光,流光 · 显影"
@@ -2733,21 +2733,21 @@ try {
   // Split Compare Slider
   var comparePresets = {
     theme: {
-      before: 'img/v30-main-island-light.webp',
-      after: 'img/v30-main-island-dark.webp',
+      before: 'img/v30-main-island-light.webp?v=8088e68f',
+      after: 'img/v30-main-island-dark.webp?v=8088e68f',
       left: '浮岛 · 浅色',
       right: '浮岛 · 深色'
     },
     style: {
-      before: 'img/v30-main-island-cover.webp',
-      after: 'img/v30-main-flat-cover.webp',
+      before: 'img/v30-main-island-cover.webp?v=8088e68f',
+      after: 'img/v30-main-flat-cover.webp?v=8088e68f',
       left: '浮岛 · 封面取色',
       right: '扁平 · 封面取色',
       ratio: 50
     },
     vinyl: {
       before: 'img/v30-compare-sand-vinyl.webp',
-      after: 'img/v30-np-lightvinyl.webp',
+      after: 'img/v30-np-lightvinyl.webp?v=8088e68f',
       left: '流沙 · 黑胶唱片',
       right: '流光 · 光影唱片',
       ratio: 26.4 // 分隔线对准唱片中心
@@ -3132,7 +3132,7 @@ try {
   function updateLightboxFit() {
     if (!lightbox.classList.contains('open')) return;
     var wide = portraitPhone.matches && !lightbox.classList.contains('is-demo') &&
-      lightboxImg.naturalWidth > lightboxImg.naturalHeight && !lightboxImg.src.endsWith('v30-feat-mini.webp');
+      lightboxImg.naturalWidth > lightboxImg.naturalHeight && !lightboxImg.src.includes('/v30-feat-mini.webp');
     lightboxFit.hidden = !wide;
     lightboxFit.textContent = showDetail ? '看全图' : '看细节';
     lightbox.classList.toggle('is-detail', wide && showDetail);
