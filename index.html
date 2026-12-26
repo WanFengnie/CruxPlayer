@@ -211,7 +211,7 @@ try {
     .hero-info { margin-inline: -10px; }
   }
 
-  /* Top Navigation (Floating Glass Pill) */
+  /* Top navigation */
   .topbar {
     position: fixed;
     top: calc(14px + env(safe-area-inset-top));
@@ -265,7 +265,7 @@ try {
       border-radius: inherit;
       pointer-events: none;
     }
-    .topbar-inner > .ps-glass__tint {
+    .topbar-inner.ps-glass > .ps-glass__tint {
       background: var(--nav-tint);
     }
     .topbar-inner > .ps-glass__rim { display: none; }
@@ -1760,11 +1760,74 @@ try {
   }
 
   @media (max-width: 720px) {
-    .topbar-inner { display: flex; justify-content: space-between; padding-right: 4px; }
+    :root { --nav-h: 56px; }
+    .topbar {
+      position: absolute;
+      top: 0;
+      padding-block: calc(6px + env(safe-area-inset-top)) 6px;
+      padding-inline: max(22px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right));
+    }
+    .topbar-inner, [data-theme="dark"] .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      height: 44px;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    /* Keep the entrance mask and the softer dots behind the controls independent. */
+    .welcome::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100vw;
+      height: calc(110px + env(safe-area-inset-top));
+      background: linear-gradient(var(--bg) calc(32px + env(safe-area-inset-top)), transparent);
+      opacity: .74;
+    }
+    /* Park the fixed bar above the viewport without animating the initial handoff. */
+    .topbar.is-docked {
+      position: fixed;
+      top: calc(-1 * var(--nav-h) - env(safe-area-inset-top));
+    }
+    .topbar.is-docked.is-shown { transform: translateY(100%); }
+    .topbar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0;
+      background: var(--nav-bg);
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+      backdrop-filter: blur(14px) saturate(120%);
+    }
+    .topbar.is-docked::before { opacity: 1; pointer-events: auto; }
+    @media (prefers-reduced-motion: no-preference) {
+      .topbar::before { transition: opacity .18s ease; }
+      .topbar.is-docked:not(:has(.mobile-menu.open)) { transition: transform .22s var(--ease); }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .topbar.is-docked::before { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    }
     .nav-actions { gap: 0; }
     .brand { min-height: 44px; }
-    .icon-btn { width: 44px; height: 44px; }
-    .mobile-menu { max-height: calc(100dvh - 88px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y: auto; }
+    .icon-btn { width: 44px; height: 44px; color: var(--ink); }
+    .mobile-menu {
+      position: absolute;
+      top: 100%;
+      left: max(16px, env(safe-area-inset-left));
+      right: max(16px, env(safe-area-inset-right));
+      max-height: calc(100dvh - 88px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
     .mobile-menu a { min-height: 44px; }
     .nav-links { display: none; }
     .menu-toggle { display: inline-flex; }
@@ -2686,6 +2749,9 @@ try {
   var themeIcon = document.getElementById('themeIcon');
   var menuBtn = document.getElementById('menuBtn');
   var mobileMenu = document.getElementById('mobileMenu');
+  var narrow = matchMedia('(max-width: 720px)');
+  var topbar = document.querySelector('.topbar');
+  var scrollPivot = 0;
 
   function renderThemeIcon() {
     var isDark = root.dataset.theme === 'dark';
@@ -2707,6 +2773,7 @@ try {
     mobileMenu.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? '收起菜单' : '展开菜单');
+    if (open) updateTopbar();
   }
   menuBtn.addEventListener('click', function () {
     setMenuOpen(!mobileMenu.classList.contains('open'));
@@ -2726,9 +2793,47 @@ try {
       menuBtn.focus({ preventScroll: true });
     }
   });
-  matchMedia('(max-width: 720px)').addEventListener('change', function () {
-    setMenuOpen(false);
+  function mobileScrollY() {
+    // Safari can report positions beyond both ends during elastic scrolling.
+    return Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight));
+  }
+  function updateTopbar() {
+    if (topbar.inert) return;
+    var y = mobileScrollY();
+    var pastBar = y >= topbar.offsetHeight;
+    var menuOpen = mobileMenu.classList.contains('open');
+    var shown = topbar.classList.contains('is-shown');
+    if (y === 0) shown = false;
+    else if (menuOpen) shown = true;
+    else if (pastBar) {
+      // Measure from the last reversal so small finger movements don't toggle the bar.
+      if (shown && y - scrollPivot >= 14) shown = false;
+      else if (!shown && scrollPivot - y >= 24) shown = true;
+    }
+    if (menuOpen || !pastBar) scrollPivot = y;
+    else scrollPivot = shown ? Math.min(scrollPivot, y) : Math.max(scrollPivot, y);
+    topbar.classList.toggle('is-docked', pastBar || shown);
+    topbar.classList.toggle('is-shown', shown);
+  }
+  topbar.addEventListener('focusin', function (event) {
+    if (narrow.matches && topbar.classList.contains('is-docked') && event.target.matches(':focus-visible')) {
+      scrollPivot = mobileScrollY();
+      topbar.classList.add('is-shown');
+    }
   });
+  function syncTopbar() {
+    setMenuOpen(false);
+    topbar.classList.remove('is-docked', 'is-shown');
+    if (narrow.matches) {
+      scrollPivot = mobileScrollY();
+      updateTopbar();
+      window.addEventListener('scroll', updateTopbar, { passive: true });
+    } else {
+      window.removeEventListener('scroll', updateTopbar);
+    }
+  }
+  narrow.addEventListener('change', syncTopbar);
+  syncTopbar();
 
   // Split Compare Slider
   var comparePresets = {
@@ -2986,7 +3091,6 @@ try {
   });
 
   // 窄屏复用原有内容，宽屏恢复全部章节，带锚点进入时打开对应页
-  var narrow = matchMedia('(max-width: 720px)');
   function setupCompactTabs(groups, className, label) {
     var tabs = document.createElement('div');
     tabs.className = className;
@@ -3647,13 +3751,25 @@ try {
 </script>
 <script type="module">
   import { mountGlass } from './vendor/liquidglass.js';
-  if (CSS.supports('backdrop-filter', 'url(#glass)') && !matchMedia('(prefers-reduced-transparency: reduce)').matches) {
+  if (CSS.supports('backdrop-filter', 'url(#glass)')) {
     const bar = document.querySelector('.topbar-inner');
-    mountGlass(bar, {
-      mode: 'frost', radius: bar.offsetHeight / 2, profile: 'circle',
-      depth: 4, dome: 0, strength: 6, blur: 3.4,
-      edge: 0, glow: 0, chroma: 0, spec: 0
-    });
+    const plain = matchMedia('(max-width: 720px), (prefers-reduced-transparency: reduce)');
+    let glass;
+    function syncGlass() {
+      if (plain.matches) {
+        glass?.dispose();
+        glass = null;
+        bar.classList.remove('ps-glass');
+      } else {
+        glass = mountGlass(bar, {
+          mode: 'frost', radius: bar.offsetHeight / 2, profile: 'circle',
+          depth: 4, dome: 0, strength: 6, blur: 3.4,
+          edge: 0, glow: 0, chroma: 0, spec: 0
+        });
+      }
+    }
+    plain.addEventListener('change', syncGlass);
+    syncGlass();
   }
 </script>
 </body>
