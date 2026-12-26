@@ -540,16 +540,18 @@ try {
   }
 
   [data-theme="dark"] #preview { --spill: .24; }
-  .screen-set, .playback-pair {
+  .screen-set {
     --shadow-tone: 13 40 64;
     --cover-tone: 21 110 182;
+  }
+  .playback-pair {
+    --shadow-tone: 55 33 56;
+    --cover-tone: 153 65 130;
+  }
+  .screen-set, .playback-pair {
     --shot-lift: 4px;
     position: relative;
     isolation: isolate;
-  }
-  .playback-pair.playback-lyrics {
-    --shadow-tone: 55 33 56;
-    --cover-tone: 153 65 130;
   }
   .screen-set::before, .playback-pair::before {
     content: "";
@@ -1478,6 +1480,8 @@ try {
 
   .showcase-note {
     margin: clamp(36px, 5vw, 64px) auto 0;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
     text-wrap: balance;
     font-size: 13px;
     line-height: 1.8;
@@ -1623,15 +1627,15 @@ try {
           <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="playback-folding" id="tab-playback-folding">平板与折叠屏</button>
         </div>
       </div>
-      <div class="playback-pair playback-lyrics" role="tabpanel" id="playback-lyrics" aria-labelledby="tab-playback-lyrics">
+      <div class="playback-pair" role="tabpanel" id="playback-lyrics" aria-labelledby="tab-playback-lyrics">
         <button class="playback-phone" type="button" aria-label="放大查看手机端封面">
           <img src="img/v30-phone-np-rounded.webp" width="1724" height="3731" loading="lazy" alt="手机端 · 封面">
         </button>
         <button class="playback-wide" type="button" aria-label="放大查看桌面端沉浸封面">
           <img src="img/v30-np-immersive.webp" width="2113" height="1389" loading="lazy" alt="桌面端 · 沉浸封面">
         </button>
-        <button class="playback-phone" type="button" aria-label="放大查看手机端歌词">
-          <img src="img/v30-phone-lyrics-ruby.webp" width="1724" height="3731" loading="lazy" alt="手机端 · 歌词">
+        <button class="playback-phone" type="button" aria-label="放大查看手机端流光背景歌词">
+          <img src="img/v30-phone-lyrics-flow.webp" width="1724" height="3731" loading="lazy" alt="手机端 · 歌词与流光背景">
         </button>
       </div>
       <div class="playback-pair" role="tabpanel" id="playback-folding" aria-labelledby="tab-playback-folding" hidden>
