@@ -448,6 +448,7 @@ try {
     height: 100%;
   }
   @media (max-width: 760px) {
+    .hero { padding-bottom: clamp(36px, 6svh, 56px); }
     .welcome { height: clamp(270px, 43svh, 375px); }
     .welcome svg { width: 106px; }
     .cta-row { margin-top: 22px; gap: 10px; }
@@ -739,6 +740,7 @@ try {
   .chapter-head .tab-btn.active { background: var(--accent); color: var(--accent-ink); }
   .desktop-panels .tab-strip { margin-top: var(--shot-gap); }
 
+  .phone-pager { display: none; }
   .phone-gallery {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -792,11 +794,14 @@ try {
   }
 
   @media (max-width: 720px) {
-    .preview-chapter { --shot-gap: 12px; margin-top: 88px; }
+    #preview { --section-pad: 32px; }
+    .preview-chapter { --shot-gap: 12px; margin-top: var(--anchor-top); }
+    .demo-heading { gap: 12px; }
+    .demo-link, #preview-stage .demo-link:not([hidden]), .preview-links a { min-height: 44px; }
     .phone-gallery { margin-top: var(--shot-gap); }
     .phone-gallery .tab-btn { padding: 8px 2px; width: min(25%, 46px); }
     .phone-gallery h4 { margin: 10px 0 2px; font-size: 14px; }
-    .tab-btn { font-size: 12px; padding: 9px 7px; }
+    .tab-btn { font-size: 12px; padding: 9px 7px; min-height: 42px; }
     .chapter-head .tab-strip { gap: 0; }
     .chapter-head .device-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; }
     .device-tabs .tab-btn { padding-inline: 0; }
@@ -818,15 +823,51 @@ try {
   }
 
   @media (max-width: 560px) {
-    /* 窄屏把平板移至桌面下方，手机沿右侧衔接两行 */
-    .screen-set { aspect-ratio: 100 / 109.5; }
-    .screen-desktop { width: 89%; }
-    .screen-tablet { bottom: 3.6%; left: 0; width: 69%; }
-    .screen-set .screen-phone { width: 27%; }
+    /* 三个画面沿右下方依次叠入，保留桌面上排封面 */
+    .screen-set { aspect-ratio: 100 / 94; }
+    .screen-desktop { width: 91%; }
+    .screen-tablet { bottom: 6%; left: 4%; width: 77%; }
+    .screen-set .screen-phone { width: 26%; }
+    .phone-pager {
+      display: flex;
+      align-items: center;
+      margin-left: auto;
+      margin-right: -10px;
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .phone-pager button:disabled { opacity: .3; cursor: default; }
+    /* 以单张原图为中心，两侧露出相邻画面，纵向仍由页面自然滚动 */
+    .phone-gallery {
+      /* 在一屏内为顶栏、章节标题、图注和切换项留出位置 */
+      --phone-width: clamp(160px, min(69vw, (100svh - 226px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 1724 / 3731), 300px);
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: var(--phone-width);
+      position: relative;
+      gap: 20px;
+      margin: 0 -20px;
+      padding: var(--shot-gap) calc((100% - var(--phone-width)) / 2 + 20px) 4px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+    .phone-gallery::-webkit-scrollbar { display: none; }
+    .phone-gallery .deck-card { max-width: none; scroll-snap-align: center; }
+    .phone-gallery .deck-card[aria-current="false"] :is(h4, .tab-strip) { visibility: hidden; }
+    .phone-gallery .tab-btn { width: min(25%, 56px); font-size: 14px; min-height: 44px; }
+    .phone-gallery h4 { font-size: 16px; margin-top: 14px; }
+    .phone-gallery .is-phone { border-radius: 7% / 3.24%; }
+    @media (prefers-reduced-motion: no-preference) {
+      .phone-gallery { scroll-behavior: smooth; }
+    }
     .playback-pair button { border-radius: 5px; }
     .deck-shot:not(.is-phone) { border-radius: 9px; }
-    /* 最长的两组会折行，给所有桌面预览留出相同高度 */
-    .desktop-panels .tab-strip { min-height: 72px; }
+    /* 最长的切换项占两行，切换桌面预览时保持下一节位置不动 */
+    .desktop-panels .tab-strip { min-height: 86px; }
     .desktop-panels [data-deck="glass"] { display: grid; grid-template-columns: repeat(3, auto); }
     .desktop-panels [data-deck="glass"] .tab-btn { padding-inline: 4px; }
   }
@@ -838,8 +879,9 @@ try {
   @media (max-width: 380px) {
     .desktop-panels [data-deck="core"] { display: grid; grid-template-columns: repeat(2, auto); }
     .preview-links a { font-size: 12px; }
-    .phone-gallery { column-gap: 10px; }
-    .phone-gallery .tab-btn { font-size: 11.5px; }
+    #preview-phone .demo-heading { gap: 5px; white-space: nowrap; }
+    #preview-phone .demo-link { font-size: 12px; gap: 3px; }
+    .phone-pager { font-size: 12px; word-spacing: -2px; }
     .desktop-panels .tab-btn { padding-inline: 4px; }
     #panel-compare .tab-btn { font-size: 11.5px; word-spacing: -1.5px; }
   }
@@ -855,7 +897,7 @@ try {
     isolation: isolate;
     background: transparent;
     user-select: none;
-    touch-action: pan-y;
+    touch-action: pan-y pinch-zoom;
     cursor: ew-resize;
   }
 
@@ -976,6 +1018,7 @@ try {
     transition: background-color 0.18s ease, transform 0.18s ease;
   }
 
+  .compare-zoom svg { display: none; }
   .compare-zoom:hover {
     background: rgba(18, 19, 22, 0.84);
     transform: translateY(-1px);
@@ -1502,9 +1545,23 @@ try {
   .demo-notice span { display: inline-block; }
 
   @media (max-width: 560px) {
-    .lightbox { padding: 12px; }
-    .lightbox-img { max-height: min(78vh, calc(100dvh - 164px)); }
+    .lightbox:not(.is-demo) {
+      padding: calc(62px + env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+    }
+    .lightbox-inner { max-height: 100%; }
+    .lightbox-img { max-height: calc(100dvh - 172px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
     #lightboxCaption { order: -1; width: 100%; text-align: center; }
+  }
+  @media (max-width: 720px), (pointer: coarse) {
+    .lightbox-close { width: 44px; height: 44px; right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); }
+    .lightbox-btn { height: 44px; padding-inline: 18px; font-size: 14px; }
+    #demoSeek { height: 44px; }
+  }
+  @media (max-height: 480px) and (orientation: landscape) {
+    .lightbox:not(.is-demo) { padding: 8px 64px max(8px, env(safe-area-inset-bottom)); }
+    .lightbox:not(.is-demo) .lightbox-inner { max-width: 100%; gap: 8px; max-height: 100%; }
+    .lightbox:not(.is-demo) #lightboxCaption { width: auto; order: 0; }
+    .lightbox-img { max-height: calc(100dvh - 68px - env(safe-area-inset-bottom)); }
   }
   @media (orientation: landscape) {
     .lightbox.is-demo { padding: 24px max(64px, env(safe-area-inset-right)) 24px max(64px, env(safe-area-inset-left)); }
@@ -1536,14 +1593,24 @@ try {
   }
 
   @media (max-width: 720px) {
-    .topbar-inner { display: flex; justify-content: space-between; }
+    .topbar-inner { display: flex; justify-content: space-between; padding-right: 4px; }
+    .nav-actions { gap: 0; }
+    .brand { min-height: 44px; }
+    .icon-btn { width: 44px; height: 44px; }
+    .mobile-menu { max-height: calc(100dvh - 88px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y: auto; }
+    .mobile-menu a { min-height: 44px; }
     .nav-links { display: none; }
     .menu-toggle { display: inline-flex; }
     .feature-list { grid-template-columns: minmax(0, 1fr); padding-inline: 16px; }
     .feature-list article { display: grid; grid-template-columns: 5em 1fr; gap: 14px; align-items: baseline; padding: 15px 0; }
     .feature-list article:nth-child(n+2) { border-top: 1px solid var(--rule); }
     .feature-list h3 { margin: 0; font-size: 15px; }
-    .dl-card { flex-basis: calc((100% - 14px) / 2); }
+    .dl-card { flex-basis: calc((100% - 14px) / 2); gap: 6px; }
+    .dl-hash { min-height: 44px; font-size: 12px; }
+    .dl-btn, .sponsor-card .btn { height: 44px; font-size: 14px; }
+    .foot-links a, .foot-policies a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+    .dl-releases { position: relative; }
+    .dl-releases::after { content: ""; position: absolute; inset: -12px 0; }
     .dl-card.is-recommended { flex-basis: 100%; }
     .dl-more:not([hidden]) {
       display: flex;
@@ -1570,9 +1637,23 @@ try {
     }
     .compare-badge.left { left: 10px; }
     .compare-badge.right { right: 10px; }
+    .compare-zoom {
+      right: 8px;
+      bottom: 8px;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: none;
+    }
+    .compare-zoom::after { content: ""; position: absolute; inset: -6px; }
+    .compare-zoom span { display: none; }
+    .compare-zoom svg { display: block; margin: auto; width: 16px; height: 16px; }
   }
 
   @media (max-width: 510px) {
+    .feature-list article { display: block; padding: 13px 2px; }
+    .feature-list h3 { margin-bottom: 5px; font-size: 16px; }
+    .feature-list p, .sponsor-card p { text-wrap: pretty; }
     .dl-card { flex-basis: 100%; }
     .dl-source { flex-basis: 100%; font-size: 13px; }
     .foot-policies { display: grid; grid-template-columns: repeat(2, max-content); gap: 4px 20px; }
@@ -1641,7 +1722,7 @@ try {
       <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
         <svg id="themeIcon" viewBox="0 0 24 24"></svg>
       </button>
-      <button class="icon-btn menu-toggle" id="menuBtn" type="button" aria-label="展开菜单" aria-expanded="false">
+      <button class="icon-btn menu-toggle" id="menuBtn" type="button" aria-label="展开菜单" aria-expanded="false" aria-controls="mobileMenu">
         <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
@@ -1745,7 +1826,10 @@ try {
             <div class="compare-divider" id="compareDivider" role="slider" tabindex="0" aria-label="左侧画面占比" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
               <div class="compare-knob" aria-hidden="true"></div>
             </div>
-            <button class="compare-zoom" id="compareZoomBtn" type="button" aria-label="放大查看对比图">放大查看</button>
+            <button class="compare-zoom" id="compareZoomBtn" type="button" aria-label="放大查看对比图">
+              <span>放大查看</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m-6 0 6-6M4 14v6h6m0-6-6 6"/></svg>
+            </button>
           </div>
           <div class="tab-strip" role="tablist" aria-label="滑杆对比模式">
             <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-compare="theme">浅色 ⇄ 深色</button>
@@ -1811,8 +1895,17 @@ try {
         <button class="demo-link" type="button" hidden data-device="手机端" data-demo="img/v30-phone-pull.mp4" aria-haspopup="dialog" aria-label="播放手机端演示，上下拖动播放页，4 秒">
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10 7.8 6.4 4.2-6.4 4.2z" fill="currentColor"/></svg>上下拖动播放页
         </button>
+        <div class="phone-pager">
+          <button class="icon-btn" type="button" aria-label="上一组手机截图" aria-controls="phoneGallery" disabled>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+          </button>
+          <span aria-live="polite" aria-atomic="true"></span>
+          <button class="icon-btn" type="button" aria-label="下一组手机截图" aria-controls="phoneGallery">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
-      <div class="phone-gallery">
+      <div class="phone-gallery" id="phoneGallery">
         <article class="deck-card">
           <button type="button" class="deck-shot is-phone" aria-label="放大查看曲库与首页">
             <img id="deck-mobile-home" src="img/v30-phone-playlist-dark-hd.webp" alt="手机端 · 深色歌单" loading="lazy">
@@ -2389,16 +2482,25 @@ try {
     renderThemeIcon();
   });
 
+  function setMenuOpen(open) {
+    mobileMenu.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? '收起菜单' : '展开菜单');
+  }
   menuBtn.addEventListener('click', function () {
-    var open = mobileMenu.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    setMenuOpen(!mobileMenu.classList.contains('open'));
   });
-
-  mobileMenu.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () {
-      mobileMenu.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-    });
+  document.addEventListener('click', function (e) {
+    if (mobileMenu.classList.contains('open') && !menuBtn.contains(e.target)) setMenuOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+      setMenuOpen(false);
+      menuBtn.focus({ preventScroll: true });
+    }
+  });
+  matchMedia('(max-width: 720px)').addEventListener('change', function () {
+    setMenuOpen(false);
   });
 
   // Split Compare Slider
@@ -2453,29 +2555,45 @@ try {
       else return;
       e.preventDefault();
     });
-    var dragging = false;
+    var compareTouch = null;
     function updateFromClientX(clientX) {
       var rect = stage.getBoundingClientRect();
       if (rect.width <= 0) return;
       setCompareRatio(((clientX - rect.left) / rect.width) * 100);
     }
+    function endCompare() {
+      compareTouch = null;
+      stage.classList.remove('is-dragging');
+    }
     stage.addEventListener('pointerdown', function (e) {
-      dragging = true;
-      stage.classList.add('is-dragging');
+      if (!e.isPrimary) return endCompare();
+      if (e.button !== 0) return;
+      compareTouch = { id: e.pointerId, x: e.clientX, y: e.clientY, pending: e.pointerType === 'touch' };
       stage.setPointerCapture(e.pointerId);
+      if (compareTouch.pending) return;
+      stage.classList.add('is-dragging');
       updateFromClientX(e.clientX);
     });
     stage.addEventListener('pointermove', function (e) {
-      if (dragging) updateFromClientX(e.clientX);
+      if (!compareTouch || e.pointerId !== compareTouch.id) return;
+      // 竖滑交给页面，轻点等到抬手再定位
+      if (compareTouch.pending) {
+        var dx = Math.abs(e.clientX - compareTouch.x);
+        var dy = Math.abs(e.clientY - compareTouch.y);
+        if (Math.max(dx, dy) < 8) return;
+        if (dx <= dy) return endCompare();
+        compareTouch.pending = false;
+        stage.classList.add('is-dragging');
+      }
+      updateFromClientX(e.clientX);
     });
-    stage.addEventListener('pointerup', function () {
-      dragging = false;
-      stage.classList.remove('is-dragging');
+    stage.addEventListener('pointerup', function (e) {
+      if (!compareTouch || e.pointerId !== compareTouch.id) return;
+      updateFromClientX(e.clientX);
+      endCompare();
     });
-    stage.addEventListener('pointercancel', function () {
-      dragging = false;
-      stage.classList.remove('is-dragging');
-    });
+    stage.addEventListener('lostpointercapture', endCompare);
+    stage.addEventListener('pointercancel', endCompare);
   }
 
   function ensureShotLoader(container) {
@@ -2566,6 +2684,44 @@ try {
       });
     });
   });
+
+  // 手机截图按原顺序横滑，各组独立记住已选外观
+  var gallery = document.getElementById('phoneGallery');
+  var groups = Array.from(gallery.children);
+  var pager = document.querySelector('.phone-pager');
+  var pagerButtons = pager.querySelectorAll('button');
+  var currentGroup = -1;
+  var groupStep = 0;
+  function measurePhoneGallery() {
+    groupStep = groups.length > 1 && gallery.scrollWidth > gallery.clientWidth ?
+      groups[1].offsetLeft - groups[0].offsetLeft : 0;
+    syncPhoneGallery();
+  }
+  function syncPhoneGallery() {
+    var index = groupStep > 0 ?
+      Math.max(0, Math.min(groups.length - 1, Math.round(gallery.scrollLeft / groupStep))) : -1;
+    if (currentGroup === index) return;
+    currentGroup = index;
+    groups.forEach(function (group, i) {
+      if (index === -1) group.removeAttribute('aria-current');
+      else group.setAttribute('aria-current', String(i === index));
+    });
+    if (index === -1) return;
+    pager.querySelector('span').textContent = (index + 1) + ' / ' + groups.length;
+    pagerButtons[0].disabled = index === 0;
+    pagerButtons[1].disabled = index === groups.length - 1;
+  }
+  function centerPhoneGroup(group) {
+    if (group) gallery.scrollTo({ left: group.offsetLeft - groups[0].offsetLeft });
+  }
+  pagerButtons.forEach(function (button, i) {
+    button.addEventListener('click', function () {
+      centerPhoneGroup(groups[currentGroup + (i === 0 ? -1 : 1)]);
+    });
+  });
+  gallery.addEventListener('scroll', syncPhoneGallery, { passive: true });
+  new ResizeObserver(measurePhoneGallery).observe(gallery);
+  measurePhoneGallery();
 
   // 窄屏只在能识别当前设备时收起其他平台
   var downloadList = document.getElementById('download-list');
@@ -2801,7 +2957,7 @@ try {
     });
     shots.forEach(function (button, index) {
       button.addEventListener('click', function () {
-        openLightbox(items, index);
+        openLightbox(items, index, button);
       });
     });
   });
@@ -2809,12 +2965,13 @@ try {
   document.querySelectorAll('.deck-shot').forEach(function (shot) {
     shot.addEventListener('click', function () {
       var card = shot.closest('.deck-card');
+      if (card.getAttribute('aria-current') === 'false') return centerPhoneGroup(card);
       var tabs = Array.from(card.querySelectorAll('[data-src]'));
       var heading = card.querySelector('h3, h4') || document.getElementById(card.getAttribute('aria-labelledby'));
       var items = tabs.map(function (btn) {
         return { src: btn.dataset.src, label: heading.textContent + ' · ' + btn.textContent };
       });
-      openLightbox(items, tabs.findIndex(function (btn) { return btn.classList.contains('active'); }));
+      openLightbox(items, tabs.findIndex(function (btn) { return btn.classList.contains('active'); }), shot);
     });
   });
 
@@ -2828,26 +2985,33 @@ try {
       openLightbox([
         { src: beforeImg.src, label: leftLabel.textContent },
         { src: afterImg.src, label: rightLabel.textContent }
-      ], 0);
+      ], 0, compareZoomBtn);
     });
   }
 
-  if (lightboxPrev) {
-    lightboxPrev.addEventListener('click', function () {
-      if (!lbItems.length) return;
-      lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length;
-      renderLightbox();
-    });
+  function stepLightbox(delta) {
+    if (lbItems.length < 2) return;
+    lbIndex = (lbIndex + delta + lbItems.length) % lbItems.length;
+    renderLightbox();
   }
-  if (lightboxNext) {
-    lightboxNext.addEventListener('click', function () {
-      if (!lbItems.length) return;
-      lbIndex = (lbIndex + 1) % lbItems.length;
-      renderLightbox();
-    });
-  }
+  lightboxPrev.addEventListener('click', function () { stepLightbox(-1); });
+  lightboxNext.addEventListener('click', function () { stepLightbox(1); });
   if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
   if (lightbox) {
+    // 只在原始缩放下接受单指横划，保留双指缩放和放大后的平移
+    var swipeStart;
+    lightbox.addEventListener('touchstart', function (e) {
+      swipeStart = e.touches.length === 1 && e.target.closest('.player-frame') &&
+        (!window.visualViewport || window.visualViewport.scale <= 1) ? e.touches[0] : null;
+    }, { passive: true });
+    lightbox.addEventListener('touchcancel', function () { swipeStart = null; });
+    lightbox.addEventListener('touchend', function (e) {
+      if (!swipeStart) return;
+      var dx = e.changedTouches[0].clientX - swipeStart.clientX;
+      var dy = e.changedTouches[0].clientY - swipeStart.clientY;
+      swipeStart = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
     lightbox.addEventListener('click', function (e) {
       if (e.target === lightbox || e.target.matches('.is-demo .lightbox-inner')) closeLightbox();
     });
@@ -2855,13 +3019,8 @@ try {
   document.addEventListener('keydown', function (e) {
     if (!lightbox || !lightbox.classList.contains('open')) return;
     if (e.key === 'Escape') closeLightbox();
-    else if (e.key === 'ArrowLeft' && lbItems.length > 1) {
-      lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length;
-      renderLightbox();
-    } else if (e.key === 'ArrowRight' && lbItems.length > 1) {
-      lbIndex = (lbIndex + 1) % lbItems.length;
-      renderLightbox();
-    }
+    else if (e.key === 'ArrowLeft') stepLightbox(-1);
+    else if (e.key === 'ArrowRight') stepLightbox(1);
   });
 
   function copyHashButton(btn, hash) {
