@@ -207,7 +207,7 @@ try {
     padding-right: max(var(--gutter), env(safe-area-inset-right));
   }
   @media (max-width: 720px) {
-    .wrap { --gutter: clamp(22px, 7.2vw, 40px); }
+    .wrap { --gutter: clamp(20px, 5.6vw, 40px); }
     .hero-info { margin-inline: -10px; }
   }
 
@@ -798,17 +798,7 @@ try {
   }
 
   @media (max-width: 720px) {
-    #preview {
-      --section-pad: 32px;
-      /* 标题沿用正文边距，横向截图独立留边 */
-      --shot-inset: clamp(10px, 2.8vw, 16px);
-      --shot-outset: calc(var(--gutter) - var(--shot-inset));
-    }
-    .screen-set, .desktop-panels, .is-tablet, .playback-pair, #preview-stage .deck-shot {
-      width: calc(100% + 2 * var(--shot-outset));
-      margin-inline: calc(-1 * var(--shot-outset));
-    }
-    .screen-set::before, .playback-pair::before { inset-inline: calc(-1 * var(--shot-inset)); }
+    #preview { --section-pad: 32px; }
     #preview .sec-head { gap: 8px; margin-bottom: 24px; }
     .preview-links { gap: 16px; flex-wrap: wrap; }
     .preview-links > span { display: contents; }
@@ -853,8 +843,7 @@ try {
     .phone-gallery .tab-btn { width: min(25%, 46px); padding: 0; }
     /* 长选项只在当前选项行内横滑 */
     .chapter-head .device-tabs, .desktop-panels .tab-strip, #preview-stage .tab-strip {
-      width: calc(100% + 2 * var(--shot-outset));
-      margin-inline: calc(-1 * var(--shot-outset));
+      width: 100%;
       flex: none;
       flex-wrap: nowrap;
       justify-content: flex-start;
@@ -877,17 +866,14 @@ try {
     .tab-strip .tab-btn:last-child { margin-right: auto; }
     .tab-strip .tab-btn:focus-visible { outline-offset: -2px; }
     .device-tabs .tab-btn { padding-inline: clamp(4px, 8vw - 25px, 11px); }
-    .desktop-panels .tab-strip { width: 100%; margin: 4px 0 0; }
+    .desktop-panels .tab-strip { margin-top: 4px; }
     #panel-compare .tab-btn { padding-inline: clamp(4px, 7vw - 18px, 12px); }
     @media (max-width: 340px) {
       #panel-compare .tab-btn { word-spacing: -1px; }
     }
     .preview-chapter[role="tabpanel"] .chapter-head { gap: 0; }
     @media (min-width: 360px) {
-      .chapter-head:has(.device-tabs) {
-        margin-inline: calc(-1 * var(--shot-outset));
-        flex-wrap: nowrap;
-      }
+      .chapter-head:has(.device-tabs) { flex-wrap: nowrap; }
       .chapter-head .device-tabs { flex: 1; min-width: 0; margin: 0; }
       .chapter-head:has(.device-tabs) .demo-heading { order: 1; }
       .chapter-head:has(.device-tabs) .demo-link {
@@ -934,17 +920,15 @@ try {
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
-    .phone-pager button:disabled { opacity: .3; cursor: default; }
     /* 以单张原图为中心，两侧露出相邻画面，纵向仍由页面自然滚动 */
     .phone-gallery {
       /* 除去顶栏和设备切换，预留 44px 导览、86px 图注和选项、12px 底部空隙 */
       --phone-height: calc(100svh - var(--anchor-top) - var(--device-space, 0px) - var(--shot-gap) - 142px - env(safe-area-inset-bottom));
       --phone-width: clamp(146px, min(69vw, var(--phone-height) * 1724 / 3731), 300px);
-      grid-template-columns: none;
-      grid-auto-flow: column;
-      grid-auto-columns: var(--phone-width);
+      grid-template-columns: repeat(var(--phone-slots, 4), var(--phone-width));
       position: relative;
-      gap: 20px;
+      /* 矮横屏上拉开卡片，远端截图换位时仍在视口外 */
+      gap: max(20px, (100vw - 2 * var(--phone-width)) / 3);
       margin: 0 calc(-1 * var(--gutter));
       padding: var(--shot-gap) calc((100% - var(--phone-width)) / 2 + var(--gutter)) 4px;
       overflow-x: auto;
@@ -953,7 +937,13 @@ try {
       scrollbar-width: none;
     }
     .phone-gallery::-webkit-scrollbar { display: none; }
-    .phone-gallery .deck-card { max-width: none; scroll-snap-align: center; }
+    .phone-gallery .deck-card {
+      grid-row: 1;
+      grid-column: var(--phone-slot, auto);
+      max-width: none;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+    }
     .phone-gallery .deck-card[aria-current="false"] :is(h4, .tab-strip) { visibility: hidden; }
     .phone-gallery .tab-strip { margin-inline: min(0px, (100% - 176px) / 2); }
     .phone-gallery .tab-btn { width: min(25%, 50px); font-size: 13px; }
@@ -962,10 +952,11 @@ try {
     @media (prefers-reduced-motion: no-preference) {
       .phone-gallery { scroll-behavior: smooth; }
     }
-    .playback-pair:not([hidden]) { position: relative; aspect-ratio: 100 / 83; }
+    .playback-pair:not([hidden]) { position: relative; aspect-ratio: 100 / 68; }
+    #playback-folding:not([hidden]) { aspect-ratio: 100 / 76; }
     .playback-pair button { position: absolute; border-radius: 7px; }
     .playback-pair :is(.playback-wide, .playback-split) { width: 88%; top: 0; left: 0; }
-    .playback-pair .playback-fold { width: 44%; right: 0; bottom: 0; }
+    .playback-pair .playback-fold { width: 40%; right: 0; bottom: 0; }
     .playback-pair .playback-phone { width: 26%; right: 0; bottom: 0; }
     .deck-shot:not(.is-phone) { border-radius: 9px; }
   }
@@ -2161,7 +2152,7 @@ try {
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10 7.8 6.4 4.2-6.4 4.2z" fill="currentColor"/></svg>上下拖动播放页
         </button>
         <div class="phone-pager">
-          <button class="icon-btn" type="button" aria-label="上一组手机截图" aria-controls="phoneGallery" disabled>
+          <button class="icon-btn" type="button" aria-label="上一组手机截图" aria-controls="phoneGallery">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
           </button>
           <span aria-live="polite" aria-atomic="true"></span>
@@ -3044,41 +3035,83 @@ try {
     });
   });
 
-  // 手机截图按原顺序横滑，各组独立记住已选外观
+  // 给原有卡片预留前后各一轮的滑动空间，复用各组已选的外观
   var gallery = document.getElementById('phoneGallery');
   var groups = Array.from(gallery.children);
   var pager = document.querySelector('.phone-pager');
   var pagerButtons = pager.querySelectorAll('button');
-  var currentGroup = -1;
+  var groupCount = groups.length;
+  var currentGroup = 0;
+  var currentSlot = -1;
   var groupStep = 0;
+  gallery.style.setProperty('--phone-slots', groupCount * 3);
+  function placePhoneGroups(slot) {
+    if (slot === currentSlot) return;
+    currentSlot = slot;
+    currentGroup = slot % groupCount;
+    // 滑过半程时只把远端的卡片移到另一侧，当前画面和两侧露出的截图保持连续
+    var first = Math.max(0, Math.min(slot - 1, groupCount * 2));
+    for (var column = first; column < first + groupCount; column++) {
+      var group = groups[column % groupCount];
+      group.style.setProperty('--phone-slot', column + 1);
+      group.setAttribute('aria-current', String(column === slot));
+      group.querySelector('.deck-shot').tabIndex = column === slot ? 0 : -1;
+    }
+    var label = pager.querySelector('span');
+    var countText = (currentGroup + 1) + ' / ' + groupCount;
+    if (label.textContent !== countText) label.textContent = countText;
+  }
+  function recenterPhoneGallery() {
+    placePhoneGroups(groupCount + currentGroup);
+    gallery.scrollTo({ left: currentSlot * groupStep, behavior: 'instant' });
+  }
+  function phoneGroupStep() {
+    return groups[0].getBoundingClientRect().width + parseFloat(getComputedStyle(gallery).columnGap);
+  }
   function measurePhoneGallery() {
-    groupStep = groups.length > 1 && gallery.scrollWidth > gallery.clientWidth ?
-      groups[1].offsetLeft - groups[0].offsetLeft : 0;
-    syncPhoneGallery();
+    if (!pager.offsetWidth) {
+      if (!groupStep) return;
+      groupStep = 0;
+      currentSlot = -1;
+      groups.forEach(function (group) {
+        group.removeAttribute('aria-current');
+        group.querySelector('.deck-shot').removeAttribute('tabindex');
+      });
+      return;
+    }
+    groupStep = phoneGroupStep();
+    recenterPhoneGallery();
   }
   function syncPhoneGallery() {
-    var index = groupStep > 0 ?
-      Math.max(0, Math.min(groups.length - 1, Math.round(gallery.scrollLeft / groupStep))) : -1;
-    if (currentGroup === index) return;
-    currentGroup = index;
-    groups.forEach(function (group, i) {
-      if (index === -1) group.removeAttribute('aria-current');
-      else group.setAttribute('aria-current', String(i === index));
-    });
-    if (index === -1) return;
-    pager.querySelector('span').textContent = (index + 1) + ' / ' + groups.length;
-    pagerButtons[0].disabled = index === 0;
-    pagerButtons[1].disabled = index === groups.length - 1;
+    if (!groupStep) return;
+    var slot = Math.round(gallery.scrollLeft / groupStep);
+    // 旋转屏幕时浏览器可能先按新尺寸吸附，再通知 ResizeObserver
+    if (slot === currentSlot || phoneGroupStep() !== groupStep) return;
+    placePhoneGroups(Math.max(0, Math.min(slot, groupCount * 3 - 1)));
+  }
+  function settlePhoneGallery() {
+    // 兼容用计时器判断滚动结束的浏览器，手指停在两张之间时不抢走滑动
+    if (!groupStep || Math.abs(gallery.scrollLeft - currentSlot * groupStep) > 1) return;
+    if (currentSlot < groupCount || currentSlot >= 2 * groupCount) recenterPhoneGallery();
   }
   function centerPhoneGroup(group) {
-    if (group) gallery.scrollTo({ left: group.offsetLeft - groups[0].offsetLeft });
+    if (groupStep) gallery.scrollTo({ left: group.offsetLeft + (group.offsetWidth - gallery.clientWidth) / 2 });
   }
   pagerButtons.forEach(function (button, i) {
     button.addEventListener('click', function () {
-      centerPhoneGroup(groups[currentGroup + (i === 0 ? -1 : 1)]);
+      centerPhoneGroup(groups[(currentGroup + (i === 0 ? -1 : 1) + groupCount) % groupCount]);
     });
   });
   gallery.addEventListener('scroll', syncPhoneGallery, { passive: true });
+  if ('onscrollend' in gallery) {
+    gallery.addEventListener('scrollend', settlePhoneGallery);
+  } else {
+    var settleTimer;
+    gallery.addEventListener('scroll', function () {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(settlePhoneGallery, 150);
+    }, { passive: true });
+  }
   new ResizeObserver(measurePhoneGallery).observe(gallery);
   measurePhoneGallery();
 
