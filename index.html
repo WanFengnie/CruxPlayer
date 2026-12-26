@@ -641,22 +641,21 @@ try {
   }
   .preview-chapter [hidden] { display: none; }
 
-  /* 两组共用同一画布高度，切换时下方内容保持原位 */
+  /* 两张图按原始宽高比分配空间，切换时保留较高一组的画布高度 */
   .playback-pair:not([hidden]) {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 2.3%;
-    margin: clamp(20px, 2.5vw, 32px) clamp(-100px, 580px - 50vw, 0px) 0;
-    aspect-ratio: 100 / 42.1;
+    gap: 3%;
+    aspect-ratio: 100 / 49;
   }
-  .playback-pair .playback-phone { width: 15.7%; border-radius: clamp(12px, 1.6vw, 22px); }
-  .playback-wide { width: 64%; }
-  .playback-split { width: 62%; }
-  .playback-fold { width: 35%; }
+  .playback-pair button { min-width: 0; }
+  .playback-wide { flex: calc(2113 / 1389); }
+  .playback-pair .playback-phone { flex: calc(1724 / 3731); border-radius: clamp(6px, 1.9vw, 24px); }
+  .playback-split { flex: calc(2115 / 1323); }
+  .playback-fold { flex: calc(2107 / 2340); }
 
   /* 锚点落位后为标题和切换项留出空间，按截图原始宽高比定宽 */
-  .desktop-panels, .is-tablet, #preview-stage .deck-shot {
+  .desktop-panels, .is-tablet, .playback-pair, #preview-stage .deck-shot {
     --image-height: calc(100svh - var(--anchor-top) - 36px - var(--shot-gap) - var(--below-shot, 0px) - 8px);
     --image-ratio: calc(2113 / 1389);
     max-width: max(710px, var(--image-height) * var(--image-ratio));
@@ -749,20 +748,8 @@ try {
   }
 
   @media (max-width: 720px) {
-    .playback-pair:not([hidden]) {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      justify-items: center;
-      align-content: space-between;
-      gap: 0 4%;
-      aspect-ratio: 100 / 153;
-    }
-    .playback-wide, .playback-split { grid-column: 1 / -1; grid-row: 1; width: 100%; }
-    .playback-pair .playback-phone { width: 80%; border-radius: 14px; justify-self: end; }
-    .playback-pair .playback-phone:last-child { justify-self: start; }
-    .playback-fold { grid-column: 1 / -1; width: 77.5%; }
     .preview-chapter { --shot-gap: 12px; margin-top: 88px; }
-    .playback-pair:not([hidden]), .phone-gallery { margin-top: var(--shot-gap); }
+    .phone-gallery { margin-top: var(--shot-gap); }
     .phone-gallery .tab-btn { padding: 8px 2px; width: min(25%, 46px); }
     .phone-gallery h4 { margin: 10px 0 2px; font-size: 14px; }
     .tab-btn { font-size: 12px; padding: 9px 7px; }
@@ -787,6 +774,7 @@ try {
     .screen-desktop { width: 89%; }
     .screen-tablet { bottom: 3.6%; left: 0; width: 69%; }
     .screen-set .screen-phone { width: 27%; }
+    .playback-pair button { border-radius: 5px; }
     .deck-shot:not(.is-phone) { border-radius: 9px; }
     /* 最长的两组会折行，给所有桌面预览留出相同高度 */
     .desktop-panels .tab-strip { min-height: 72px; }
@@ -1110,6 +1098,11 @@ try {
     margin-left: 4px;
     font: 12px/1.5 var(--mono);
     color: var(--muted);
+  }
+  .dl-card:is([data-channel^="windows-"], [data-channel^="linux-"]) .dl-arch {
+    margin-left: 2px;
+    font: 550 14px/1.35 var(--mono);
+    color: var(--ink);
   }
 
   .dl-req {
@@ -1619,35 +1612,6 @@ try {
       </button>
     </div>
 
-    <div class="preview-chapter" id="preview-playback">
-      <div class="chapter-head">
-        <h3>播放页</h3>
-        <div class="tab-strip" role="tablist" aria-label="播放页跨端对照">
-          <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="playback-lyrics" id="tab-playback-lyrics">桌面与手机</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="playback-folding" id="tab-playback-folding">平板与折叠屏</button>
-        </div>
-      </div>
-      <div class="playback-pair" role="tabpanel" id="playback-lyrics" aria-labelledby="tab-playback-lyrics">
-        <button class="playback-phone" type="button" aria-label="放大查看手机端封面">
-          <img src="img/v30-phone-np-rounded.webp" width="1724" height="3731" loading="lazy" alt="手机端 · 封面">
-        </button>
-        <button class="playback-wide" type="button" aria-label="放大查看桌面端沉浸封面">
-          <img src="img/v30-np-immersive.webp" width="2113" height="1389" loading="lazy" alt="桌面端 · 沉浸封面">
-        </button>
-        <button class="playback-phone" type="button" aria-label="放大查看手机端流光背景歌词">
-          <img src="img/v30-phone-lyrics-flow.webp" width="1724" height="3731" loading="lazy" alt="手机端 · 歌词与流光背景">
-        </button>
-      </div>
-      <div class="playback-pair" role="tabpanel" id="playback-folding" aria-labelledby="tab-playback-folding" hidden>
-        <button class="playback-split" type="button" aria-label="放大查看平板分栏播放页">
-          <img src="img/v30-tablet-split.webp" width="2115" height="1323" loading="lazy" alt="平板 · 分栏播放页">
-        </button>
-        <button class="playback-fold" type="button" aria-label="放大查看折叠屏悬停播放页">
-          <img src="img/v30-tablet-hover.webp" width="2107" height="2340" loading="lazy" alt="折叠屏 · 悬停播放页">
-        </button>
-      </div>
-    </div>
-
     <div class="preview-chapter" id="preview-desktop">
       <div class="chapter-head">
         <h3>桌面端</h3>
@@ -1794,6 +1758,32 @@ try {
       <button type="button" class="deck-shot is-tablet" aria-label="放大查看平板与折叠屏">
         <img id="deck-tablet-fold" src="img/v30-tablet-standard.webp" alt="平板 · 曲库首页" loading="lazy">
       </button>
+    </div>
+
+    <div class="preview-chapter" id="preview-playback">
+      <div class="chapter-head">
+        <h3>播放页</h3>
+        <div class="tab-strip" role="tablist" aria-label="播放页跨端对照">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="playback-lyrics" id="tab-playback-lyrics">桌面与手机</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="playback-folding" id="tab-playback-folding">平板与折叠屏</button>
+        </div>
+      </div>
+      <div class="playback-pair" role="tabpanel" id="playback-lyrics" aria-labelledby="tab-playback-lyrics">
+        <button class="playback-wide" type="button" aria-label="放大查看桌面端沉浸封面">
+          <img src="img/v30-np-immersive.webp" width="2113" height="1389" loading="lazy" alt="桌面端 · 沉浸封面">
+        </button>
+        <button class="playback-phone" type="button" aria-label="放大查看手机端封面">
+          <img src="img/v30-phone-np-rounded.webp" width="1724" height="3731" loading="lazy" alt="手机端 · 封面">
+        </button>
+      </div>
+      <div class="playback-pair" role="tabpanel" id="playback-folding" aria-labelledby="tab-playback-folding" hidden>
+        <button class="playback-split" type="button" aria-label="放大查看平板分栏播放页">
+          <img src="img/v30-tablet-split.webp" width="2115" height="1323" loading="lazy" alt="平板 · 分栏播放页">
+        </button>
+        <button class="playback-fold" type="button" aria-label="放大查看折叠屏悬停播放页">
+          <img src="img/v30-tablet-hover.webp" width="2107" height="2340" loading="lazy" alt="折叠屏 · 悬停播放页">
+        </button>
+      </div>
     </div>
 
     <div class="preview-chapter deck-card" id="preview-stage">
@@ -2023,7 +2013,7 @@ try {
             </span>
             <h2>赞助支持</h2>
           </div>
-          <p>枢音（Crux Player）所有核心功能与界面装饰（音质徽章、3D 唱片盒、液态玻璃歌词卡片等）均完全免费、无广告；如觉得好用，欢迎前往爱发电自愿赞赏支持作者持续迭代</p>
+          <p>枢音免费无广告，赞助完全自愿<br>如果你喜欢，欢迎通过爱发电支持项目的持续更新</p>
         </div>
         <a class="btn btn-primary" href="https://afdian.com/a/Wanfengnie" target="_blank" rel="noopener">前往爱发电赞助</a>
       </div>
@@ -2728,7 +2718,9 @@ try {
       var filename = card.dataset.asset.replace('{ver}', ver);
       var format = filename.endsWith('.tar.gz') ? 'tar.gz' : filename.split('.').pop().toUpperCase();
       btn.href = releases + '/download/v' + ver + '/' + filename;
-      btn.textContent = '下载 ' + format + ' · v' + ver;
+      btn.textContent = '下载 ' + format;
+      var platform = card.querySelector('h3').textContent + ' ' + card.querySelector('.dl-arch').textContent;
+      btn.setAttribute('aria-label', btn.textContent + ' · v' + ver + ' · ' + platform);
       showAssetInfo(card, channel.size, channel.sha256);
       if (preview && preview.version.includes('-') &&
           compareVersions(preview.version, ver) > 0) {
@@ -2744,8 +2736,12 @@ try {
     var newest = versions[versions.length - 1];
     var status = document.getElementById('dlStatus');
     if (!newest) status.textContent = '请前往发布页选择版本';
-    else if (missing || versions.length > 1) status.textContent = '各平台版本见下载按钮';
-    else status.textContent = '最新版本 v' + newest;
+    else if (missing || versions.length > 1) {
+      status.textContent = '各平台版本见下载按钮';
+      downloadList.querySelectorAll('.dl-card[data-ver]').forEach(function (card) {
+        card.querySelector('.dl-btn').append(' · v' + card.dataset.ver);
+      });
+    } else status.textContent = '最新版本 v' + newest;
 
     // 分批发包时各平台可能处于不同版本，按标签和文件名同时匹配校验信息
     if (!local) local = await metadata;
