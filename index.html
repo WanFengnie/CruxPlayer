@@ -2420,7 +2420,8 @@ try {
               <summary>Linux 安装与运行依赖</summary>
               <div class="note-body">
                 解压 tar.gz 后运行 <code>./CruxPlayer.sh</code><br>
-                运行需要 FFmpeg、fontconfig 和 PulseAudio 兼容库，使用 PipeWire 时需提供 PulseAudio 兼容服务
+                安装包已附带 FFmpeg 和 ffprobe<br>
+                系统需安装 fontconfig 和 PulseAudio 兼容库，使用 PipeWire 时需提供 PulseAudio 兼容服务
               </div>
             </details>
           </div>
@@ -2466,7 +2467,8 @@ try {
         <p class="dl-platform-note">
           设置、本地歌单和最近播放记录保存在本机，支持备份与恢复<br>
           检查更新、联网补全和使用在线音源时会访问相应服务<br>
-          v3.0.1-rc.1 的设置备份可能包含自定义音源令牌和插件参数，请勿公开分享
+          设置备份不再包含自定义音源，导入旧备份时保留本机的自定义音源，换设备时请单独配置<br>
+          旧版的设置文件和导出备份可能包含明文的自定义音源令牌和插件参数，请勿公开分享
         </p>
       </div>
     </div>
@@ -3766,7 +3768,7 @@ try {
       downloadList.querySelectorAll('.dl-card[data-ver]').forEach(function (card) {
         card.querySelector('.dl-btn').append(' · v' + card.dataset.ver);
       });
-    } else status.textContent = '最新版本 v' + newest;
+    } else status.textContent = (newest.includes('-') ? '最新版本 v' : '最新正式版 v') + newest;
 
     // 分批发包时各平台可能处于不同版本，按标签和文件名同时匹配校验信息
     if (!local) local = await metadata;
