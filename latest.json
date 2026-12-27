@@ -2,58 +2,62 @@
   "schema": 1,
   "channels": {
     "windows-x64": {
-      "version": "3.0.1-rc.1",
-      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-rc.1"
+      "version": "3.0.1",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1"
     },
     "windows-arm64": {
-      "version": "3.0.1-rc.1",
-      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-rc.1"
+      "version": "3.0.1",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1"
     },
     "android": {
-      "version": "3.0.1-rc.1",
-      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-rc.1"
+      "version": "3.0.1",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1"
     },
     "macos-arm64": {
-      "version": "3.0.1-rc.1",
-      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-rc.1"
+      "version": "3.0.1",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1"
     },
     "ios": {
-      "version": "3.0.1-rc.1",
-      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-rc.1"
+      "version": "3.0.1",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1"
     },
     "linux-x64": {
-      "version": "3.0.1-rc.1",
-      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-rc.1"
+      "version": "3.0.1",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1"
     },
     "linux-arm64": {
-      "version": "3.0.1-rc.1",
-      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1-rc.1"
+      "version": "3.0.1",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1"
     }
   },
   "stable": {
     "windows-x64": {
-      "version": "3.0.0",
-      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.0"
+      "version": "3.0.1",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1"
     },
     "windows-arm64": {
-      "version": "3.0.0",
-      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.0"
+      "version": "3.0.1",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1"
     },
     "android": {
-      "version": "3.0.0",
-      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.0"
+      "version": "3.0.1",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1"
     },
     "macos-arm64": {
-      "version": "3.0.0",
-      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.0"
+      "version": "3.0.1",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1"
     },
     "ios": {
-      "version": "3.0.0",
-      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.0"
+      "version": "3.0.1",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1"
     },
     "linux-x64": {
-      "version": "3.0.0",
-      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.0"
+      "version": "3.0.1",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1"
+    },
+    "linux-arm64": {
+      "version": "3.0.1",
+      "url": "https://github.com/WanFengnie/CruxPlayer/releases/tag/v3.0.1"
     }
   },
   "preview": {
