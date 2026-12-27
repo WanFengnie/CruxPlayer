@@ -186,7 +186,7 @@
 
 ## 下载与安装
 <p>
-  <a href="https://cruxplayer.cruxs.net/#download"><img alt="官网下载 v3.0.1-rc.1" height="32" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/download-v3-0-1-rc-1.svg" /></a>&nbsp;
+  <a href="https://cruxplayer.cruxs.net/#download"><img alt="官网下载 v3.0.1 正式版" height="32" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/download-v3-0-1.svg" /></a>&nbsp;
   <a href="https://github.com/WanFengnie/CruxPlayer/releases/latest"><img alt="GitHub Releases" height="32" src="https://raw.githubusercontent.com/WanFengnie/CruxPlayer/assets/badges/releases.svg" /></a><br>
   原始发布渠道仅限 <a href="https://cruxplayer.cruxs.net/">官网</a> 与 <a href="https://github.com/WanFengnie/CruxPlayer/releases">GitHub Releases</a><br>
   其他渠道均为第三方转载，与本项目无关
@@ -204,7 +204,7 @@
 | **Android** | Android 8.0（API 26）及以上，ARM64 | 直接安装 APK |
 | **iOS** | iOS 15.0 及以上，ARM64 | 使用侧载或自签工具安装 IPA |
 
-**Linux 运行依赖**　v3.0.1-rc.1 需要 FFmpeg、fontconfig 和 PulseAudio 兼容库，使用 PipeWire 时需提供 PulseAudio 兼容服务
+**Linux 运行依赖**　安装包已附带 FFmpeg 和 ffprobe，系统需安装 fontconfig 和 PulseAudio 兼容库，使用 PipeWire 时需提供 PulseAudio 兼容服务
 
 </dd></dl>
 </details>
@@ -284,7 +284,8 @@ macOS 版未经 Apple 公证，首次打开时可能出现无法验证开发者�
 - **文件访问**　扫描曲库时读取音乐文件，保存歌曲标签时会修改对应文件
 - **网络访问**　检查更新、在线音源和扩展会访问网络，联网补全会向相应服务发送歌名、歌手等信息
 - **登录凭据**　内置音源的登录凭据加密保存在本机，不随设置备份导出
-- **备份提醒**　v3.0.1-rc.1 的设置文件和导出备份可能包含明文的自定义音源令牌和插件参数，请勿公开分享
+- **备份提醒**　从 v3.0.1 正式版起，设置备份不再包含自定义音源，导入旧备份时保留本机的自定义音源，换设备时请单独配置
+- **旧版备份**　旧版的设置文件和导出备份可能包含明文的自定义音源令牌和插件参数，请勿公开分享
 
 ## 反馈与建议
 
