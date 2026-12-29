@@ -6,7 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        感谢反馈！本仓库仅承载发行包与文档，请尽可能完整填写以下信息以便定位问题。
+        这里的反馈会公开显示，请勿上传账号凭据、Cookie、令牌、完整设置备份或未经处理的日志
+        安全问题请查看[私密报告说明](https://github.com/WanFengnie/CruxPlayer/security/policy)
   - type: dropdown
     id: platform
     attributes:
@@ -16,6 +17,7 @@ body:
         - Windows (ARM64)
         - macOS (Apple Silicon)
         - Linux (x64)
+        - Linux (ARM64)
         - Android
         - iOS
     validations:
@@ -24,7 +26,7 @@ body:
     id: version
     attributes:
       label: 软件版本
-      placeholder: 例如：v3.0.0
+      placeholder: 例如 v3.0.1
     validations:
       required: true
   - type: input
@@ -45,4 +47,4 @@ body:
     id: logs
     attributes:
       label: 报错截图或日志（可选）
-      description: 如有弹窗报错或崩溃日志，请粘贴或拖入截图。
+      description: 只附与问题相关的片段，提交前请遮挡账号、个人路径、分享链接和其他私人信息
